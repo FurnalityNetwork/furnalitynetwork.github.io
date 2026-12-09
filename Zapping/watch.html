@@ -12,18 +12,39 @@
   <!-- Ressources centralisées depuis le dépôt Asset -->
   <link rel="icon" type="image/svg+xml" href="https://raw.githack.com/FurnalityNetwork/Asset/main/Assets/FAV/Fav%20-%20Zapping.svg">
   <link rel="apple-touch-icon" href="https://raw.githack.com/FurnalityNetwork/Asset/main/Assets/FAV/Fav%20-%20Zapping.png">
-  <link rel="stylesheet" href="https://raw.githack.com/FurnalityNetwork/Asset/main/css/global.css?v=27">
-  <link rel="stylesheet" href="https://raw.githack.com/FurnalityNetwork/Asset/main/css/zapping.css?v=7">
+  <link rel="stylesheet" href="https://raw.githack.com/FurnalityNetwork/Asset/main/css/global.css?v=23">
+  <link rel="stylesheet" href="https://raw.githack.com/FurnalityNetwork/Asset/main/css/zapping.css?v=6">
+
+  <style>
+    .zapping-subnav-link {
+      display: inline-flex;
+      align-items: center;
+      height: 100%;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #525252;
+      white-space: nowrap;
+      border-bottom: 3px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .zapping-subnav-link:hover {
+      color: #000000;
+    }
+    .zapping-subnav-link.active {
+      color: #000000;
+      border-bottom-color: #c8102e;
+    }
+  </style>
 
   <!-- Scripts centralisés -->
   <script src="https://raw.githack.com/FurnalityNetwork/Asset/main/js/global.js?v=3" defer></script>
-  <script src="https://raw.githack.com/FurnalityNetwork/Asset/main/js/watch.js?v=8" defer></script>
+  <script src="https://raw.githack.com/FurnalityNetwork/Asset/main/js/watch.js?v=9" defer></script>
 </head>
 <body class="antialiased min-h-screen flex flex-col justify-between bg-[#f8f8f8] text-black">
 
   <a href="#main-content" class="skip-link">Aller au contenu principal</a>
 
-  <!-- Barre de navigation globale + Sous-bandeau Zapping -->
+  <!-- Barre de navigation globale (identique au portail Furnality) -->
   <header class="sticky top-0 z-50 w-full bg-white border-b border-[#e2e2e2]">
     <nav class="mx-auto flex max-w-7xl items-center justify-between h-16 px-4 sm:px-6 lg:px-10 gap-4" aria-label="Navigation principale Furnality">
 
@@ -76,31 +97,6 @@
       </div>
     </nav>
 
-    <!-- Sous-bandeau Zapping -->
-    <div class="border-t border-[#e2e2e2] bg-[#f8f8f8]">
-      <div class="mx-auto flex max-w-7xl items-center justify-between h-11 px-4 sm:px-6 lg:px-10 gap-4">
-        <nav class="flex items-center gap-5 sm:gap-7 h-full overflow-x-auto no-scrollbar" aria-label="Rubriques Zapping">
-          <a href="index.html#accueil" class="zapping-subnav-link">À la une</a>
-          <a href="index.html#chaines" class="zapping-subnav-link">En direct</a>
-          <a href="index.html#chaines-rails" class="zapping-subnav-link">Chaînes</a>
-          <a href="index.html#programmes" class="zapping-subnav-link">Catalogue</a>
-          <a href="index.html?format=VIDEO#programmes" class="zapping-subnav-link">Vidéos</a>
-          <a href="index.html?format=PODCAST#programmes" class="zapping-subnav-link">Podcasts</a>
-        </nav>
-
-        <form action="index.html" method="get" class="hidden sm:flex items-center relative w-56 md:w-64 flex-shrink-0" role="search">
-          <i data-lucide="search" width="14" height="14" class="text-[#525252] absolute left-3 pointer-events-none"></i>
-          <input
-            name="q"
-            type="search"
-            placeholder="Rechercher sur Zapping..."
-            aria-label="Rechercher sur Zapping"
-            class="w-full h-8 pl-8 pr-3 text-xs bg-white border border-[#d8d8d8] text-black placeholder:text-[#737373] focus:outline-none focus:border-black transition-colors"
-          >
-        </form>
-      </div>
-    </div>
-
     <!-- Tiroir de navigation mobile -->
     <div id="mobile-menu" class="hidden border-t border-[#e2e2e2] bg-white px-4 py-5 shadow-md lg:hidden">
       <div class="flex items-center justify-between pb-3 mb-3 border-b border-[#e2e2e2] text-xs text-[#525252]">
@@ -136,6 +132,31 @@
       </div>
     </div>
   </header>
+
+  <!-- Sous-bandeau Zapping (séparé du header global) -->
+  <div class="sticky top-16 z-40 w-full border-b border-[#e2e2e2] bg-[#f8f8f8]">
+    <div class="mx-auto flex max-w-7xl items-center justify-between h-11 px-4 sm:px-6 lg:px-10 gap-4">
+      <div class="flex items-center gap-5 sm:gap-7 h-full overflow-x-auto no-scrollbar" role="navigation" aria-label="Rubriques Zapping">
+        <a href="index.html#accueil" class="zapping-subnav-link">À la une</a>
+        <a href="index.html#chaines" class="zapping-subnav-link">En direct</a>
+        <a href="index.html#chaines-rails" class="zapping-subnav-link">Chaînes</a>
+        <a href="index.html#programmes" class="zapping-subnav-link">Catalogue</a>
+        <a href="index.html?format=VIDEO#programmes" class="zapping-subnav-link">Vidéos</a>
+        <a href="index.html?format=PODCAST#programmes" class="zapping-subnav-link">Podcasts</a>
+      </div>
+
+      <form action="index.html" method="get" class="hidden sm:flex items-center relative w-56 md:w-64 flex-shrink-0" role="search">
+        <i data-lucide="search" width="14" height="14" class="text-[#525252] absolute left-3 pointer-events-none"></i>
+        <input
+          name="q"
+          type="search"
+          placeholder="Rechercher sur Zapping..."
+          aria-label="Rechercher sur Zapping"
+          class="w-full h-8 pl-8 pr-3 text-xs bg-white border border-[#d8d8d8] text-black placeholder:text-[#737373] focus:outline-none focus:border-black transition-colors"
+        >
+      </form>
+    </div>
+  </div>
 
   <main id="main-content" class="flex-1" style="--channel-color: #0055ff;">
 
