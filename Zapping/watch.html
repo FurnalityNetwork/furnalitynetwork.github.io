@@ -13,17 +13,17 @@
   <link rel="icon" type="image/svg+xml" href="https://raw.githack.com/FurnalityNetwork/Asset/main/Assets/FAV/Fav%20-%20Zapping.svg">
   <link rel="apple-touch-icon" href="https://raw.githack.com/FurnalityNetwork/Asset/main/Assets/FAV/Fav%20-%20Zapping.png">
   <link rel="stylesheet" href="https://raw.githack.com/FurnalityNetwork/Asset/main/css/global.css?v=23">
-  <link rel="stylesheet" href="https://raw.githack.com/FurnalityNetwork/Asset/main/css/zapping.css?v=3">
+  <link rel="stylesheet" href="https://raw.githack.com/FurnalityNetwork/Asset/main/css/zapping.css?v=4">
 
   <!-- Scripts centralisés -->
   <script src="https://raw.githack.com/FurnalityNetwork/Asset/main/js/global.js?v=3" defer></script>
-  <script src="https://raw.githack.com/FurnalityNetwork/Asset/main/js/watch.js?v=6" defer></script>
+  <script src="https://raw.githack.com/FurnalityNetwork/Asset/main/js/watch.js?v=7" defer></script>
 </head>
 <body class="antialiased min-h-screen flex flex-col justify-between bg-[#f8f8f8] text-black">
 
   <a href="#main-content" class="skip-link">Aller au contenu principal</a>
 
-  <!-- Barre de navigation globale (identique à la home page) + Sous-bandeau Zapping -->
+  <!-- Barre de navigation globale + Sous-bandeau Zapping -->
   <header class="sticky top-0 z-50 w-full bg-white border-b border-[#e2e2e2]">
     <nav class="mx-auto flex max-w-7xl items-center justify-between h-16 px-4 sm:px-6 lg:px-10 gap-4" aria-label="Navigation principale Furnality">
 
@@ -81,10 +81,7 @@
       <div class="mx-auto flex max-w-7xl items-center justify-between h-11 px-4 sm:px-6 lg:px-10 gap-4">
         <nav class="flex items-center gap-5 sm:gap-7 h-full overflow-x-auto no-scrollbar" aria-label="Rubriques Zapping">
           <a href="index.html#accueil" class="zapping-subnav-link">À la une</a>
-          <a href="index.html#chaines" class="zapping-subnav-link inline-flex items-center gap-2">
-            <span class="bbc-live-dot" aria-hidden="true"></span>
-            <span>En direct</span>
-          </a>
+          <a href="index.html#chaines" class="zapping-subnav-link">En direct</a>
           <a href="index.html#chaines-rails" class="zapping-subnav-link">Chaînes</a>
           <a href="index.html#programmes" class="zapping-subnav-link">Catalogue</a>
           <a href="index.html?format=VIDEO#programmes" class="zapping-subnav-link">Vidéos</a>
@@ -142,7 +139,7 @@
 
   <main id="main-content" class="flex-1" style="--channel-color: #0055ff;">
 
-    <!-- SCÈNE DE LECTURE SOMBRE (Architecture BBC iPlayer) -->
+    <!-- SCÈNE DE LECTURE SOMBRE -->
     <section id="watch-stage" class="bg-black text-white pt-6 pb-12 px-4 sm:px-6 lg:px-10 border-b border-[#2e2e2e]">
       <div class="mx-auto max-w-7xl">
 
@@ -221,7 +218,7 @@
               </a>
             </div>
 
-            <!-- À suivre (BBC iPlayer Up Next) -->
+            <!-- À suivre / Autres chaînes -->
             <div id="upnext" class="hidden mt-6 pt-5 border-t border-[#2e2e2e]">
               <p class="text-xs font-bold uppercase tracking-wider text-neutral-400 mb-4">À suivre</p>
               <div id="upnext-list" class="flex flex-col gap-3.5"></div>
@@ -275,7 +272,7 @@
 
   </main>
 
-  <!-- Pied de page institutionnel noir Furnality (identique à la home page) -->
+  <!-- Pied de page institutionnel noir Furnality -->
   <footer class="bg-black text-white border-t border-[#2e2e2e] py-10 px-4 sm:px-6 lg:px-10 mt-6">
     <div class="mx-auto max-w-7xl">
 
