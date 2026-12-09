@@ -14,10 +14,10 @@
   <link rel="icon" type="image/svg+xml" href="https://raw.githack.com/FurnalityNetwork/Asset/main/Assets/FAV/Fav%20-%20Zapping.svg">
   <link rel="apple-touch-icon" href="https://raw.githack.com/FurnalityNetwork/Asset/main/Assets/FAV/Fav%20-%20Zapping.png">
   <link rel="stylesheet" href="https://raw.githack.com/FurnalityNetwork/Asset/main/css/global.css?v=23">
-  <link rel="stylesheet" href="https://raw.githack.com/FurnalityNetwork/Asset/main/css/zapping.css?v=7">
+  <link rel="stylesheet" href="https://raw.githack.com/FurnalityNetwork/Asset/main/css/zapping.css?v=8">
 
   <style>
-    /* Couleurs des pôles sur le bandeau principal (un seul filet en bas, sans doublon) */
+    /* Couleurs et animation du filet des pôles sur le bandeau principal */
     header .service-nav-link {
       position: relative;
       display: inline-flex;
@@ -25,12 +25,11 @@
       gap: 0.35rem;
       height: 100%;
       border-top: 0 !important;
-      border-bottom: 4px solid transparent !important;
+      border-bottom: 0 !important;
       box-shadow: none !important;
-      transition: border-color 0.15s ease, color 0.15s ease;
+      transition: color 0.15s ease;
     }
-    header .service-nav-link::before,
-    header .service-nav-link::after {
+    header .service-nav-link::before {
       content: none !important;
       display: none !important;
     }
@@ -41,10 +40,24 @@
     header .service-nav-link.accent-obc       { --nav-accent: #000000; }
     header .service-nav-link.accent-cran      { --nav-accent: var(--cyan, #0edfeb); }
 
-    header .service-nav-link:hover,
-    header .service-nav-link:focus-visible,
-    header .service-nav-link[aria-current="page"] {
-      border-bottom-color: var(--nav-accent, #000000) !important;
+    header .service-nav-link::after {
+      content: "" !important;
+      display: block !important;
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 4px;
+      background-color: var(--nav-accent, #000000) !important;
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      pointer-events: none;
+    }
+    header .service-nav-link:hover::after,
+    header .service-nav-link:focus-visible::after,
+    header .service-nav-link[aria-current="page"]::after {
+      transform: scaleX(1);
     }
 
     #mobile-menu .mobile-nav-link {
@@ -57,8 +70,9 @@
     #mobile-menu .mobile-nav-link.accent-obc       { border-left-color: #000000; }
     #mobile-menu .mobile-nav-link.accent-cran      { border-left-color: var(--cyan, #0edfeb); }
 
-    /* Sous-bandeau Zapping */
+    /* Sous-bandeau Zapping avec la même animation */
     .zapping-subnav-link {
+      position: relative;
       display: inline-flex;
       align-items: center;
       height: 100%;
@@ -66,15 +80,28 @@
       font-weight: 700;
       color: #525252;
       white-space: nowrap;
-      border-bottom: 3px solid transparent;
-      transition: color 0.15s ease, border-color 0.15s ease;
+      transition: color 0.15s ease;
     }
-    .zapping-subnav-link:hover {
-      color: #000000;
+    .zapping-subnav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3px;
+      background-color: #c8102e;
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      pointer-events: none;
     }
+    .zapping-subnav-link:hover,
     .zapping-subnav-link.active {
       color: #000000;
-      border-bottom-color: #c8102e;
+    }
+    .zapping-subnav-link:hover::after,
+    .zapping-subnav-link.active::after {
+      transform: scaleX(1);
     }
   </style>
 
