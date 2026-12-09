@@ -21,14 +21,14 @@
   <link rel="icon" type="image/svg+xml" href="https://raw.githack.com/FurnalityNetwork/Asset/main/Assets/FAV/Fav%20-%20news.svg">
   <link rel="apple-touch-icon" href="https://raw.githack.com/FurnalityNetwork/Asset/main/Assets/FAV/Fav%20-%20news.png">
   <link rel="stylesheet" href="https://raw.githack.com/FurnalityNetwork/Asset/main/css/global.css?v=20">
-  <link rel="stylesheet" href="https://raw.githack.com/FurnalityNetwork/Asset/main/css/news.css?v=9">
+  <link rel="stylesheet" href="https://raw.githack.com/FurnalityNetwork/Asset/main/css/news.css?v=10">
 
   <!-- Scripts centralisés -->
   <script src="https://raw.githack.com/FurnalityNetwork/Asset/main/js/global.js?v=1"></script>
 </head>
 <body class="bg-white text-gray-900 antialiased min-h-screen flex flex-col justify-between" data-page="article">
 
-  <!-- Navigation principale -->
+  <!-- 1er bandeau : Navigation principale (identique Portail & Zapping) -->
   <header class="top-nav fixed top-0 z-50 w-full px-6 py-4 md:px-12 bg-white/95 backdrop-blur-md border-b border-gray-200">
     <nav class="relative mx-auto flex max-w-7xl items-center justify-between gap-6" aria-label="Navigation principale">
 
@@ -47,7 +47,7 @@
       <div class="hidden lg:flex items-center gap-6 xl:gap-8">
         <a href="https://furnality.pages.dev" class="nav-link text-xs font-bold uppercase tracking-wider transition-colors text-gray-600 hover:text-black">ACCUEIL</a>
         <a href="https://furnality.pages.dev/Zapping" class="nav-link text-xs font-bold uppercase tracking-wider transition-colors text-gray-600 hover:text-black">ZAPPING</a>
-        <a href="https://furnality.pages.dev/news/" class="nav-link text-xs font-bold uppercase tracking-wider transition-colors text-black">NEWS</a>
+        <a href="https://furnality.pages.dev/news/" class="nav-link active text-xs font-bold uppercase tracking-wider transition-colors text-black">NEWS</a>
         <a href="https://officebroadcaster.pages.dev" class="nav-link text-xs font-bold uppercase tracking-wider transition-colors text-gray-600 hover:text-black inline-flex items-center gap-1" title="Site externe à Furnality">OFFICE BROADCASTER <i data-lucide="arrow-up-right" width="12" height="12" aria-hidden="true"></i></a>
         <a href="https://audiovisuel.pages.dev" class="nav-link text-xs font-bold uppercase tracking-wider transition-colors text-gray-600 hover:text-black inline-flex items-center gap-1" title="Site externe à Furnality">CRAN <i data-lucide="arrow-up-right" width="12" height="12" aria-hidden="true"></i></a>
       </div>
@@ -64,7 +64,7 @@
       <div id="mobile-menu" class="mobile-menu hidden absolute top-full left-0 right-0 flex-col gap-4 p-6 bg-white border-b border-gray-200 shadow-lg lg:hidden">
         <a href="https://furnality.pages.dev" class="nav-link">ACCUEIL</a>
         <a href="https://furnality.pages.dev/Zapping" class="nav-link">ZAPPING</a>
-        <a href="https://furnality.pages.dev/news/" class="nav-link">NEWS</a>
+        <a href="https://furnality.pages.dev/news/" class="nav-link active">NEWS</a>
         <a href="https://officebroadcaster.pages.dev" class="nav-link inline-flex items-center gap-1" title="Site externe à Furnality">OFFICE BROADCASTER <i data-lucide="arrow-up-right" width="12" height="12" aria-hidden="true"></i></a>
         <a href="https://audiovisuel.pages.dev" class="nav-link inline-flex items-center gap-1" title="Site externe à Furnality">CRAN <i data-lucide="arrow-up-right" width="12" height="12" aria-hidden="true"></i></a>
         <a href="mailto:furnality@gmail.com" class="primary-button text-center mt-2">Contact</a>
@@ -76,7 +76,7 @@
   <div class="n-progress" id="n-progress"></div>
 
   <main class="n-main pt-20">
-    <!-- Bandeau éditorial & rubriques -->
+    <!-- 2e & 3e bandeaux : Éditorial & rubriques -->
     <div class="n-band">
       <div class="n-band-top">
         <div class="n-wrap">
@@ -99,8 +99,8 @@
             <a href="index.html">À la une</a>
           </nav>
           <button type="button" class="n-cat-scroll" id="n-cat-next" aria-label="Défiler les rubriques vers la droite" hidden>&#8250;</button>
-          <button type="button" class="n-cat-all" id="n-cat-toggle" aria-expanded="false" title="Afficher toutes les rubriques">
-            <span>Toutes</span>
+          <button type="button" class="n-cat-all is-hidden" id="n-cat-toggle" aria-expanded="false" aria-hidden="true" title="Afficher toutes les rubriques">
+            <span class="n-cat-all-label">Toutes</span>
             <svg class="n-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
           </button>
         </div>
@@ -112,7 +112,7 @@
     </div>
   </main>
 
-  <!-- Pied de page officiel -->
+  <!-- Pied de page officiel (identique Portail & Zapping) -->
   <footer class="bg-white border-t border-gray-200 py-12 px-6">
     <div class="max-w-7xl mx-auto">
       <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-8 pb-10 border-b border-gray-200 text-xs">
@@ -161,6 +161,6 @@
     </div>
   </footer>
 
-  <script src="https://raw.githack.com/FurnalityNetwork/Asset/main/js/news.js?v=9"></script>
+  <script src="https://raw.githack.com/FurnalityNetwork/Asset/main/js/news.js?v=10"></script>
 </body>
 </html>
