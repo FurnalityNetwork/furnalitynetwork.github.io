@@ -3,325 +3,419 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Furnality — Société de production et de diffusion médiatique indépendante</title>
-  <meta name="description" content="Du Son, de l’Image, une Famille. Présentation officielle du studio Furnality, média francophone et indépendant basé à Nouméa, Nouvelle-Calédonie.">
+  <title>Furnality — Groupe audiovisuel et médiatique indépendant</title>
+  <meta name="description" content="Du Son, de l’Image, une Famille. Portail officiel de Furnality : télévision, radio, information et production audiovisuelle indépendante depuis Nouméa, Nouvelle-Calédonie.">
 
   <!-- Tailwind CSS & Lucide Icons -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
 
   <!-- Ressources centralisées depuis le dépôt Asset -->
-<link rel="icon" type="image/svg+xml" href="https://raw.githack.com/FurnalityNetwork/Asset/main/Assets/FAV/Fav%20-%20Furnality.svg">
-<link rel="apple-touch-icon" href="https://raw.githack.com/FurnalityNetwork/Asset/main/Assets/FAV/Fav%20-%20Furnality.png">
-  <link rel="stylesheet" href="https://raw.githack.com/FurnalityNetwork/Asset/main/css/global.css?v=20">
+  <link rel="icon" type="image/svg+xml" href="https://raw.githack.com/FurnalityNetwork/Asset/main/Assets/FAV/Fav%20-%20Furnality.svg">
+  <link rel="apple-touch-icon" href="https://raw.githack.com/FurnalityNetwork/Asset/main/Assets/FAV/Fav%20-%20Furnality.png">
+  <link rel="stylesheet" href="https://raw.githack.com/FurnalityNetwork/Asset/main/css/global.css?v=22">
+  <link rel="stylesheet" href="https://raw.githack.com/FurnalityNetwork/Asset/main/css/home.css?v=1">
 
-  <!-- Script global centralisé -->
-  <script src="https://raw.githack.com/FurnalityNetwork/Asset/main/js/global.js?v=1"></script>
+  <!-- Scripts centralisés -->
+  <script src="https://raw.githack.com/FurnalityNetwork/Asset/main/js/global.js?v=3" defer></script>
+  <script src="https://raw.githack.com/FurnalityNetwork/Asset/main/js/home.js?v=1" defer></script>
 </head>
-<body class="bg-white text-gray-900 antialiased min-h-screen flex flex-col justify-between">
+<body class="antialiased min-h-screen flex flex-col justify-between bg-[#f8f8f8] text-black">
 
-  <!-- Navigation principale -->
-  <header class="top-nav fixed top-0 z-50 w-full px-6 py-4 md:px-12 bg-white/95 backdrop-blur-md border-b border-gray-200">
-    <nav class="relative mx-auto flex max-w-7xl items-center justify-between gap-6" aria-label="Navigation principale">
+  <a href="#main-content" class="skip-link">Aller au contenu principal</a>
 
-      <!-- Zone logos : Furnality (cliquable) | service -->
-      <div class="logo-box flex items-center gap-3 select-none flex-shrink-0">
-        <a href="https://furnality.pages.dev" class="flex-shrink-0" title="Retour à l'accueil Furnality">
+  <!-- Barre de navigation globale -->
+  <header class="sticky top-0 z-50 w-full bg-white border-b border-[#e2e2e2]">
+    <nav class="mx-auto flex max-w-7xl items-center justify-between h-16 px-4 sm:px-6 lg:px-10 gap-4" aria-label="Navigation principale Furnality">
+
+      <!-- Identité & Marque -->
+      <div class="flex items-center gap-3.5 flex-shrink-0">
+        <a href="https://furnality.pages.dev" class="inline-flex items-center py-2" title="Accueil Furnality">
           <img src="https://raw.githack.com/FurnalityNetwork/Asset/main/Assets/STD/STUDIO/Furnality%20Logo.svg" alt="Furnality" class="h-7 w-auto object-contain" onerror="this.style.display='none'">
         </a>
-        <span class="logo-separator text-xs text-gray-300">|</span>
-        <span class="text-xs font-bold tracking-widest text-gray-500 uppercase">Furnality</span>
+        <span class="h-5 w-px bg-[#d8d8d8]" aria-hidden="true"></span>
+        <span class="hidden sm:inline-block text-xs font-bold tracking-widest text-black uppercase">Portail</span>
       </div>
 
-      <!-- Liens -->
-      <div class="hidden lg:flex items-center gap-6 xl:gap-8">
-        <a href="https://furnality.pages.dev" class="nav-link text-xs font-bold uppercase tracking-wider transition-colors text-black">ACCUEIL</a>
-        <a href="https://furnality.pages.dev/Zapping" class="nav-link text-xs font-bold uppercase tracking-wider transition-colors text-gray-600 hover:text-black">ZAPPING</a>
-        <a href="https://furnality.pages.dev/news" class="nav-link text-xs font-bold uppercase tracking-wider transition-colors text-gray-600 hover:text-black">NEWS</a>
-        <a href="https://officebroadcaster.pages.dev/" class="nav-link text-xs font-bold uppercase tracking-wider transition-colors text-gray-600 hover:text-black inline-flex items-center gap-1" title="Site externe à Furnality">OFFICE BROADCASTER <i data-lucide="arrow-up-right" width="12" height="12" aria-hidden="true"></i></a>
-        <a href="https://audiovisuel.pages.dev" class="nav-link text-xs font-bold uppercase tracking-wider transition-colors text-gray-600 hover:text-black inline-flex items-center gap-1" title="Site externe à Furnality">CRAN <i data-lucide="arrow-up-right" width="12" height="12" aria-hidden="true"></i></a>
+      <!-- Liens de pôles -->
+      <div class="hidden lg:flex items-center h-full gap-5 xl:gap-7">
+        <a href="https://furnality.pages.dev" aria-current="page" class="service-nav-link accent-furnality">
+          Accueil
+        </a>
+        <a href="https://furnality.pages.dev/Zapping" class="service-nav-link accent-tv">
+          Zapping TV
+        </a>
+        <a href="https://furnality.pages.dev/Radio" class="service-nav-link accent-radio">
+          Radio &amp; RFF
+        </a>
+        <a href="https://furnality.pages.dev/news" class="service-nav-link accent-news">
+          News
+        </a>
+        <a href="https://officebroadcaster.pages.dev/" class="service-nav-link accent-obc" title="Accéder à Office BroadCaster">
+          Office BroadCaster
+          <i data-lucide="arrow-up-right" width="13" height="13" class="text-neutral-400" aria-hidden="true"></i>
+        </a>
+        <a href="https://audiovisuel.pages.dev" class="service-nav-link accent-cran" title="Accéder au CRAN">
+          CRAN
+          <i data-lucide="arrow-up-right" width="13" height="13" class="text-neutral-400" aria-hidden="true"></i>
+        </a>
       </div>
 
-      <!-- Contact + menu mobile -->
-      <div class="flex items-center gap-3 flex-shrink-0">
-        <a href="mailto:furnality@gmail.com" class="primary-button hidden lg:inline-flex">Contact</a>
-        <button id="menu-button" type="button" class="inline-flex h-10 w-10 items-center justify-center border border-gray-200 lg:hidden" aria-label="Ouvrir le menu">
-          <i data-lucide="menu" width="18" height="18"></i>
+      <!-- Heure locale du visiteur + Contact + Menu mobile -->
+      <div class="flex items-center gap-3 sm:gap-4 flex-shrink-0">
+        <span id="visitor-local-clock" class="hidden md:inline-block text-xs font-bold text-[#525252] tracking-wide">
+          Heure locale
+        </span>
+        <a href="mailto:furnality@gmail.com" class="hidden sm:inline-flex items-center justify-center bg-black text-white text-xs font-bold uppercase tracking-wider px-4 h-10 hover:bg-[#c8102e] transition-colors">
+          Contact
+        </a>
+        <button id="menu-button" type="button" class="inline-flex h-10 w-10 items-center justify-center border border-[#d8d8d8] text-black hover:bg-neutral-100 lg:hidden" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile-menu">
+          <i data-lucide="menu" width="20" height="20"></i>
         </button>
       </div>
-
-      <!-- Menu mobile -->
-      <div id="mobile-menu" class="mobile-menu hidden absolute top-full left-0 right-0 flex-col gap-4 p-6 bg-white border-b border-gray-200 shadow-lg lg:hidden">
-        <a href="https://furnality.pages.dev" class="nav-link">ACCUEIL</a>
-        <a href="https://furnality.pages.dev/Zapping" class="nav-link">ZAPPING</a>
-        <a href="https://furnality.pages.dev/news" class="nav-link">NEWS</a>
-        <a href="https://officebroadcaster.pages.dev/" class="nav-link inline-flex items-center gap-1" title="Site externe à Furnality">OFFICE BROADCASTER <i data-lucide="arrow-up-right" width="12" height="12" aria-hidden="true"></i></a>
-        <a href="https://audiovisuel.pages.dev" class="nav-link inline-flex items-center gap-1" title="Site externe à Furnality">CRAN <i data-lucide="arrow-up-right" width="12" height="12" aria-hidden="true"></i></a>
-        <a href="mailto:furnality@gmail.com" class="primary-button text-center mt-2">Contact</a>
-      </div>
     </nav>
+
+    <!-- Tiroir de navigation mobile -->
+    <div id="mobile-menu" class="hidden border-t border-[#e2e2e2] bg-white px-4 py-5 shadow-md lg:hidden">
+      <div class="flex items-center justify-between pb-3 mb-3 border-b border-[#e2e2e2] text-xs text-[#525252]">
+        <span class="font-bold uppercase tracking-wider text-black">Navigation</span>
+        <span id="mobile-visitor-clock" class="font-bold">Heure locale</span>
+      </div>
+      <div class="flex flex-col sm:grid sm:grid-cols-2 gap-2 text-sm font-bold">
+        <a href="https://furnality.pages.dev" class="py-2.5 px-3 bg-[#f8f8f8] text-black border-l-4 border-black">
+          Accueil
+        </a>
+        <a href="https://furnality.pages.dev/Zapping" class="py-2.5 px-3 hover:bg-[#f8f8f8] text-black border-l-4" style="border-left-color: var(--cos-primary, #0055ff);">
+          Zapping TV
+        </a>
+        <a href="https://furnality.pages.dev/Radio" class="py-2.5 px-3 hover:bg-[#f8f8f8] text-black border-l-4" style="border-left-color: var(--rdo-primary, #004dff);">
+          Radio &amp; RFF
+        </a>
+        <a href="https://furnality.pages.dev/news" class="py-2.5 px-3 hover:bg-[#f8f8f8] text-black border-l-4" style="border-left-color: var(--n-red, #ff1d25);">
+          Furnality News
+        </a>
+        <a href="https://officebroadcaster.pages.dev/" class="py-2.5 px-3 flex items-center justify-between hover:bg-[#f8f8f8] text-black border-l-4 border-black">
+          <span>Office BroadCaster</span>
+          <i data-lucide="arrow-up-right" width="14" height="14"></i>
+        </a>
+        <a href="https://audiovisuel.pages.dev" class="py-2.5 px-3 flex items-center justify-between hover:bg-[#f8f8f8] text-black border-l-4" style="border-left-color: var(--blue, #226b94);">
+          <span>CRAN</span>
+          <i data-lucide="arrow-up-right" width="14" height="14"></i>
+        </a>
+      </div>
+      <div class="mt-4 pt-4 border-t border-[#e2e2e2]">
+        <a href="mailto:furnality@gmail.com" class="block w-full text-center bg-black hover:bg-[#c8102e] text-white text-xs font-bold uppercase tracking-wider py-3 transition-colors">
+          Contacter Furnality
+        </a>
+      </div>
+    </div>
   </header>
 
-  <main class="pt-20">
+  <main id="main-content" class="flex-1">
 
-    <!-- Bloc 1 : Planche Nouveautés & Informations du Studio -->
-    <section id="accueil" class="hero relative border-b border-gray-200 px-6 py-14 md:py-16 md:px-12">
-      <div class="relative mx-auto w-full max-w-7xl z-10">
+    <!-- SECTION 1 : GRILLE ÉDITORIALE ASYMÉTRIQUE "À LA UNE" -->
+    <section aria-labelledby="heading-une" class="py-6 sm:py-8 px-4 sm:px-6 lg:px-10">
+      <div class="mx-auto max-w-7xl">
 
-        <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-8 border-b border-gray-200">
-          <div class="flex items-center gap-3">
-            <span class="inline-block w-2.5 h-2.5" style="background: var(--d9-mvc-primary);"></span>
-            <p class="eyebrow">Planche Studio · Dernières nouveautés & informations</p>
-          </div>
-          <span id="home-noumea-clock" class="text-xs font-mono text-gray-500">Nouméa</span>
+        <div class="flex items-baseline justify-between gap-4 pb-4">
+          <h1 id="heading-une" class="text-xl sm:text-2xl font-bold tracking-tight">
+            <a href="https://furnality.pages.dev/news" class="section-heading-link">
+              <span>À la une du réseau</span>
+              <svg viewBox="0 0 32 32" width="14" height="14" fill="currentColor" aria-hidden="true">
+                <path d="M21.6 14.3 5.5 31h6.4l14.6-15L11.9 1H5.5l16.1 16.7z"></path>
+              </svg>
+            </a>
+          </h1>
+          <a href="https://furnality.pages.dev/news" class="text-sm font-bold text-black hover:text-[#c8102e] hover:underline underline-offset-4">
+            Toute la rédaction
+          </a>
         </div>
 
-        <div class="grid gap-8 lg:grid-cols-12 items-stretch">
-          <!-- Carte principale de la planche -->
-          <div class="lg:col-span-7 border border-gray-200 bg-gray-50 p-8 md:p-10 flex flex-col justify-between gap-8">
-            <div>
-              <p class="eyebrow text-xs mb-3">Informations du Studio · Furnality</p>
-              <h1 class="text-3xl md:text-5xl font-bold tracking-tight text-black leading-tight">
-                Furnality fait vivre les récits à l’image et au son.
-              </h1>
-              <p class="mt-5 text-base md:text-lg text-gray-600 leading-relaxed">
-                Nous concevons, produisons et diffusons des expériences télévisées, radiophoniques et médiatiques francophones basées en Nouvelle-Calédonie.
+        <div id="bbc-style-news-grid" class="editorial-grid">
+          <div class="area-p1 bg-white p-4 space-y-4">
+            <div class="aspect-video bg-neutral-200 animate-pulse"></div>
+            <div class="h-7 bg-neutral-200 w-3/4 animate-pulse"></div>
+            <div class="h-4 bg-neutral-200 w-full animate-pulse"></div>
+          </div>
+          <div class="area-p2 bg-white p-3 space-y-3">
+            <div class="aspect-video bg-neutral-200 animate-pulse"></div>
+            <div class="h-5 bg-neutral-200 w-5/6 animate-pulse"></div>
+          </div>
+          <div class="area-p3 bg-white p-3 space-y-3">
+            <div class="aspect-video bg-neutral-200 animate-pulse"></div>
+            <div class="h-5 bg-neutral-200 w-5/6 animate-pulse"></div>
+          </div>
+          <div class="area-p4 bg-white p-3 space-y-3">
+            <div class="aspect-video bg-neutral-200 animate-pulse"></div>
+            <div class="h-5 bg-neutral-200 w-5/6 animate-pulse"></div>
+          </div>
+          <div class="area-p5 bg-white p-3 space-y-3">
+            <div class="aspect-video bg-neutral-200 animate-pulse"></div>
+            <div class="h-5 bg-neutral-200 w-5/6 animate-pulse"></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 2 : VITRINE ANTENNES & FLUX -->
+    <section id="antennes" aria-labelledby="heading-antennes" class="bg-black text-white py-10 sm:py-12 px-4 sm:px-6 lg:px-10 mt-4">
+      <div class="mx-auto max-w-7xl">
+
+        <div class="flex flex-wrap items-end justify-between gap-4 pb-6 border-b border-[#2e2e2e]">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider mb-1.5" style="color: var(--cyan, #0edfeb);">
+              Diffusion Continue · TV, Radio &amp; Production
+            </p>
+            <h2 id="heading-antennes" class="text-2xl sm:text-3xl font-bold tracking-tight text-white">
+              Les antennes et pôles du groupe
+            </h2>
+          </div>
+          <a href="https://furnality.pages.dev/Zapping" class="inline-flex items-center gap-2 bg-white text-black text-sm font-bold px-4 py-2.5 hover:bg-[#c8102e] hover:text-white transition-colors">
+            <span>Ouvrir le Zapping</span>
+            <i data-lucide="play" width="15" height="15" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="grid gap-5 md:grid-cols-3 pt-6">
+
+          <!-- Carte 1 : Télévision & Zapping -->
+          <article class="bg-[#141414] flex flex-col justify-between border-t-4" style="border-top-color: var(--cos-primary, #0055ff);">
+            <div class="p-6 space-y-3">
+              <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-neutral-400">
+                <span>01 · Télévision &amp; Flux</span>
+                <span class="text-white px-2 py-0.5 text-[11px]" style="background-color: var(--cos-primary, #0055ff);">ZAPPING</span>
+              </div>
+              <h3 class="text-xl font-bold text-white leading-snug">
+                <a href="https://furnality.pages.dev/Zapping" class="hover:underline underline-offset-4">
+                  Les chaînes thématiques et généralistes en accès libre
+                </a>
+              </h3>
+              <p class="text-sm text-neutral-300 leading-relaxed">
+                De CenterofStream à ONE en passant par SoundofSkully, Streaming Game FR ou Direct 9 : suivez nos directs, événements et replays.
               </p>
             </div>
-
-            <div class="flex flex-wrap gap-4 pt-2">
-              <a href="https://furnality.pages.dev/Zapping" class="primary-button">Découvrir le Zapping</a>
-              <a href="#studio" class="secondary-button">À propos du Studio</a>
-            </div>
-          </div>
-
-          <!-- Colonne droite : Fil des dernières nouveautés du Studio -->
-          <div class="lg:col-span-5 flex flex-col justify-between border border-gray-200 bg-white divide-y divide-gray-200">
-            <div class="p-5 bg-gray-50">
-              <p class="eyebrow text-xs" style="color: var(--d9-mvc-primary);">À la une · Dernière info</p>
-              <a id="hero-news-link" href="https://furnality.pages.dev/news" class="block mt-2 group">
-                <h2 id="hero-news-title" class="text-base font-bold text-black group-hover:underline leading-snug">
-                  Chargement des dernières informations du réseau…
-                </h2>
-                <p id="hero-news-meta" class="text-xs text-gray-500 mt-1.5">Furnality News</p>
+            <div class="px-6 pb-6 pt-2">
+              <a href="https://furnality.pages.dev/Zapping" class="inline-flex items-center justify-between w-full bg-[#262626] hover:bg-[#0055ff] text-white text-sm font-bold px-4 py-3 transition-colors">
+                <span>Regarder les chaînes</span>
+                <i data-lucide="arrow-right" width="16" height="16"></i>
               </a>
             </div>
-
-            <div class="p-5 space-y-1.5">
-              <span class="text-[11px] font-mono font-bold text-gray-400 uppercase">Production & Archivage</span>
-              <p class="text-sm font-bold text-black">Consolidation d’Office BroadCaster (OBC) & SANA</p>
-              <p class="text-xs text-gray-600 leading-relaxed">Production, animation, régie et archivage audiovisuel réunis au sein du studio.</p>
-            </div>
-
-            <div class="p-5 space-y-1.5">
-              <span class="text-[11px] font-mono font-bold text-gray-400 uppercase">Régulation & Éthique</span>
-              <p class="text-sm font-bold text-black">Déploiement du CRAN sur l’ensemble du réseau</p>
-              <p class="text-xs text-gray-600 leading-relaxed">Charte 100 % humaine sans IA, quota francophone et transparence des sources.</p>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- Bloc 2 : Présentation du Studio -->
-    <section id="studio" class="section-space line-top py-16 px-6 md:px-12">
-      <div class="section-inner max-w-7xl mx-auto">
-        <div class="grid gap-12 lg:grid-cols-12">
-          <div class="lg:col-span-4 space-y-3">
-            <p class="eyebrow">01 — À propos du Studio</p>
-            <h2 class="text-3xl font-bold text-black leading-tight">Un groupe média indépendant né en 2018.</h2>
-            <p class="text-sm text-gray-500 leading-relaxed">
-              Basé à Nouméa en Nouvelle-Calédonie, Furnality réunit création éditoriale, habillage d’antenne, diffusion continue et production audiovisuelle.
-            </p>
-          </div>
-
-          <div class="lg:col-span-8 space-y-6 text-gray-600 leading-relaxed">
-            <p class="text-lg text-black font-semibold">
-              Furnality rassemble création, stratégie éditoriale et maîtrise technique pour transformer chaque projet en rendez-vous médiatique.
-            </p>
-            <p>
-              Fondé en mars 2018 sous l’impulsion d’une démarche indépendante et artisanale, le studio a évolué au fil des années pour structurer un véritable écosystème francophone : chaînes thématiques, stations de radio, pôle d’information Furnality News, plateforme numérique Zapping et studio de production Office BroadCaster.
-            </p>
-            <p>
-              Notre mission reste inchangée : défendre une création libre, lisible et authentique, portée par des équipes et des créateurs humains, loin des formats standardisés.
-            </p>
-
-            <!-- Repères clés du Studio -->
-            <div class="grid grid-cols-2 sm:grid-cols-4 border border-gray-200 bg-gray-50">
-              <div class="p-5 border-b sm:border-b-0 border-r border-gray-200">
-                <p class="text-2xl font-bold text-black">2018</p>
-                <p class="text-xs text-gray-500 uppercase tracking-wider mt-1">Fondation du studio</p>
-              </div>
-              <div class="p-5 border-b sm:border-b-0 sm:border-r border-gray-200">
-                <p class="text-2xl font-bold text-black">Nouméa</p>
-                <p class="text-xs text-gray-500 uppercase tracking-wider mt-1">Nouvelle-Calédonie</p>
-              </div>
-              <div class="p-5 border-r border-gray-200">
-                <p class="text-2xl font-bold text-black">20</p>
-                <p class="text-xs text-gray-500 uppercase tracking-wider mt-1">Stations RFF & Radio</p>
-              </div>
-              <div class="p-5">
-                <p class="text-2xl font-bold text-black">100 %</p>
-                <p class="text-xs text-gray-500 uppercase tracking-wider mt-1">Indépendant & Sans IA</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Bloc 3 : Domaines d'Antenne -->
-    <section id="expertises" class="section-space line-top bg-gray-50 py-16 px-6 md:px-12 border-t border-gray-200">
-      <div class="section-inner max-w-7xl mx-auto">
-        <p class="eyebrow mb-2">02 — Domaines d'Antenne</p>
-        <h2 class="text-3xl font-bold text-black mb-10">Trois piliers de diffusion.</h2>
-
-        <div class="grid gap-6 md:grid-cols-3">
-          <a href="https://furnality.pages.dev/Zapping" class="group p-8 border border-gray-200 border-t-4 bg-white flex flex-col justify-between gap-6 hover:border-black transition-colors" style="border-top-color: var(--cos-primary);">
-            <div class="space-y-4">
-              <span class="text-xs font-mono font-bold text-gray-400">01 / TV</span>
-              <h3 class="text-xl font-bold text-black group-hover:underline">Télévision & Flux</h3>
-              <p class="text-sm text-gray-600 leading-relaxed">Émissions, captations, habillages visuels et régie multicaméra pour les canaux du réseau.</p>
-            </div>
-            <span class="text-xs font-bold uppercase tracking-wider text-black inline-flex items-center gap-2">
-              Accéder au Zapping <i data-lucide="arrow-right" width="14" height="14"></i>
-            </span>
-          </a>
-
-          <a href="https://furnality.pages.dev/Radio" class="group p-8 border border-gray-200 border-t-4 bg-white flex flex-col justify-between gap-6 hover:border-black transition-colors" style="border-top-color: var(--rdo-primary);">
-            <div class="space-y-4">
-              <span class="text-xs font-mono font-bold text-gray-400">02 / RADIO</span>
-              <h3 class="text-xl font-bold text-black group-hover:underline">Radio & Podcasts</h3>
-              <p class="text-sm text-gray-600 leading-relaxed">Formats audio, habillages sonores et programmation musicale continue pour Furnality Radio et le réseau RFF.</p>
-            </div>
-            <span class="text-xs font-bold uppercase tracking-wider text-black inline-flex items-center gap-2">
-              Écouter la radio <i data-lucide="arrow-right" width="14" height="14"></i>
-            </span>
-          </a>
-
-          <a href="https://officebroadcaster.pages.dev/" class="group p-8 border border-gray-200 border-t-4 bg-white flex flex-col justify-between gap-6 hover:border-black transition-colors" style="border-top-color: var(--d9-mvc-primary);">
-            <div class="space-y-4">
-              <span class="text-xs font-mono font-bold text-gray-400">03 / MÉDIAS</span>
-              <h3 class="text-xl font-bold text-black group-hover:underline">Création Numérique</h3>
-              <p class="text-sm text-gray-600 leading-relaxed">Séries vidéo, contenus sociaux, animation, archivage et formats courts pensés pour la distribution moderne.</p>
-            </div>
-            <span class="text-xs font-bold uppercase tracking-wider text-black inline-flex items-center gap-2">
-              Découvrir Office BroadCaster <i data-lucide="arrow-right" width="14" height="14"></i>
-            </span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Bloc 4 : Furnality News (dynamique depuis Cloudflare D1) -->
-    <section id="actualites" class="section-space line-top py-16 px-6 md:px-12 border-t border-gray-200">
-      <div class="section-inner max-w-7xl mx-auto">
-        <div class="flex flex-wrap items-end justify-between gap-4 mb-10">
-          <div>
-            <p class="eyebrow mb-2">03 — Rédaction</p>
-            <h2 class="text-3xl font-bold text-black">Furnality News.</h2>
-          </div>
-          <a href="https://furnality.pages.dev/news" class="secondary-button">Toute l’actualité</a>
-        </div>
-
-        <div id="home-news-grid" class="grid gap-6 md:grid-cols-3">
-          <div class="p-6 border border-gray-200 bg-gray-50 space-y-3">
-            <div class="aspect-video bg-gray-200"></div>
-            <div class="h-4 bg-gray-200 w-24"></div>
-            <div class="h-6 bg-gray-200 w-full"></div>
-          </div>
-          <div class="p-6 border border-gray-200 bg-gray-50 space-y-3">
-            <div class="aspect-video bg-gray-200"></div>
-            <div class="h-4 bg-gray-200 w-24"></div>
-            <div class="h-6 bg-gray-200 w-full"></div>
-          </div>
-          <div class="p-6 border border-gray-200 bg-gray-50 space-y-3">
-            <div class="aspect-video bg-gray-200"></div>
-            <div class="h-4 bg-gray-200 w-24"></div>
-            <div class="h-6 bg-gray-200 w-full"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Bloc 5 : CRAN + Dernières informations du régulateur -->
-    <section id="cran" class="section-space line-top bg-gray-50 py-16 px-6 md:px-12 border-t border-gray-200">
-      <div class="section-inner max-w-7xl mx-auto">
-        <div class="flex flex-wrap items-end justify-between gap-4 mb-10">
-          <div>
-            <p class="eyebrow mb-2">04 — Régulation & Éthique (CRAN)</p>
-            <h2 class="text-3xl font-bold text-black">Dernières informations du CRAN.</h2>
-          </div>
-          <div class="flex flex-wrap gap-3">
-            <a href="https://audiovisuel.pages.dev" class="secondary-button">Espace CRAN</a>
-            <a href="https://audiovisuel.pages.dev/signaler.html" class="secondary-button">Signaler un contenu</a>
-          </div>
-        </div>
-
-        <div class="grid gap-6 md:grid-cols-3">
-          <article class="p-6 border border-gray-200 bg-white space-y-3">
-            <div class="flex items-center justify-between text-[11px] font-mono text-gray-400 uppercase">
-              <span>Charte éditoriale</span>
-              <span>CRAN</span>
-            </div>
-            <h3 class="text-lg font-bold text-black leading-snug">Interdiction stricte des contenus générés par IA</h3>
-            <p class="text-xs text-gray-600 leading-relaxed">
-              Le CRAN rappelle l’interdiction formelle de diffuser des visuels, textes, voix ou musiques générés par intelligence artificielle sur l’ensemble des antennes Furnality.
-            </p>
           </article>
 
-          <article class="p-6 border border-gray-200 bg-white space-y-3">
-            <div class="flex items-center justify-between text-[11px] font-mono text-gray-400 uppercase">
-              <span>Diversité & Langue</span>
-              <span>CRAN</span>
-            </div>
-            <h3 class="text-lg font-bold text-black leading-snug">Suivi du quota de 50 % de création francophone</h3>
-            <p class="text-xs text-gray-600 leading-relaxed">
-              Contrôle régulier des grilles TV et radio afin de garantir au moins 50 % de productions, œuvres et programmes francophones sur le réseau.
-            </p>
-          </article>
-
-          <article class="p-6 border border-gray-200 bg-white space-y-3">
-            <div class="flex items-center justify-between text-[11px] font-mono text-gray-400 uppercase">
-              <span>Transparence & Droits</span>
-              <span>CRAN</span>
-            </div>
-            <h3 class="text-lg font-bold text-black leading-snug">Attribution obligatoire des sources et archives</h3>
-            <p class="text-xs text-gray-600 leading-relaxed">
-              Chaque création, extrait ou archive diffusé doit mentionner clairement son auteur, son diffuseur d’origine ou ses crédits de référence.
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Bloc 6 : Contact / Office BroadCaster (avec logo OBC) -->
-    <section id="contact" class="section-space line-top py-16 px-6 md:px-12 border-t border-gray-200">
-      <div class="section-inner max-w-7xl mx-auto">
-        <div class="feature-panel p-8 md:p-10 bg-gray-50 border border-gray-200 border-l-4" style="border-left-color: var(--accent-black);">
-          <div class="grid gap-8 lg:grid-cols-12 items-center">
-            <div class="lg:col-span-8">
-<div class="flex items-center gap-4 mb-4">
-  <img
-    src="https://raw.githack.com/FurnalityNetwork/Asset/main/Assets/STD/STUDIO/OBC%20-%20Office%20BroadCaster.svg"
-    alt="Logo Office BroadCaster"
-    class="h-10 w-auto object-contain"
-    onerror="this.style.display='none'; document.getElementById('obc-logo-fallback').classList.remove('hidden');"
-  >
-  <span id="obc-logo-fallback" class="hidden px-3 py-1 bg-black text-white text-xs font-bold tracking-widest uppercase">OFFICE BROADCASTER</span>
-</div>
-              <h2 class="text-3xl font-bold text-black">Prendre l'antenne sur le réseau.</h2>
-              <p class="mt-4 text-gray-600 leading-relaxed max-w-2xl">
-                Projets de diffusion, partenariats de flux ou propositions de contenus : contactez la régie pour rejoindre l'antenne.
+          <!-- Carte 2 : Radio & RFF -->
+          <article class="bg-[#141414] flex flex-col justify-between border-t-4" style="border-top-color: var(--rdo-primary, #004dff);">
+            <div class="p-6 space-y-3">
+              <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-neutral-400">
+                <span>02 · Radio &amp; Podcasts</span>
+                <span class="text-white px-2 py-0.5 text-[11px]" style="background-color: var(--rdo-indigo, #5a189a);">20 ANTENNES</span>
+              </div>
+              <h3 class="text-xl font-bold text-white leading-snug">
+                <a href="https://furnality.pages.dev/Radio" class="hover:underline underline-offset-4">
+                  Furnality Radio &amp; Radio Francophone de Furnality (RFF)
+                </a>
+              </h3>
+              <p class="text-sm text-neutral-300 leading-relaxed">
+                Programmation musicale continue, décrochages territoriaux à travers 20 antennes francophones et créations sonores originales.
               </p>
             </div>
-
-            <div class="lg:col-span-4 lg:text-right">
-              <a href="https://officebroadcaster.pages.dev/" class="primary-button inline-flex">
-                Contacter la régie
+            <div class="px-6 pb-6 pt-2">
+              <a href="https://furnality.pages.dev/Radio" class="inline-flex items-center justify-between w-full bg-[#262626] hover:bg-[#004dff] text-white text-sm font-bold px-4 py-3 transition-colors">
+                <span>Écouter en direct</span>
+                <i data-lucide="headphones" width="16" height="16"></i>
               </a>
             </div>
+          </article>
+
+          <!-- Carte 3 : Office BroadCaster -->
+          <article class="bg-[#141414] flex flex-col justify-between border-t-4 border-white">
+            <div class="p-6 space-y-3">
+              <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-neutral-400">
+                <span>03 · Production &amp; Régie</span>
+                <span class="bg-white text-black px-2 py-0.5 text-[11px]">OBC</span>
+              </div>
+              <h3 class="text-xl font-bold text-white leading-snug">
+                <a href="https://officebroadcaster.pages.dev/" class="hover:underline underline-offset-4">
+                  Office BroadCaster : studio interne, régie et archivage
+                </a>
+              </h3>
+              <p class="text-sm text-neutral-300 leading-relaxed">
+                Production exécutive, habillage d’antenne, accompagnement des studios externes et conservation patrimoniale via OBC Archives.
+              </p>
+            </div>
+            <div class="px-6 pb-6 pt-2">
+              <a href="https://officebroadcaster.pages.dev/" class="inline-flex items-center justify-between w-full bg-[#262626] hover:bg-white hover:text-black text-white text-sm font-bold px-4 py-3 transition-colors">
+                <span>Accéder à OBC</span>
+                <i data-lucide="arrow-up-right" width="16" height="16"></i>
+              </a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3 : BANNIÈRE INSTITUTIONNELLE ROUGE STD FURNALITY -->
+    <section id="studio" aria-labelledby="heading-studio" class="py-10 sm:py-12 px-4 sm:px-6 lg:px-10">
+      <div class="mx-auto max-w-7xl space-y-8">
+
+        <div class="bg-[#c8102e] text-white p-6 sm:p-8 lg:p-10 grid gap-6 lg:grid-cols-12 items-center">
+          <div class="lg:col-span-8 space-y-2.5">
+            <p class="text-xs font-bold uppercase tracking-widest text-white/85">
+              Identité &amp; Indépendance · Studio Nouméa
+            </p>
+            <h2 id="heading-studio" class="text-2xl sm:text-3xl font-bold leading-tight">
+              Un groupe média indépendant né en 2018, 100 % humain et sans IA.
+            </h2>
+            <p class="text-sm sm:text-base text-white/95 leading-relaxed max-w-3xl">
+              Basé à Nouméa en Nouvelle-Calédonie, Furnality réunit création éditoriale, habillage visuel, diffusion continue et régulation interne pour défendre une création francophone libre et authentique.
+            </p>
+          </div>
+          <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3 lg:items-end">
+            <a href="/legacy/charte-antenne.html" class="inline-flex items-center justify-center bg-white text-black text-sm font-bold px-5 py-3 hover:bg-black hover:text-white transition-colors w-full sm:w-auto">
+              Lire la charte des antennes
+            </a>
+            <a href="https://officebroadcaster.pages.dev/" class="inline-flex items-center justify-center border-2 border-white text-white text-sm font-bold px-5 py-2.5 hover:bg-white hover:text-black transition-colors w-full sm:w-auto">
+              Proposer un projet à la régie
+            </a>
+          </div>
+        </div>
+
+        <!-- 4 repères chiffrés -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white p-5 border-t-2 border-black">
+            <p class="text-2xl sm:text-3xl font-bold text-black">Mars 2018</p>
+            <p class="text-xs font-bold uppercase tracking-wider text-[#525252] mt-1">Création du réseau</p>
+          </div>
+          <div class="bg-white p-5 border-t-2" style="border-top-color: var(--cos-primary, #0055ff);">
+            <p class="text-2xl sm:text-3xl font-bold text-black">9 chaînes</p>
+            <p class="text-xs font-bold uppercase tracking-wider text-[#525252] mt-1">Bouquet TV thématique</p>
+          </div>
+          <div class="bg-white p-5 border-t-2" style="border-top-color: var(--rdo-indigo, #5a189a);">
+            <p class="text-2xl sm:text-3xl font-bold text-black">20 antennes</p>
+            <p class="text-xs font-bold uppercase tracking-wider text-[#525252] mt-1">Réseau radio RFF &amp; national</p>
+          </div>
+          <div class="bg-white p-5 border-t-2" style="border-top-color: var(--blue, #226b94);">
+            <p class="text-2xl sm:text-3xl font-bold text-black">0 % IA</p>
+            <p class="text-xs font-bold uppercase tracking-wider text-[#525252] mt-1">Création humaine garantie</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 4 : RÉGULATION & ÉTHIQUE — CRAN -->
+    <section id="cran" aria-labelledby="heading-cran" class="py-8 sm:py-10 px-4 sm:px-6 lg:px-10 border-t border-[#e2e2e2]">
+      <div class="mx-auto max-w-7xl">
+
+        <div class="flex flex-wrap items-baseline justify-between gap-4 pb-5">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider mb-1" style="color: var(--blue, #226b94);">
+              Autorité interne de régulation · CRAN
+            </p>
+            <h2 id="heading-cran" class="text-xl sm:text-2xl font-bold tracking-tight">
+              <a href="https://audiovisuel.pages.dev" class="section-heading-link">
+                <span>Conseil de Régulation de l’Audiovisuel et du Numérique</span>
+                <svg viewBox="0 0 32 32" width="14" height="14" fill="currentColor" aria-hidden="true">
+                  <path d="M21.6 14.3 5.5 31h6.4l14.6-15L11.9 1H5.5l16.1 16.7z"></path>
+                </svg>
+              </a>
+            </h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <a href="https://audiovisuel.pages.dev" class="text-sm font-bold text-black hover:underline underline-offset-4">
+              Portail du CRAN
+            </a>
+            <span class="meta-sep" aria-hidden="true"></span>
+            <a href="https://audiovisuel.pages.dev/signaler.html" class="text-sm font-bold text-[#c8102e] hover:underline underline-offset-4">
+              Signaler un contenu
+            </a>
+          </div>
+        </div>
+
+        <div class="grid gap-4 md:grid-cols-3">
+          <article class="bg-white p-6 flex flex-col justify-between gap-4 border-l-4" style="border-left-color: var(--cyan, #0edfeb);">
+            <div class="space-y-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--blue, #226b94);">Charte éditoriale</span>
+              <h3 class="text-lg font-bold text-black leading-snug">
+                Interdiction stricte des contenus générés par IA
+              </h3>
+              <p class="text-sm text-[#525252] leading-relaxed">
+                Le CRAN interdit la diffusion de visuels, textes, voix ou musiques générés par intelligence artificielle sur l’ensemble des antennes Furnality.
+              </p>
+            </div>
+            <div class="meta-strip pt-2 border-t border-[#f0f0f0]">
+              <span class="font-bold text-black">CRAN</span>
+              <span class="meta-sep"></span>
+              <span>Règle permanente</span>
+            </div>
+          </article>
+
+          <article class="bg-white p-6 flex flex-col justify-between gap-4 border-l-4" style="border-left-color: var(--blue, #226b94);">
+            <div class="space-y-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--blue, #226b94);">Diversité &amp; Langue</span>
+              <h3 class="text-lg font-bold text-black leading-snug">
+                Quota minimum de 50 % de création francophone
+              </h3>
+              <p class="text-sm text-[#525252] leading-relaxed">
+                Contrôle régulier des grilles TV et radio afin de garantir au moins 50 % de productions, œuvres et programmes francophones sur le réseau.
+              </p>
+            </div>
+            <div class="meta-strip pt-2 border-t border-[#f0f0f0]">
+              <span class="font-bold text-black">CRAN</span>
+              <span class="meta-sep"></span>
+              <span>Suivi des grilles</span>
+            </div>
+          </article>
+
+          <article class="bg-white p-6 flex flex-col justify-between gap-4 border-l-4" style="border-left-color: var(--navy, #161933);">
+            <div class="space-y-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--blue, #226b94);">Transparence &amp; Droits</span>
+              <h3 class="text-lg font-bold text-black leading-snug">
+                Attribution obligatoire des sources et archives
+              </h3>
+              <p class="text-sm text-[#525252] leading-relaxed">
+                Chaque création, extrait ou archive diffusé doit mentionner clairement son auteur, son diffuseur d’origine ou ses crédits de référence.
+              </p>
+            </div>
+            <div class="meta-strip pt-2 border-t border-[#f0f0f0]">
+              <span class="font-bold text-black">CRAN</span>
+              <span class="meta-sep"></span>
+              <span>Conformité antenne</span>
+            </div>
+          </article>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 5 : REJOINDRE L'ANTENNE / OFFICE BROADCASTER -->
+    <section id="contact" class="py-8 sm:py-10 px-4 sm:px-6 lg:px-10">
+      <div class="mx-auto max-w-7xl bg-white p-6 sm:p-8 border-t-4 border-black">
+        <div class="grid gap-6 lg:grid-cols-12 items-center">
+          <div class="lg:col-span-8 space-y-3">
+            <div class="flex items-center gap-4">
+              <img
+                src="https://raw.githack.com/FurnalityNetwork/Asset/main/Assets/STD/STUDIO/OBC%20-%20Office%20BroadCaster.svg"
+                alt="Logo Office BroadCaster"
+                class="h-9 w-auto object-contain"
+                onerror="this.style.display='none'; document.getElementById('obc-logo-fallback').classList.remove('hidden');"
+              >
+              <span id="obc-logo-fallback" class="hidden px-3 py-1 bg-black text-white text-xs font-bold tracking-widest uppercase">
+                OFFICE BROADCASTER
+              </span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-black">
+              Prendre l’antenne ou collaborer avec le réseau.
+            </h2>
+            <p class="text-sm sm:text-base text-[#525252] leading-relaxed max-w-2xl">
+              Productions indépendantes, studios externes, partenariats de diffusion ou propositions de formats : adressez votre dossier à la régie Office BroadCaster.
+            </p>
+          </div>
+          <div class="lg:col-span-4 flex flex-wrap lg:justify-end gap-3">
+            <a href="https://officebroadcaster.pages.dev/" class="primary-button">
+              Contacter la régie OBC
+            </a>
           </div>
         </div>
       </div>
@@ -329,183 +423,62 @@
 
   </main>
 
-  <!-- Pied de page officiel -->
-  <footer class="bg-white border-t border-gray-200 py-12 px-6 md:px-12">
-    <div class="max-w-7xl mx-auto">
+  <!-- Pied de page institutionnel noir Furnality -->
+  <footer class="bg-black text-white border-t border-[#2e2e2e] py-10 px-4 sm:px-6 lg:px-10 mt-6">
+    <div class="mx-auto max-w-7xl">
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-8 pb-10 border-b border-gray-200 text-xs">
+      <div class="flex flex-wrap items-center justify-between gap-4 pb-8 border-b border-[#2e2e2e]">
+        <div class="flex items-center gap-3">
+          <span class="text-lg font-bold tracking-widest uppercase text-white">FURNALITY</span>
+          <span class="h-4 w-px bg-[#525252]" aria-hidden="true"></span>
+          <span class="text-xs text-neutral-300">Du Son, de l’Image, une Famille.</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <img src="https://raw.githack.com/FurnalityNetwork/Asset/main/Assets/FLAG/DCNC.svg" alt="Drapeau Commun Nouvelle-Calédonie" class="h-5 w-auto object-contain" />
+          <span class="text-xs font-bold text-neutral-200">Studio Nouméa, Nouvelle-Calédonie</span>
+        </div>
+      </div>
 
-        <!-- Colonne 1 : Identité & Drapeau NC -->
-        <div class="space-y-3">
-          <p class="text-base font-bold tracking-widest text-black uppercase">FURNALITY</p>
-          <p class="text-gray-500 leading-relaxed text-xs">
-            Du Son, de l’Image, une Famille.<br>
-            Le média francophone et 100% indépendant.
-          </p>
-          <div class="pt-2 flex flex-col items-start gap-1">
-            <img src="https://raw.githack.com/FurnalityNetwork/Asset/main/Assets/FLAG/DCNC.svg" alt="Drapeau Commun NC" class="h-6 w-auto object-contain mb-1" />
-            <p class="text-xs font-bold text-black leading-tight">Studio Nouméa,</p>
-            <p class="text-xs font-bold text-black leading-tight">Nouvelle-Calédonie</p>
-          </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-[#2e2e2e] py-8 border-b border-[#2e2e2e]">
+
+        <div class="pb-6 lg:pb-0 lg:pr-6">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-neutral-400 mb-3">Furnality</h3>
+          <nav id="footer-furnality" class="flex flex-col gap-1.5" aria-label="Réseaux Furnality"></nav>
         </div>
 
-        <!-- Colonne 2 : Réseaux Furnality -->
-        <div>
-          <h4 class="eyebrow text-xs mb-4">Furnality</h4>
-          <nav id="footer-furnality" class="flex flex-col gap-2" aria-label="Réseaux Furnality">
-            <!-- Injecté dynamiquement via Cloudflare Worker D1 -->
-          </nav>
+        <div class="py-6 sm:pt-0 lg:py-0 lg:px-6">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-neutral-400 mb-3">Office BroadCaster</h3>
+          <nav id="footer-office" class="flex flex-col gap-1.5" aria-label="Réseaux Office Broadcaster"></nav>
         </div>
 
-        <!-- Colonne 3 : Réseaux Office Broadcaster -->
-        <div>
-          <h4 class="eyebrow text-xs mb-4">Office Broadcaster</h4>
-          <nav id="footer-office" class="flex flex-col gap-2" aria-label="Réseaux Office Broadcaster">
-            <!-- Injecté dynamiquement via Cloudflare Worker D1 -->
-          </nav>
+        <div class="py-6 lg:py-0 lg:px-6">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-neutral-400 mb-3">Chaînes &amp; Marques</h3>
+          <nav id="footer-channels" class="flex flex-col gap-1.5" aria-label="Réseaux Chaînes"></nav>
         </div>
 
-        <!-- Colonne 4 : Chaînes & Marques -->
-        <div>
-          <h4 class="eyebrow text-xs mb-4">Chaînes & Marques</h4>
-          <nav id="footer-channels" class="flex flex-col gap-2" aria-label="Réseaux Chaînes">
-            <!-- Injecté dynamiquement via Cloudflare Worker D1 -->
-          </nav>
-        </div>
-
-        <!-- Colonne 5 : INFORMATIONS & LÉGAL -->
-        <div>
-          <h4 class="eyebrow text-xs mb-4">Informations & Légal</h4>
-          <nav class="flex flex-col gap-2" aria-label="Registre Juridique Legacy">
+        <div class="pt-6 lg:pt-0 lg:pl-6">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-neutral-400 mb-3">Informations &amp; Légal</h3>
+          <nav class="flex flex-col gap-1.5" aria-label="Registre Juridique Legacy">
             <a href="/legacy/mentions-legales.html" class="footer-link">Mentions Légales</a>
-            <a href="/legacy/cgu-conditions.html" class="footer-link">CGU & Conditions</a>
+            <a href="/legacy/cgu-conditions.html" class="footer-link">CGU &amp; Conditions</a>
             <a href="/legacy/confidentialite-donnees.html" class="footer-link">Confidentialité</a>
-            <a href="/legacy/gestion-cookies.html" class="footer-link">Traceurs & Cookies</a>
+            <a href="/legacy/gestion-cookies.html" class="footer-link">Traceurs &amp; Cookies</a>
             <a href="/legacy/charte-antenne.html" class="footer-link">Charte des Antennes</a>
             <a href="/legacy/acces-restreint.html" class="footer-link">Accès Restreints</a>
             <a href="/legacy/devenir-membre.html" class="footer-link">Devenir Membre</a>
-            <a href="/legacy/fondateurs-contributeurs.html" class="footer-link">Fondateurs & Crédits</a>
+            <a href="/legacy/fondateurs-contributeurs.html" class="footer-link">Fondateurs &amp; Crédits</a>
           </nav>
         </div>
 
       </div>
 
-      <!-- Mentions bas de page -->
-      <div class="mt-8 flex flex-col md:flex-row items-center justify-between text-xs text-gray-500 gap-4">
-        <p>&copy; 2018 - 2027 Furnality | Tous droits réservés.</p>
-        <p class="font-semibold text-gray-700">Furnality Studio</p>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-neutral-400 gap-3">
+        <p>&copy; 2018 - 2027 Furnality. Tous droits réservés.</p>
+        <p class="font-bold text-white">Furnality Studio</p>
       </div>
 
     </div>
   </footer>
-
-  <!-- Script dynamique de la page d'accueil (Horloge Nouméa + Furnality News D1) -->
-  <script>
-    (function () {
-      const API = (typeof CLOUDFLARE_WORKER_URL !== 'undefined')
-        ? CLOUDFLARE_WORKER_URL
-        : 'https://furnality-api.darkeoftime.workers.dev';
-      const NEWS_ASSETS = 'https://raw.githack.com/FurnalityNetwork/Asset/main/Assets/NEWS/';
-      const RUB_COLORS = {
-        rouge: '#ff1d25', rose: '#ff007f', orange: '#ff6600', jaune: '#fbc531',
-        bleu: '#0055ff', vert: '#10d050', mauve: '#7f00ff', marron: '#944613'
-      };
-
-      const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-      const isFilled = v => v !== null && v !== undefined && String(v).trim() !== '' && String(v).trim().toUpperCase() !== 'NULL';
-
-      // Horloge locale Nouméa (UTC+11)
-      const clockEl = document.getElementById('home-noumea-clock');
-      if (clockEl) {
-        const updateClock = () => {
-          try {
-            const now = new Date();
-            const t = now.toLocaleTimeString('fr-FR', { timeZone: 'Pacific/Noumea', hour: '2-digit', minute: '2-digit' });
-            clockEl.textContent = `Nouméa · ${t}`;
-          } catch (e) {
-            clockEl.textContent = 'Nouméa · NC';
-          }
-        };
-        updateClock();
-        setInterval(updateClock, 15000);
-      }
-
-      // Chargement des 3 derniers articles depuis Cloudflare D1
-      async function loadHomeNews() {
-        const grid = document.getElementById('home-news-grid');
-        const heroTitle = document.getElementById('hero-news-title');
-        const heroMeta = document.getElementById('hero-news-meta');
-        const heroLink = document.getElementById('hero-news-link');
-
-        try {
-          const [rr, ar] = await Promise.all([
-            fetch(API + '/api/news/rubriques').then(r => r.json()),
-            fetch(API + '/api/news/articles').then(r => r.json())
-          ]);
-          const rubs = Array.isArray(rr) ? rr : [];
-          const articles = (Array.isArray(ar) ? ar : [])
-            .sort((a, b) => String(b.date_publication || '').localeCompare(String(a.date_publication || '')) || Number(b.id) - Number(a.id));
-
-          if (!articles.length) {
-            if (heroTitle) heroTitle.textContent = 'Retrouvez toute l’actualité du réseau sur Furnality News.';
-            if (grid) grid.innerHTML = '<div class="md:col-span-3 p-8 border border-gray-200 bg-gray-50 text-sm text-gray-500">Aucun article publié pour le moment.</div>';
-            return;
-          }
-
-          const featured = articles.find(a => Number(a.a_la_une) === 1) || articles[0];
-          const fRub = rubs.find(r => String(r.id) === String(featured.rubrique_id));
-          if (heroTitle) heroTitle.textContent = featured.titre;
-          if (heroLink) heroLink.href = `https://furnality.pages.dev/news/article.html?id=${encodeURIComponent(featured.id)}`;
-          if (heroMeta) {
-            const dt = featured.date_publication ? new Date(String(featured.date_publication).replace(' ', 'T')).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
-            heroMeta.textContent = [fRub ? fRub.nom : 'Furnality News', dt].filter(Boolean).join(' · ');
-          }
-
-          if (grid) {
-            grid.innerHTML = articles.slice(0, 3).map(a => {
-              const r = rubs.find(x => String(x.id) === String(a.rubrique_id));
-              const col = RUB_COLORS[String(r?.couleur || '').toLowerCase()] || '#ff1d25';
-              const rawImg = isFilled(a.image) ? String(a.image).trim() : '';
-              const imgSrc = rawImg
-                ? (/^(https?:\/\/|\/|\.\/)/i.test(rawImg) ? rawImg : NEWS_ASSETS + (rawImg.includes('%') ? rawImg : encodeURI(rawImg)))
-                : '';
-              const dt = a.date_publication
-                ? new Date(String(a.date_publication).replace(' ', 'T')).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' })
-                : '';
-
-              return `
-                <a href="https://furnality.pages.dev/news/article.html?id=${encodeURIComponent(a.id)}" class="group border border-gray-200 bg-white flex flex-col justify-between hover:border-black transition-colors">
-                  <div>
-                    <div class="relative aspect-video bg-gray-900 overflow-hidden border-b border-gray-200">
-                      ${imgSrc
-                        ? `<img src="${esc(imgSrc)}" alt="" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.parentNode.innerHTML='<div class=\\'w-full h-full flex items-center justify-center text-xs font-bold tracking-widest uppercase text-white/80\\'>${esc(r ? r.nom : 'Furnality News')}</div>'">`
-                        : `<div class="w-full h-full flex items-center justify-center text-xs font-bold tracking-widest uppercase text-white/80">${esc(r ? r.nom : 'Furnality News')}</div>`}
-                      <span class="absolute bottom-0 left-0 w-full h-1" style="background: ${col};"></span>
-                    </div>
-                    <div class="p-6 space-y-2.5">
-                      <p class="text-[11px] font-bold uppercase tracking-wider flex items-center gap-2" style="color: ${col};">
-                        <span class="inline-block w-2 h-2" style="background: ${col};"></span>
-                        ${esc(r ? r.nom : 'Actualité')}
-                      </p>
-                      <h3 class="text-lg font-bold text-black leading-snug group-hover:underline">${esc(a.titre)}</h3>
-                      ${isFilled(a.chapo) ? `<p class="text-xs text-gray-600 leading-relaxed line-clamp-3">${esc(a.chapo)}</p>` : ''}
-                    </div>
-                  </div>
-                  <div class="px-6 pb-5 pt-2 text-[11px] text-gray-400 font-medium">
-                    ${esc(dt)}
-                  </div>
-                </a>`;
-            }).join('');
-          }
-        } catch (err) {
-          console.error('Home News API error:', err);
-          if (heroTitle) heroTitle.textContent = 'Accéder aux éditions de Furnality News';
-        }
-      }
-
-      document.addEventListener('DOMContentLoaded', loadHomeNews);
-    })();
-  </script>
 
 </body>
 </html>
