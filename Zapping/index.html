@@ -14,17 +14,17 @@
   <link rel="icon" type="image/svg+xml" href="https://raw.githack.com/FurnalityNetwork/Asset/main/Assets/FAV/Fav%20-%20Zapping.svg">
   <link rel="apple-touch-icon" href="https://raw.githack.com/FurnalityNetwork/Asset/main/Assets/FAV/Fav%20-%20Zapping.png">
   <link rel="stylesheet" href="https://raw.githack.com/FurnalityNetwork/Asset/main/css/global.css?v=23">
-  <link rel="stylesheet" href="https://raw.githack.com/FurnalityNetwork/Asset/main/css/zapping.css?v=3">
+  <link rel="stylesheet" href="https://raw.githack.com/FurnalityNetwork/Asset/main/css/zapping.css?v=4">
 
   <!-- Scripts centralisés -->
   <script src="https://raw.githack.com/FurnalityNetwork/Asset/main/js/global.js?v=3" defer></script>
-  <script src="https://raw.githack.com/FurnalityNetwork/Asset/main/js/zapping.js?v=15" defer></script>
+  <script src="https://raw.githack.com/FurnalityNetwork/Asset/main/js/zapping.js?v=16" defer></script>
 </head>
 <body class="antialiased min-h-screen flex flex-col justify-between bg-[#f8f8f8] text-black">
 
   <a href="#main-content" class="skip-link">Aller au contenu principal</a>
 
-  <!-- Barre de navigation globale (identique à la home page) + Sous-bandeau Zapping -->
+  <!-- Barre de navigation globale + Sous-bandeau Zapping -->
   <header class="sticky top-0 z-50 w-full bg-white border-b border-[#e2e2e2]">
     <nav class="mx-auto flex max-w-7xl items-center justify-between h-16 px-4 sm:px-6 lg:px-10 gap-4" aria-label="Navigation principale Furnality">
 
@@ -77,15 +77,12 @@
       </div>
     </nav>
 
-    <!-- Sous-bandeau Zapping (navigation interne façon BBC iPlayer) -->
+    <!-- Sous-bandeau Zapping -->
     <div class="border-t border-[#e2e2e2] bg-[#f8f8f8]">
       <div class="mx-auto flex max-w-7xl items-center justify-between h-11 px-4 sm:px-6 lg:px-10 gap-4">
         <nav class="flex items-center gap-5 sm:gap-7 h-full overflow-x-auto no-scrollbar" aria-label="Rubriques Zapping">
           <a href="#accueil" data-subnav="accueil" class="zapping-subnav-link active">À la une</a>
-          <a href="#chaines" data-subnav="chaines" class="zapping-subnav-link inline-flex items-center gap-2">
-            <span class="bbc-live-dot" aria-hidden="true"></span>
-            <span>En direct</span>
-          </a>
+          <a href="#chaines" data-subnav="chaines" class="zapping-subnav-link">En direct</a>
           <a href="#chaines-rails" data-subnav="rails" class="zapping-subnav-link">Chaînes</a>
           <a href="#programmes" data-subnav="ALL" class="zapping-subnav-link">Catalogue</a>
           <a href="#programmes" data-subnav="VIDEO" class="zapping-subnav-link">Vidéos</a>
@@ -144,11 +141,10 @@
 
   <main id="main-content" class="flex-1">
 
-    <!-- SECTION 1 : HERO ÉDITORIAL SOMBRE "À LA UNE" (Architecture BBC iPlayer) -->
+    <!-- SECTION 1 : HERO ÉDITORIAL SOMBRE "À LA UNE" -->
     <section id="accueil" aria-labelledby="heading-zapping-une" class="bg-black text-white py-8 sm:py-10 px-4 sm:px-6 lg:px-10 border-b border-[#2e2e2e] scroll-mt-28">
       <div class="mx-auto max-w-7xl">
 
-        <!-- En-tête de section -->
         <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-[#2e2e2e]">
           <div class="flex items-center gap-3">
             <span class="bg-[#c8102e] text-white text-xs font-bold uppercase tracking-widest px-2.5 py-1">
@@ -172,7 +168,6 @@
           </div>
         </div>
 
-        <!-- Carrousel principal BBC iPlayer -->
         <div id="featured-slider" class="mt-6" role="region" aria-label="Programmes à la une">
           <div class="bg-[#141414] border-t-4 border-[#0055ff] grid lg:grid-cols-12 min-h-[340px] animate-pulse w-full flex-shrink-0">
             <div class="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between space-y-4">
@@ -188,10 +183,8 @@
           </div>
         </div>
 
-        <!-- Indicateurs de navigation -->
         <div id="featured-dots" class="flex items-center gap-2 mt-4"></div>
 
-        <!-- Bandeau secondaire "Également à l'affiche" (densité éditoriale BBC) -->
         <div id="featured-secondary-strip" class="hidden grid gap-4 sm:grid-cols-2 lg:grid-cols-3 mt-6 pt-6 border-t border-[#2e2e2e]"></div>
 
       </div>
@@ -202,20 +195,14 @@
       <div class="mx-auto max-w-7xl">
 
         <div class="flex flex-wrap items-baseline justify-between gap-4 pb-5 border-b border-[#e2e2e2]">
-          <div>
-            <p class="text-xs font-bold uppercase tracking-wider text-[#c8102e] mb-1 flex items-center gap-2">
-              <span class="bbc-live-dot" aria-hidden="true"></span>
-              <span>Diffusion Continue · Antennes Actives</span>
-            </p>
-            <h2 id="heading-direct" class="text-xl sm:text-2xl font-bold tracking-tight text-black">
-              <a href="#chaines" class="section-heading-link">
-                <span>En direct sur les chaînes</span>
-                <svg viewBox="0 0 32 32" width="14" height="14" fill="currentColor" aria-hidden="true">
-                  <path d="M21.6 14.3 5.5 31h6.4l14.6-15L11.9 1H5.5l16.1 16.7z"></path>
-                </svg>
-              </a>
-            </h2>
-          </div>
+          <h2 id="heading-direct" class="text-xl sm:text-2xl font-bold tracking-tight text-black">
+            <a href="#chaines" class="section-heading-link">
+              <span>En direct sur les chaînes</span>
+              <svg viewBox="0 0 32 32" width="14" height="14" fill="currentColor" aria-hidden="true">
+                <path d="M21.6 14.3 5.5 31h6.4l14.6-15L11.9 1H5.5l16.1 16.7z"></path>
+              </svg>
+            </a>
+          </h2>
           <span class="text-xs font-bold text-[#525252]">Sélectionnez une antenne active pour lancer le flux</span>
         </div>
 
@@ -226,11 +213,11 @@
             <span>Bouquet Télévision</span>
           </h3>
           <div id="tv-channels-grid" class="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
-            <div class="h-36 bg-white border-t-4 border-neutral-300 animate-pulse"></div>
-            <div class="h-36 bg-white border-t-4 border-neutral-300 animate-pulse"></div>
-            <div class="h-36 bg-white border-t-4 border-neutral-300 animate-pulse"></div>
-            <div class="h-36 bg-white border-t-4 border-neutral-300 animate-pulse"></div>
-            <div class="h-36 bg-white border-t-4 border-neutral-300 animate-pulse"></div>
+            <div class="h-28 bg-white border-t-4 border-neutral-300 animate-pulse"></div>
+            <div class="h-28 bg-white border-t-4 border-neutral-300 animate-pulse"></div>
+            <div class="h-28 bg-white border-t-4 border-neutral-300 animate-pulse"></div>
+            <div class="h-28 bg-white border-t-4 border-neutral-300 animate-pulse"></div>
+            <div class="h-28 bg-white border-t-4 border-neutral-300 animate-pulse"></div>
           </div>
         </div>
 
@@ -241,14 +228,14 @@
             <span>Réseau Radio</span>
           </h3>
           <div id="radio-channels-grid" class="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
-            <div class="h-36 bg-white border-t-4 border-neutral-300 animate-pulse"></div>
+            <div class="h-28 bg-white border-t-4 border-neutral-300 animate-pulse"></div>
           </div>
         </div>
 
       </div>
     </section>
 
-    <!-- SECTION 3 : REPRENDRE LA LECTURE (Historique local) -->
+    <!-- SECTION 3 : REPRENDRE LA LECTURE -->
     <section id="continue-watching" aria-labelledby="heading-reprendre" class="hidden bg-white border-y border-[#e2e2e2] py-10 px-4 sm:px-6 lg:px-10 scroll-mt-28">
       <div class="mx-auto max-w-7xl">
         <div class="flex items-baseline justify-between gap-4 pb-5 border-b border-[#e2e2e2] mb-6">
@@ -268,7 +255,7 @@
       </div>
     </section>
 
-    <!-- SECTION 4 : RAILS PAR CHAÎNE (Navigation horizontale BBC iPlayer) -->
+    <!-- SECTION 4 : RAILS PAR CHAÎNE -->
     <section id="chaines-rails" aria-label="Programmes par chaîne" class="hidden py-10 sm:py-12 px-4 sm:px-6 lg:px-10 scroll-mt-28">
       <div id="channel-rails-container" class="mx-auto max-w-7xl space-y-12"></div>
     </section>
@@ -328,7 +315,7 @@
       </div>
     </section>
 
-    <!-- SECTION 6 : REJOINDRE L'ANTENNE / OFFICE BROADCASTER (identique à la home page) -->
+    <!-- SECTION 6 : REJOINDRE L'ANTENNE / OFFICE BROADCASTER -->
     <section id="contact" class="py-10 px-4 sm:px-6 lg:px-10 border-t border-[#e2e2e2]">
       <div class="mx-auto max-w-7xl bg-white p-6 sm:p-8 border-t-4 border-black">
         <div class="grid gap-6 lg:grid-cols-12 items-center">
@@ -362,7 +349,7 @@
 
   </main>
 
-  <!-- Pied de page institutionnel noir Furnality (identique à la home page) -->
+  <!-- Pied de page institutionnel noir Furnality -->
   <footer class="bg-black text-white border-t border-[#2e2e2e] py-10 px-4 sm:px-6 lg:px-10 mt-6">
     <div class="mx-auto max-w-7xl">
 
