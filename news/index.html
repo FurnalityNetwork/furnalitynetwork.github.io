@@ -21,7 +21,7 @@
   <link rel="icon" type="image/svg+xml" href="https://raw.githack.com/FurnalityNetwork/Asset/main/Assets/FAV/Fav%20-%20news.svg">
   <link rel="apple-touch-icon" href="https://raw.githack.com/FurnalityNetwork/Asset/main/Assets/FAV/Fav%20-%20news.png">
   <link rel="stylesheet" href="https://raw.githack.com/FurnalityNetwork/Asset/main/css/global.css?v=20">
-  <link rel="stylesheet" href="https://raw.githack.com/FurnalityNetwork/Asset/main/css/news.css?v=8">
+  <link rel="stylesheet" href="https://raw.githack.com/FurnalityNetwork/Asset/main/css/news.css?v=9">
 
   <!-- Scripts centralisés -->
   <script src="https://raw.githack.com/FurnalityNetwork/Asset/main/js/global.js?v=1"></script>
@@ -104,19 +104,27 @@
       </div>
     </div>
 
+    <!-- Résultats de recherche -->
     <div class="n-wrap">
-      <!-- Résultats de recherche -->
       <div id="n-search-results" hidden></div>
+    </div>
 
-      <!-- Contenu principal -->
-      <div id="n-home-sections">
-        <!-- À la une -->
+    <!-- Contenu principal -->
+    <div id="n-home-sections">
+      <div class="n-wrap">
+        <!-- Grille À la une (3 + 6 + 3) -->
         <div class="n-front" id="n-front">
+          <div class="n-front-left"><div class="n-skel"></div><div class="n-skel"></div></div>
           <div class="n-lead"><div class="n-skel"></div></div>
-          <div class="n-side"><div class="n-skel"></div><div class="n-skel"></div><div class="n-skel"></div><div class="n-skel"></div></div>
+          <div class="n-side"><div class="n-skel"></div><div class="n-skel"></div><div class="n-skel"></div></div>
         </div>
         <div class="n-strip" id="n-strip"></div>
+      </div>
 
+      <!-- Bande sombre : Sélection de la rédaction -->
+      <section class="n-dark-band" id="n-dark-band" hidden></section>
+
+      <div class="n-wrap">
         <!-- Plus d'infos + Dernières infos -->
         <section class="n-section">
           <div class="n-two">
@@ -129,6 +137,12 @@
               <div class="n-feed-list" id="n-feed-list"></div>
             </aside>
           </div>
+        </section>
+
+        <!-- Classement : Les plus lus (1 à 5) -->
+        <section class="n-section" id="n-most-read-sec" hidden>
+          <div class="n-sec-head"><h2>Les plus lus</h2></div>
+          <div class="n-most-read" id="n-most-read"></div>
         </section>
 
         <!-- Rubriques -->
@@ -192,6 +206,6 @@
     </div>
   </footer>
 
-  <script src="https://raw.githack.com/FurnalityNetwork/Asset/main/js/news.js?v=8"></script>
+  <script src="https://raw.githack.com/FurnalityNetwork/Asset/main/js/news.js?v=9"></script>
 </body>
 </html>
