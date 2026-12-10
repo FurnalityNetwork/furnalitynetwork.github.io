@@ -16,6 +16,63 @@
   <link rel="stylesheet" href="https://raw.githack.com/FurnalityNetwork/Asset/main/css/global.css?v=23">
   <link rel="stylesheet" href="https://raw.githack.com/FurnalityNetwork/Asset/main/css/home.css?v=3">
 
+  <style>
+    /* Couleurs et animation du filet des pôles sur le bandeau principal */
+    header .service-nav-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      height: 100%;
+      border-top: 0 !important;
+      border-bottom: 0 !important;
+      box-shadow: none !important;
+      text-decoration: none !important;
+      transition: color 0.15s ease;
+    }
+    header .service-nav-link::before {
+      content: none !important;
+      display: none !important;
+    }
+    header .service-nav-link.accent-furnality { --nav-accent: #c8102e; }
+    header .service-nav-link.accent-tv        { --nav-accent: var(--cos-primary, #0055ff); }
+    header .service-nav-link.accent-radio     { --nav-accent: var(--rdo-indigo, #5a189a); }
+    header .service-nav-link.accent-news      { --nav-accent: var(--sos-primary, #ff1d25); }
+    header .service-nav-link.accent-obc       { --nav-accent: #000000; }
+    header .service-nav-link.accent-cran      { --nav-accent: var(--cyan, #0edfeb); }
+
+    header .service-nav-link::after {
+      content: "" !important;
+      display: block !important;
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 4px;
+      background-color: var(--nav-accent, #000000) !important;
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      pointer-events: none;
+    }
+    header .service-nav-link:hover::after,
+    header .service-nav-link:focus-visible::after,
+    header .service-nav-link[aria-current="page"]::after {
+      transform: scaleX(1);
+    }
+
+    #mobile-menu .mobile-nav-link {
+      border-left: 4px solid transparent;
+      text-decoration: none !important;
+    }
+    #mobile-menu .mobile-nav-link.accent-furnality { border-left-color: #c8102e; }
+    #mobile-menu .mobile-nav-link.accent-tv        { border-left-color: var(--cos-primary, #0055ff); }
+    #mobile-menu .mobile-nav-link.accent-radio     { border-left-color: var(--rdo-indigo, #5a189a); }
+    #mobile-menu .mobile-nav-link.accent-news      { border-left-color: var(--sos-primary, #ff1d25); }
+    #mobile-menu .mobile-nav-link.accent-obc       { border-left-color: #000000; }
+    #mobile-menu .mobile-nav-link.accent-cran      { border-left-color: var(--cyan, #0edfeb); }
+  </style>
+
   <!-- Scripts centralisés -->
   <script src="https://raw.githack.com/FurnalityNetwork/Asset/main/js/global.js?v=3" defer></script>
   <script src="https://raw.githack.com/FurnalityNetwork/Asset/main/js/home.js?v=1" defer></script>
@@ -25,7 +82,7 @@
   <a href="#main-content" class="skip-link">Aller au contenu principal</a>
 
   <!-- Barre de navigation globale -->
-  <header class="sticky top-0 z-50 w-full bg-white border-b border-[#e2e2e2]">
+  <header id="site-header" class="sticky top-0 z-50 w-full bg-white border-b border-[#e2e2e2]">
     <nav class="mx-auto flex max-w-7xl items-center justify-between h-16 px-4 sm:px-6 lg:px-10 gap-4" aria-label="Navigation principale Furnality">
 
       <!-- Identité & Marque -->
