@@ -20,63 +20,88 @@
   <!-- Ressources centralisées depuis le dépôt Asset -->
   <link rel="icon" type="image/svg+xml" href="https://raw.githack.com/FurnalityNetwork/Asset/main/Assets/FAV/Fav%20-%20news.svg">
   <link rel="apple-touch-icon" href="https://raw.githack.com/FurnalityNetwork/Asset/main/Assets/FAV/Fav%20-%20news.png">
-  <link rel="stylesheet" href="https://raw.githack.com/FurnalityNetwork/Asset/main/css/global.css?v=20">
+  <link rel="stylesheet" href="https://raw.githack.com/FurnalityNetwork/Asset/main/css/global.css?v=23">
   <link rel="stylesheet" href="https://raw.githack.com/FurnalityNetwork/Asset/main/css/news.css?v=10">
 
   <!-- Scripts centralisés -->
-  <script src="https://raw.githack.com/FurnalityNetwork/Asset/main/js/global.js?v=1"></script>
+  <script src="https://raw.githack.com/FurnalityNetwork/Asset/main/js/global.js?v=3" defer></script>
 </head>
-<body class="bg-white text-gray-900 antialiased min-h-screen flex flex-col justify-between" data-page="article">
+<body class="antialiased min-h-screen flex flex-col justify-between bg-white text-black" data-page="article">
 
-  <!-- 1er bandeau : Navigation principale (identique Portail & Zapping) -->
-  <header class="top-nav fixed top-0 z-50 w-full px-6 py-4 md:px-12 bg-white/95 backdrop-blur-md border-b border-gray-200">
-    <nav class="relative mx-auto flex max-w-7xl items-center justify-between gap-6" aria-label="Navigation principale">
+  <a href="#main-content" class="skip-link">Aller au contenu principal</a>
 
-      <!-- Zone logos : Furnality (cliquable) | service -->
-      <div class="logo-box flex items-center gap-3 select-none flex-shrink-0">
-        <a href="https://furnality.pages.dev" class="flex-shrink-0" title="Retour à l'accueil Furnality">
+  <!-- Barre de navigation globale (identique Portail & Zapping) -->
+  <header id="site-header" class="sticky top-0 z-50 w-full bg-white border-b border-[#e2e2e2]">
+    <nav class="mx-auto flex max-w-7xl items-center justify-between h-16 px-4 sm:px-6 lg:px-10 gap-4" aria-label="Navigation principale Furnality">
+
+      <!-- Identité & Marque -->
+      <div class="flex items-center gap-3.5 flex-shrink-0">
+        <a href="https://furnality.pages.dev" class="inline-flex items-center py-2" title="Accueil Furnality">
           <img src="https://raw.githack.com/FurnalityNetwork/Asset/main/Assets/STD/STUDIO/Furnality%20Logo.svg" alt="Furnality" class="h-7 w-auto object-contain" onerror="this.style.display='none'">
         </a>
-        <span class="logo-separator text-xs text-gray-300">|</span>
-        <a href="https://furnality.pages.dev/news/" class="flex-shrink-0" title="Furnality News">
+        <span class="h-5 w-px bg-[#d8d8d8]" aria-hidden="true"></span>
+        <a href="https://furnality.pages.dev/news/" class="inline-flex items-center py-2" title="Furnality News">
           <img src="https://raw.githack.com/FurnalityNetwork/Asset/main/Assets/STD/News/News%20-%20word%20Colors.svg" alt="Furnality News" class="h-7 w-auto object-contain" onerror="this.style.display='none'">
         </a>
       </div>
 
-      <!-- Liens -->
-      <div class="hidden lg:flex items-center gap-6 xl:gap-8">
-        <a href="https://furnality.pages.dev" class="nav-link text-xs font-bold uppercase tracking-wider transition-colors text-gray-600 hover:text-black">ACCUEIL</a>
-        <a href="https://furnality.pages.dev/Zapping" class="nav-link text-xs font-bold uppercase tracking-wider transition-colors text-gray-600 hover:text-black">ZAPPING</a>
-        <a href="https://furnality.pages.dev/news/" class="nav-link active text-xs font-bold uppercase tracking-wider transition-colors text-black">NEWS</a>
-        <a href="https://officebroadcaster.pages.dev" class="nav-link text-xs font-bold uppercase tracking-wider transition-colors text-gray-600 hover:text-black inline-flex items-center gap-1" title="Site externe à Furnality">OFFICE BROADCASTER <i data-lucide="arrow-up-right" width="12" height="12" aria-hidden="true"></i></a>
-        <a href="https://audiovisuel.pages.dev" class="nav-link text-xs font-bold uppercase tracking-wider transition-colors text-gray-600 hover:text-black inline-flex items-center gap-1" title="Site externe à Furnality">CRAN <i data-lucide="arrow-up-right" width="12" height="12" aria-hidden="true"></i></a>
+      <!-- Liens de pôles -->
+      <div class="hidden lg:flex items-center h-full gap-5 xl:gap-7">
+        <a href="https://furnality.pages.dev" class="service-nav-link accent-furnality">Accueil</a>
+        <a href="https://furnality.pages.dev/Zapping" class="service-nav-link accent-tv">Zapping</a>
+        <a href="https://furnality.pages.dev/Radio" class="service-nav-link accent-radio">Radio</a>
+        <a href="https://furnality.pages.dev/news" aria-current="page" class="service-nav-link accent-news">Furnality News</a>
+        <a href="https://officebroadcaster.pages.dev/" class="service-nav-link accent-obc" title="Accéder à Office BroadCaster">
+          Office BroadCaster
+          <i data-lucide="arrow-up-right" width="13" height="13" class="text-neutral-400" aria-hidden="true"></i>
+        </a>
+        <a href="https://audiovisuel.pages.dev" class="service-nav-link accent-cran" title="Accéder au CRAN">
+          CRAN
+          <i data-lucide="arrow-up-right" width="13" height="13" class="text-neutral-400" aria-hidden="true"></i>
+        </a>
       </div>
 
-      <!-- Contact + menu mobile -->
-      <div class="flex items-center gap-3 flex-shrink-0">
-        <a href="mailto:furnality@gmail.com" class="primary-button hidden lg:inline-flex">Contact</a>
-        <button id="menu-button" type="button" class="inline-flex h-10 w-10 items-center justify-center border border-gray-200 lg:hidden" aria-label="Ouvrir le menu">
-          <i data-lucide="menu" width="18" height="18"></i>
+      <!-- Heure locale du visiteur + Contact + Menu mobile -->
+      <div class="flex items-center gap-3 sm:gap-4 flex-shrink-0">
+        <span id="visitor-local-clock" class="hidden md:inline-block text-xs font-bold text-[#525252] tracking-wide">Heure locale</span>
+        <a href="mailto:furnality@gmail.com" class="hidden sm:inline-flex items-center justify-center bg-black text-white text-xs font-bold uppercase tracking-wider px-4 h-10 hover:bg-[#c8102e] transition-colors">Contact</a>
+        <button id="menu-button" type="button" class="inline-flex h-10 w-10 items-center justify-center border border-[#d8d8d8] text-black hover:bg-neutral-100 lg:hidden" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile-menu">
+          <i data-lucide="menu" width="20" height="20"></i>
         </button>
       </div>
-
-      <!-- Menu mobile -->
-      <div id="mobile-menu" class="mobile-menu hidden absolute top-full left-0 right-0 flex-col gap-4 p-6 bg-white border-b border-gray-200 shadow-lg lg:hidden">
-        <a href="https://furnality.pages.dev" class="nav-link">ACCUEIL</a>
-        <a href="https://furnality.pages.dev/Zapping" class="nav-link">ZAPPING</a>
-        <a href="https://furnality.pages.dev/news/" class="nav-link active">NEWS</a>
-        <a href="https://officebroadcaster.pages.dev" class="nav-link inline-flex items-center gap-1" title="Site externe à Furnality">OFFICE BROADCASTER <i data-lucide="arrow-up-right" width="12" height="12" aria-hidden="true"></i></a>
-        <a href="https://audiovisuel.pages.dev" class="nav-link inline-flex items-center gap-1" title="Site externe à Furnality">CRAN <i data-lucide="arrow-up-right" width="12" height="12" aria-hidden="true"></i></a>
-        <a href="mailto:furnality@gmail.com" class="primary-button text-center mt-2">Contact</a>
-      </div>
     </nav>
+
+    <!-- Tiroir de navigation mobile -->
+    <div id="mobile-menu" class="hidden border-t border-[#e2e2e2] bg-white px-4 py-5 shadow-md lg:hidden">
+      <div class="flex items-center justify-between pb-3 mb-3 border-b border-[#e2e2e2] text-xs text-[#525252]">
+        <span class="font-bold uppercase tracking-wider text-black">Navigation</span>
+        <span id="mobile-visitor-clock" class="font-bold">Heure locale</span>
+      </div>
+      <div class="flex flex-col sm:grid sm:grid-cols-2 gap-2 text-sm font-bold">
+        <a href="https://furnality.pages.dev" class="mobile-nav-link accent-furnality py-2.5 px-3 hover:bg-[#f8f8f8] text-black">Accueil</a>
+        <a href="https://furnality.pages.dev/Zapping" class="mobile-nav-link accent-tv py-2.5 px-3 hover:bg-[#f8f8f8] text-black">Zapping</a>
+        <a href="https://furnality.pages.dev/Radio" class="mobile-nav-link accent-radio py-2.5 px-3 hover:bg-[#f8f8f8] text-black">Radio</a>
+        <a href="https://furnality.pages.dev/news" class="mobile-nav-link accent-news py-2.5 px-3 bg-[#f8f8f8] text-black">Furnality News</a>
+        <a href="https://officebroadcaster.pages.dev/" class="mobile-nav-link accent-obc py-2.5 px-3 flex items-center justify-between hover:bg-[#f8f8f8] text-black">
+          <span>Office BroadCaster</span>
+          <i data-lucide="arrow-up-right" width="14" height="14"></i>
+        </a>
+        <a href="https://audiovisuel.pages.dev" class="mobile-nav-link accent-cran py-2.5 px-3 flex items-center justify-between hover:bg-[#f8f8f8] text-black">
+          <span>CRAN</span>
+          <i data-lucide="arrow-up-right" width="14" height="14"></i>
+        </a>
+      </div>
+      <div class="mt-4 pt-4 border-t border-[#e2e2e2]">
+        <a href="mailto:furnality@gmail.com" class="block w-full text-center bg-black hover:bg-[#c8102e] text-white text-xs font-bold uppercase tracking-wider py-3 transition-colors">Contacter Furnality</a>
+      </div>
+    </div>
   </header>
 
   <!-- Barre de progression de lecture -->
   <div class="n-progress" id="n-progress"></div>
 
-  <main class="n-main pt-20">
-    <!-- 2e & 3e bandeaux : Éditorial & rubriques -->
+  <main id="main-content" class="n-main flex-1">
+    <!-- Bandeau éditorial & rubriques -->
     <div class="n-band">
       <div class="n-band-top">
         <div class="n-wrap">
@@ -96,67 +121,71 @@
         <div class="n-wrap">
           <button type="button" class="n-cat-scroll" id="n-cat-prev" aria-label="Défiler les rubriques vers la gauche" hidden>&#8249;</button>
           <nav class="n-nav" id="news-nav" aria-label="Rubriques">
-            <a href="index.html">À la une</a>
+            <a href="index.html" class="is-active">À la une</a>
           </nav>
           <button type="button" class="n-cat-scroll" id="n-cat-next" aria-label="Défiler les rubriques vers la droite" hidden>&#8250;</button>
-          <button type="button" class="n-cat-all is-hidden" id="n-cat-toggle" aria-expanded="false" aria-hidden="true" title="Afficher toutes les rubriques">
-            <span class="n-cat-all-label">Toutes</span>
-            <svg class="n-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          <button type="button" class="n-cat-all" id="n-cat-toggle" aria-expanded="false" aria-controls="n-cat-panel" aria-label="Afficher toutes les rubriques">
+            <span class="n-burger" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="n-cat-all-lbl">Toutes</span>
           </button>
         </div>
+        <div class="n-cat-panel" id="n-cat-panel" role="region" aria-label="Toutes les rubriques" aria-hidden="true"></div>
       </div>
     </div>
+    <div class="n-cat-backdrop" id="n-cat-backdrop" aria-hidden="true"></div>
 
     <div class="n-wrap">
       <div class="n-article-wrap" id="n-article-root"><div><div class="n-skel"></div></div></div>
     </div>
   </main>
 
-  <!-- Pied de page officiel (identique Portail & Zapping) -->
-  <footer class="bg-white border-t border-gray-200 py-12 px-6">
-    <div class="max-w-7xl mx-auto">
-      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-8 pb-10 border-b border-gray-200 text-xs">
-        <div class="space-y-3">
-          <p class="text-base font-bold tracking-widest text-black uppercase">FURNALITY</p>
-          <p class="text-gray-500 leading-relaxed text-xs">
-            Du Son, de l’Image, une Famille.<br>
-            Le média francophone et 100% indépendant.
-          </p>
-          <div class="pt-2 flex flex-col items-start gap-1">
-            <img src="https://raw.githack.com/FurnalityNetwork/Asset/main/Assets/FLAG/DCNC.svg" alt="Drapeau Commun NC" class="h-6 w-auto object-contain mb-1" />
-            <p class="text-xs font-bold text-black leading-tight">Studio Nouméa,</p>
-            <p class="text-xs font-bold text-black leading-tight">Nouvelle-Calédonie</p>
-          </div>
+  <!-- Pied de page institutionnel noir Furnality (identique Portail & Zapping) -->
+  <footer class="n-foot bg-black text-white border-t border-[#2e2e2e] py-10 px-4 sm:px-6 lg:px-10 mt-6">
+    <div class="mx-auto max-w-7xl">
+
+      <div class="flex flex-wrap items-center justify-between gap-4 pb-8 border-b border-[#2e2e2e]">
+        <div class="flex items-center gap-3">
+          <span class="text-lg font-bold tracking-widest uppercase text-white">FURNALITY</span>
+          <span class="h-4 w-px bg-[#525252]" aria-hidden="true"></span>
+          <span class="text-xs text-neutral-300">Du Son, de l’Image, une Famille.</span>
         </div>
-        <div>
-          <h4 class="eyebrow text-xs mb-4">Furnality</h4>
-          <nav id="footer-furnality" class="flex flex-col gap-2" aria-label="Réseaux Furnality"></nav>
+        <div class="flex items-center gap-3">
+          <img src="https://raw.githack.com/FurnalityNetwork/Asset/main/Assets/FLAG/DCNC.svg" alt="Drapeau Commun Nouvelle-Calédonie" class="h-5 w-auto object-contain" />
+          <span class="text-xs font-bold text-neutral-200">Studio Nouméa, Nouvelle-Calédonie</span>
         </div>
-        <div>
-          <h4 class="eyebrow text-xs mb-4">Office Broadcaster</h4>
-          <nav id="footer-office" class="flex flex-col gap-2" aria-label="Réseaux Office Broadcaster"></nav>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-[#2e2e2e] py-8 border-b border-[#2e2e2e]">
+        <div class="pb-6 lg:pb-0 lg:pr-6">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-neutral-400 mb-3">Furnality</h3>
+          <nav id="footer-furnality" class="flex flex-col gap-1.5" aria-label="Réseaux Furnality"></nav>
         </div>
-        <div>
-          <h4 class="eyebrow text-xs mb-4">Chaînes & Marques</h4>
-          <nav id="footer-channels" class="flex flex-col gap-2" aria-label="Réseaux Chaînes"></nav>
+        <div class="py-6 sm:pt-0 lg:py-0 lg:px-6">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-neutral-400 mb-3">Office BroadCaster</h3>
+          <nav id="footer-office" class="flex flex-col gap-1.5" aria-label="Réseaux Office Broadcaster"></nav>
         </div>
-        <div>
-          <h4 class="eyebrow text-xs mb-4">Informations & Légal</h4>
-          <nav class="flex flex-col gap-2" aria-label="Registre Juridique Legacy">
+        <div class="py-6 lg:py-0 lg:px-6">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-neutral-400 mb-3">Chaînes &amp; Marques</h3>
+          <nav id="footer-channels" class="flex flex-col gap-1.5" aria-label="Réseaux Chaînes"></nav>
+        </div>
+        <div class="pt-6 lg:pt-0 lg:pl-6">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-neutral-400 mb-3">Informations &amp; Légal</h3>
+          <nav class="flex flex-col gap-1.5" aria-label="Registre Juridique Legacy">
             <a href="/legacy/mentions-legales.html" class="footer-link">Mentions Légales</a>
-            <a href="/legacy/cgu-conditions.html" class="footer-link">CGU & Conditions</a>
+            <a href="/legacy/cgu-conditions.html" class="footer-link">CGU &amp; Conditions</a>
             <a href="/legacy/confidentialite-donnees.html" class="footer-link">Confidentialité</a>
-            <a href="/legacy/gestion-cookies.html" class="footer-link">Traceurs & Cookies</a>
+            <a href="/legacy/gestion-cookies.html" class="footer-link">Traceurs &amp; Cookies</a>
             <a href="/legacy/charte-antenne.html" class="footer-link">Charte des Antennes</a>
             <a href="/legacy/acces-restreint.html" class="footer-link">Accès Restreints</a>
             <a href="/legacy/devenir-membre.html" class="footer-link">Devenir Membre</a>
-            <a href="/legacy/fondateurs-contributeurs.html" class="footer-link">Fondateurs & Crédits</a>
+            <a href="/legacy/fondateurs-contributeurs.html" class="footer-link">Fondateurs &amp; Crédits</a>
           </nav>
         </div>
       </div>
-      <div class="mt-8 flex flex-col md:flex-row items-center justify-between text-xs text-gray-500 gap-4">
-        <p>&copy; 2018 - 2027 Furnality | Tous droits réservés.</p>
-        <p class="font-semibold text-gray-700">Furnality Studio</p>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-neutral-400 gap-3">
+        <p>&copy; 2018 - 2027 Furnality. Tous droits réservés.</p>
+        <p class="font-bold text-white">Furnality Studio</p>
       </div>
     </div>
   </footer>
