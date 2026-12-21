@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Direct Radio — Furnality Audio</title>
+  <link rel="stylesheet" href="furnality-audio.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">FN</span>
+        <span>Furnality Audio<span class="brand-sub">Direct · Radios · Podcasts</span></span>
+      </a>
+      <nav aria-label="Navigation principale">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html">Accueil</a></li>
+          <li><a class="nav-link" href="direct.html" aria-current="page">Direct Radio</a></li>
+          <li><a class="nav-link" href="podcasts.html">Podcasts</a></li>
+          <li><a class="nav-link" href="stations.html">Stations</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-main">
+    <section aria-labelledby="direct-title">
+      <div class="section-header">
+        <h1 id="direct-title" class="section-title">Direct Radio</h1>
+      </div>
+      <div class="toolbar" role="group" aria-label="Filtrer par réseau">
+        <button class="filter-chip" type="button" data-pole-filter="ALL" aria-pressed="true">Tout</button>
+        <button class="filter-chip" type="button" data-pole-filter="National" aria-pressed="false">Furnality Radio</button>
+        <button class="filter-chip" type="button" data-pole-filter="RFF" aria-pressed="false">Réseau RFF</button>
+      </div>
+      <div id="directStationsGrid" class="grid-cards"></div>
+    </section>
+
+    <section aria-labelledby="sched-title">
+      <div class="section-header">
+        <h2 id="sched-title" class="section-title">Grille du jour</h2>
+      </div>
+      <div id="scheduleList" class="schedule-list"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">Foyer de la Radiodiffusion Télévisée et du Numérique de Furnality — Directs.</div>
+  </footer>
+
+  <aside class="player-bar" aria-label="Lecteur audio">
+    <div class="player-inner">
+      <div class="player-info">
+        <img id="playerThumb" class="player-thumb" src="" alt="" />
+        <div>
+          <div id="playerTitle" class="player-title">Prêt</div>
+          <div id="playerSub" class="player-sub">Sélectionnez un flux</div>
+        </div>
+      </div>
+      <div class="player-controls">
+        <button id="playerToggle" class="btn btn-primary" type="button">Lecture</button>
+      </div>
+      <div class="player-extra">
+        <label class="sr-only" for="playerVolume">Volume</label>
+        <input id="playerVolume" class="volume-range" type="range" min="0" max="1" step="0.05" value="0.8" />
+      </div>
+    </div>
+  </aside>
+
+  <script src="furnality-audio.js" defer></script>
+</body>
+</html>
