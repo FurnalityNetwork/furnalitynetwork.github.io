@@ -2,7 +2,7 @@
   "name": "Furnality News",
   "short_name": "Furnality News",
   "description": "L'actualité du réseau Furnality en direct.",
-  "start_url": "/news/index.html",
+  "start_url": "/news/",
   "scope": "/news/",
   "display": "standalone",
   "background_color": "#ffffff",
