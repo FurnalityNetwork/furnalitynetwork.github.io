@@ -1,343 +1,60 @@
 <!doctype html>
-<html lang="fr" class="scroll-smooth">
+<html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lecture — Zapping | Furnality</title>
-  <meta name="description" content="Lecteur Zapping par Furnality : suivez le direct des antennes TV et radio ou regardez vos émissions et podcasts en replay.">
-
-  <!-- Tailwind CSS & Lucide Icons -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
-
-  <!-- Ressources centralisées depuis le dépôt Asset -->
-  <link rel="icon" type="image/svg+xml" href="https://raw.githack.com/FurnalityNetwork/Asset/main/Assets/FAV/Fav%20-%20Zapping.svg">
-  <link rel="apple-touch-icon" href="https://raw.githack.com/FurnalityNetwork/Asset/main/Assets/FAV/Fav%20-%20Zapping.png">
-  <link rel="stylesheet" href="https://raw.githack.com/FurnalityNetwork/Asset/main/css/global.css?v=23">
-  <link rel="stylesheet" href="https://raw.githack.com/FurnalityNetwork/Asset/main/css/zapping.css?v=9">
-
-  <!-- Scripts centralisés -->
-  <script src="https://raw.githack.com/FurnalityNetwork/Asset/main/js/global.js?v=3" defer></script>
-  <script src="https://raw.githack.com/FurnalityNetwork/Asset/main/js/watch.js?v=10" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lecteur — Furnality Zapping</title>
+  <link rel="stylesheet" href="https://raw.githack.com/FurnalityNetwork/Asset/main/css/zapping.css">
 </head>
-<body class="antialiased min-h-screen flex flex-col justify-between bg-[#f8f8f8] text-black" data-zapping-page="watch">
-
-  <a href="#main-content" class="skip-link">Aller au contenu principal</a>
-
-  <!-- Barre de navigation globale -->
-  <header id="site-header" class="sticky top-0 z-50 w-full bg-white border-b border-[#e2e2e2]">
-    <nav class="mx-auto flex max-w-7xl items-center justify-between h-16 px-4 sm:px-6 lg:px-10 gap-4" aria-label="Navigation principale Furnality">
-
-      <!-- Identité & Marque -->
-      <div class="flex items-center gap-3.5 flex-shrink-0">
-        <a href="https://furnality.pages.dev" class="inline-flex items-center py-2" title="Accueil Furnality">
-          <img src="https://raw.githack.com/FurnalityNetwork/Asset/main/Assets/STD/STUDIO/Furnality%20Logo.svg" alt="Furnality" class="h-7 w-auto object-contain">
-        </a>
-        <span class="h-5 w-px bg-[#d8d8d8]" aria-hidden="true"></span>
-        <a href="index.html" class="inline-flex items-center py-2" title="Zapping">
-          <img src="https://raw.githack.com/FurnalityNetwork/Asset/main/Assets/STD/STUDIO/ZAPPING.svg" alt="Zapping" class="h-7 w-auto object-contain">
-        </a>
-      </div>
-
-      <!-- Liens de pôles -->
-      <div class="hidden lg:flex items-center h-full gap-5 xl:gap-7">
-        <a href="https://furnality.pages.dev" class="service-nav-link accent-furnality">
-          Accueil
-        </a>
-        <a href="https://furnality.pages.dev/Zapping" aria-current="page" class="service-nav-link accent-tv">
-          Zapping
-        </a>
-        <a href="https://furnality.pages.dev/Radio" class="service-nav-link accent-radio">
-          Radio
-        </a>
-        <a href="https://furnality.pages.dev/news" class="service-nav-link accent-news">
-          Furnality News
-        </a>
-        <a href="https://officebroadcaster.pages.dev/" class="service-nav-link accent-obc" title="Accéder à Office BroadCaster">
-          Office BroadCaster
-          <i data-lucide="arrow-up-right" width="13" height="13" class="text-neutral-400" aria-hidden="true"></i>
-        </a>
-        <a href="https://audiovisuel.pages.dev" class="service-nav-link accent-cran" title="Accéder au CRAN">
-          CRAN
-          <i data-lucide="arrow-up-right" width="13" height="13" class="text-neutral-400" aria-hidden="true"></i>
-        </a>
-      </div>
-
-      <!-- Heure locale du visiteur + Contact + Menu mobile -->
-      <div class="flex items-center gap-3 sm:gap-4 flex-shrink-0">
-        <span id="visitor-local-clock" class="hidden md:inline-block text-xs font-bold text-[#525252] tracking-wide">
-          Heure locale
-        </span>
-        <a href="mailto:furnality@gmail.com" class="hidden sm:inline-flex items-center justify-center bg-black text-white text-xs font-bold uppercase tracking-wider px-4 h-10 hover:bg-[#c8102e] transition-colors">
-          Contact
-        </a>
-        <button id="menu-button" type="button" class="inline-flex h-10 w-10 items-center justify-center border border-[#d8d8d8] text-black hover:bg-neutral-100 lg:hidden" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile-menu">
-          <i data-lucide="menu" width="20" height="20"></i>
-        </button>
-      </div>
-    </nav>
-
-    <!-- Tiroir de navigation mobile -->
-    <div id="mobile-menu" class="hidden border-t border-[#e2e2e2] bg-white px-4 py-5 shadow-md lg:hidden">
-      <div class="flex items-center justify-between pb-3 mb-3 border-b border-[#e2e2e2] text-xs text-[#525252]">
-        <span class="font-bold uppercase tracking-wider text-black">Navigation</span>
-        <span id="mobile-visitor-clock" class="font-bold">Heure locale</span>
-      </div>
-      <div class="flex flex-col sm:grid sm:grid-cols-2 gap-2 text-sm font-bold">
-        <a href="https://furnality.pages.dev" class="mobile-nav-link accent-furnality py-2.5 px-3 hover:bg-[#f8f8f8] text-black">
-          Accueil
-        </a>
-        <a href="https://furnality.pages.dev/Zapping" aria-current="page" class="mobile-nav-link accent-tv py-2.5 px-3 bg-[#f8f8f8] text-black">
-          Zapping
-        </a>
-        <a href="https://furnality.pages.dev/Radio" class="mobile-nav-link accent-radio py-2.5 px-3 hover:bg-[#f8f8f8] text-black">
-          Radio
-        </a>
-        <a href="https://furnality.pages.dev/news" class="mobile-nav-link accent-news py-2.5 px-3 hover:bg-[#f8f8f8] text-black">
-          Furnality News
-        </a>
-        <a href="https://officebroadcaster.pages.dev/" class="mobile-nav-link accent-obc py-2.5 px-3 flex items-center justify-between hover:bg-[#f8f8f8] text-black">
-          <span>Office BroadCaster</span>
-          <i data-lucide="arrow-up-right" width="14" height="14"></i>
-        </a>
-        <a href="https://audiovisuel.pages.dev" class="mobile-nav-link accent-cran py-2.5 px-3 flex items-center justify-between hover:bg-[#f8f8f8] text-black">
-          <span>CRAN</span>
-          <i data-lucide="arrow-up-right" width="14" height="14"></i>
-        </a>
-      </div>
-      <div class="mt-4 pt-4 border-t border-[#e2e2e2]">
-        <a href="mailto:furnality@gmail.com" class="block w-full text-center bg-black hover:bg-[#c8102e] text-white text-xs font-bold uppercase tracking-wider py-3 transition-colors">
-          Contacter Furnality
-        </a>
+<body data-zap-page="watch">
+  <header class="fn-header">
+    <div class="fn-header-inner">
+      <a class="fn-brand" href="index.html">
+        <span class="fn-brand-mark">FURNALITY</span>
+        <span class="fn-brand-sep"></span>
+        <span class="fn-brand-sub">Zapping</span>
+      </a>
+      <nav class="fn-nav" aria-label="Navigation principale">
+        <a href="https://furnality.pages.dev/">Accueil</a>
+        <a class="is-active" href="index.html">Zapping</a>
+        <a href="https://furnality.pages.dev/radio/">Radio</a>
+        <a href="https://furnality.pages.dev/news/">Furnality News</a>
+        <a href="https://furnality.pages.dev/obc/" target="_blank" rel="noopener">Office BroadCaster ↗</a>
+        <a href="https://furnality.pages.dev/cran/" target="_blank" rel="noopener">CRAN ↗</a>
+      </nav>
+      <div class="fn-header-meta">
+        <span class="fn-clock" id="fn-clock"></span>
+        <a class="fn-btn-contact" href="https://furnality.pages.dev/contact/">Contact</a>
       </div>
     </div>
   </header>
 
-  <!-- Sous-bandeau Zapping -->
-  <div class="sticky top-16 z-40 w-full border-b border-[#e2e2e2] bg-[#f8f8f8]">
-    <div class="mx-auto flex max-w-7xl items-center justify-between h-11 px-4 sm:px-6 lg:px-10 gap-4">
-      <nav class="flex items-center gap-5 sm:gap-7 h-full overflow-x-auto no-scrollbar" aria-label="Rubriques Zapping">
-        <a href="index.html" data-subnav="home" class="zapping-subnav-link">À la une</a>
-        <a href="watch.html?live=auto" data-subnav="live" class="zapping-subnav-link">En direct</a>
-        <a href="chaines.html" data-subnav="channels" class="zapping-subnav-link">Chaînes</a>
-        <a href="catalogue.html" data-subnav="catalog" class="zapping-subnav-link">Catalogue</a>
-      </nav>
-
-      <form id="subnav-search-form" action="catalogue.html" method="get" class="hidden sm:flex items-center relative w-56 md:w-64 flex-shrink-0" role="search">
-        <i data-lucide="search" width="14" height="14" class="text-[#525252] absolute left-3 pointer-events-none"></i>
-        <input
-          id="subnav-search"
-          name="q"
-          type="search"
-          placeholder="Rechercher sur Zapping..."
-          aria-label="Rechercher sur Zapping"
-          class="w-full h-8 pl-8 pr-3 text-xs bg-white border border-[#d8d8d8] text-black placeholder:text-[#737373] focus:outline-none focus:border-black transition-colors"
-        >
+  <nav class="zap-subnav" aria-label="Navigation Zapping">
+    <div class="zap-subnav-inner">
+      <div class="zap-subnav-links">
+        <a href="index.html">À la une</a>
+        <a href="direct.html">En direct</a>
+        <a href="chaines.html">Chaînes</a>
+        <a href="catalogue.html">Catalogue</a>
+      </div>
+      <form class="zap-search-form" id="zap-global-search-form" role="search">
+        <span class="zap-search-icon" aria-hidden="true">⌕</span>
+        <input id="zap-global-search" type="search" placeholder="Rechercher sur Zapping...">
       </form>
     </div>
-  </div>
+  </nav>
 
-  <main id="main-content" class="flex-1" style="--channel-color: #ffffff;">
+  <main id="zap-watch-root"></main>
 
-    <!-- SCÈNE DE LECTURE SOMBRE -->
-    <section id="watch-stage" class="bg-black text-white pt-6 pb-12 px-4 sm:px-6 lg:px-10 border-b border-[#2e2e2e]">
-      <div class="mx-auto max-w-7xl">
-
-        <!-- Fil d'Ariane & Badge Antenne -->
-        <div class="flex flex-wrap items-center justify-between gap-4 pb-5 mb-6 border-b border-[#2e2e2e]">
-          <a id="watch-back-link" href="index.html" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-neutral-300 hover:text-white transition-colors">
-            <i data-lucide="arrow-left" width="15" height="15"></i>
-            <span id="watch-back-label">Retour à Zapping</span>
-          </a>
-          <div class="flex items-center gap-2">
-            <span id="live-status-pill" class="hidden items-center gap-1.5 px-2.5 py-1 bg-[#c8102e] text-white text-xs font-bold uppercase tracking-wider">
-              <span class="zapping-live-dot" aria-hidden="true"></span>
-              <span>En direct</span>
-            </span>
-            <span id="hero-pill" class="inline-flex items-center px-2.5 py-1 bg-white text-black text-xs font-bold uppercase tracking-wider">
-              Zapping
-            </span>
-          </div>
-        </div>
-
-        <!-- Grille 12 colonnes : Lecteur + Panneau Latéral BBC -->
-        <div class="grid gap-8 lg:grid-cols-12 items-start">
-
-          <!-- Colonne Principale (8 cols) : Lecteur + Fiche Épisode -->
-          <div class="lg:col-span-8 space-y-5">
-            <div id="player-wrapper" class="w-full">
-              <div class="aspect-video w-full bg-[#141414] border border-[#2e2e2e] animate-pulse flex flex-col items-center justify-center gap-3 text-neutral-400">
-                <i data-lucide="loader-2" width="28" height="28" class="animate-spin"></i>
-                <span class="text-xs font-bold uppercase tracking-wider">Chargement du flux...</span>
-              </div>
-            </div>
-
-            <!-- Barre Épisode précédent / suivant -->
-            <div id="episode-nav" class="hidden items-center justify-between gap-4">
-              <a id="prev-episode-btn" href="#" class="watch-bbc-btn text-xs">
-                <i data-lucide="chevron-left" width="15" height="15"></i>
-                <span>Épisode précédent</span>
-              </a>
-              <a id="next-episode-btn" href="#" class="watch-bbc-btn text-xs">
-                <span>Épisode suivant</span>
-                <i data-lucide="chevron-right" width="15" height="15"></i>
-              </a>
-            </div>
-
-            <!-- Détails éditoriaux sous le lecteur -->
-            <div class="pt-4 border-t border-[#2e2e2e] space-y-2.5">
-              <div class="meta-strip text-neutral-400">
-                <span id="badge-season-episode" class="hidden font-bold text-white">—</span>
-                <span id="meta-sep-1" class="meta-sep hidden" aria-hidden="true"></span>
-                <span id="badge-production" class="hidden">—</span>
-              </div>
-              <h1 id="media-title" class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white leading-tight">
-                Chargement...
-              </h1>
-              <p id="episode-subtitle" class="text-base sm:text-lg font-bold text-neutral-300 hidden"></p>
-              <p id="media-description" class="pt-1 text-sm sm:text-base text-neutral-300 max-w-3xl leading-relaxed"></p>
-            </div>
-          </div>
-
-          <!-- Panneau Latéral Sombre (4 cols) : Antenne, Partage & File "À suivre" -->
-          <aside id="episode-panel" class="lg:col-span-4 bg-[#141414] border-t-4 p-6" style="border-top-color: var(--channel-color, #ffffff);">
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <p class="text-xs font-bold uppercase tracking-wider text-neutral-400">En cours de lecture</p>
-              <button id="copy-link-btn" type="button" class="text-xs font-bold uppercase tracking-wider text-neutral-300 hover:text-white inline-flex items-center gap-1.5 transition-colors">
-                <i data-lucide="link" width="13" height="13"></i>
-                <span id="copy-link-label">Partager</span>
-              </button>
-            </div>
-
-            <h2 id="episode-title" class="text-lg font-bold text-white leading-snug">—</h2>
-
-            <!-- Diffuseur -->
-            <div class="mt-5 pt-5 border-t border-[#2e2e2e] flex items-center justify-between gap-3">
-              <div class="flex items-center gap-3 min-w-0">
-                <div id="broadcaster-logo-wrap" class="hidden bg-white px-2.5 py-1.5 flex-shrink-0">
-                  <img id="broadcaster-logo" src="" alt="Chaîne" class="h-5 w-auto object-contain">
-                </div>
-                <span id="badge-broadcaster" class="text-xs font-bold uppercase tracking-wider text-white hidden truncate">—</span>
-              </div>
-              <a id="channel-catalog-link" href="chaines.html" class="text-xs font-bold text-neutral-300 hover:text-white hover:underline underline-offset-4 transition-colors whitespace-nowrap flex-shrink-0">
-                La chaîne
-              </a>
-            </div>
-
-            <!-- À suivre / Autres antennes -->
-            <div id="upnext" class="hidden mt-6 pt-5 border-t border-[#2e2e2e]">
-              <p id="upnext-heading" class="text-xs font-bold uppercase tracking-wider text-neutral-400 mb-4">À suivre</p>
-              <div id="upnext-list" class="flex flex-col gap-3.5"></div>
-            </div>
-          </aside>
-
-        </div>
+  <footer class="fn-footer">
+    <div class="zap-container">
+      <div class="fn-footer-bottom" style="border-top:0;padding-top:0;">
+        <span>© 2018 – 2026 Furnality. Tous droits réservés.</span>
+        <strong>Furnality Studio</strong>
       </div>
-    </section>
-
-    <!-- SECTION ÉPISODES & SAISONS -->
-    <section id="episodes-section" class="py-10 sm:py-12 px-4 sm:px-6 lg:px-10 border-b border-[#e2e2e2] scroll-mt-28">
-      <div class="mx-auto max-w-7xl">
-        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 border-b border-[#e2e2e2] mb-8">
-          <div class="pb-4">
-            <p id="episodes-eyebrow" class="text-xs font-bold uppercase tracking-wider text-[#525252] mb-1">Guide des émissions</p>
-            <h2 id="episodes-title" class="text-xl sm:text-2xl font-bold tracking-tight text-black">
-              <span class="section-heading-link">
-                <span>Épisodes</span>
-                <svg viewBox="0 0 32 32" width="14" height="14" fill="currentColor" aria-hidden="true">
-                  <path d="M21.6 14.3 5.5 31h6.4l14.6-15L11.9 1H5.5l16.1 16.7z"></path>
-                </svg>
-              </span>
-            </h2>
-          </div>
-          <div id="season-tabs" role="tablist" aria-label="Choisir une saison" class="flex gap-6 overflow-x-auto no-scrollbar"></div>
-        </div>
-
-        <div id="episodes-grid" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
-      </div>
-    </section>
-
-    <!-- SECTION AUTRES PROGRAMMES DE LA MÊME CHAÎNE -->
-    <section id="channel-shows-section" class="bg-white py-10 sm:py-12 px-4 sm:px-6 lg:px-10 scroll-mt-28">
-      <div class="mx-auto max-w-7xl">
-        <div class="flex flex-wrap items-baseline justify-between gap-4 border-b border-[#e2e2e2] pb-5 mb-8">
-          <div>
-            <p class="text-xs font-bold uppercase tracking-wider text-[#525252] mb-1">Sur la même antenne</p>
-            <h2 id="channel-shows-title" class="text-xl sm:text-2xl font-bold tracking-tight text-black">
-              <span class="section-heading-link">
-                <span>Autres programmes</span>
-                <svg viewBox="0 0 32 32" width="14" height="14" fill="currentColor" aria-hidden="true">
-                  <path d="M21.6 14.3 5.5 31h6.4l14.6-15L11.9 1H5.5l16.1 16.7z"></path>
-                </svg>
-              </span>
-            </h2>
-          </div>
-          <a id="channel-page-cta" href="chaines.html" class="hidden text-xs font-bold uppercase tracking-wider text-black hover:text-[#c8102e] hover:underline underline-offset-4 transition-colors">
-            Voir la page de la chaîne →
-          </a>
-        </div>
-
-        <div id="channel-shows-grid" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Pied de page institutionnel noir Furnality -->
-  <footer class="bg-black text-white border-t border-[#2e2e2e] py-10 px-4 sm:px-6 lg:px-10 mt-6">
-    <div class="mx-auto max-w-7xl">
-
-      <div class="flex flex-wrap items-center justify-between gap-4 pb-8 border-b border-[#2e2e2e]">
-        <div class="flex items-center gap-3">
-          <span class="text-lg font-bold tracking-widest uppercase text-white">FURNALITY</span>
-          <span class="h-4 w-px bg-[#525252]" aria-hidden="true"></span>
-          <span class="text-xs text-neutral-300">Du Son, de l’Image, une Famille.</span>
-        </div>
-        <div class="flex items-center gap-3">
-          <img src="https://raw.githack.com/FurnalityNetwork/Asset/main/Assets/FLAG/DCNC.svg" alt="Drapeau Commun Nouvelle-Calédonie" class="h-5 w-auto object-contain">
-          <span class="text-xs font-bold text-neutral-200">Studio Nouméa, Nouvelle-Calédonie</span>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-[#2e2e2e] py-8 border-b border-[#2e2e2e]">
-
-        <div class="pb-6 lg:pb-0 lg:pr-6">
-          <h3 class="text-xs font-bold uppercase tracking-wider text-neutral-400 mb-3">Furnality</h3>
-          <nav id="footer-furnality" class="flex flex-col gap-1.5" aria-label="Réseaux Furnality"></nav>
-        </div>
-
-        <div class="py-6 sm:pt-0 lg:py-0 lg:px-6">
-          <h3 class="text-xs font-bold uppercase tracking-wider text-neutral-400 mb-3">Office BroadCaster</h3>
-          <nav id="footer-office" class="flex flex-col gap-1.5" aria-label="Réseaux Office Broadcaster"></nav>
-        </div>
-
-        <div class="py-6 lg:py-0 lg:px-6">
-          <h3 class="text-xs font-bold uppercase tracking-wider text-neutral-400 mb-3">Chaînes &amp; Marques</h3>
-          <nav id="footer-channels" class="flex flex-col gap-1.5" aria-label="Réseaux Chaînes"></nav>
-        </div>
-
-        <div class="pt-6 lg:pt-0 lg:pl-6">
-          <h3 class="text-xs font-bold uppercase tracking-wider text-neutral-400 mb-3">Informations &amp; Légal</h3>
-          <nav class="flex flex-col gap-1.5" aria-label="Registre Juridique Legacy">
-            <a href="/legacy/mentions-legales.html" class="footer-link">Mentions Légales</a>
-            <a href="/legacy/cgu-conditions.html" class="footer-link">CGU &amp; Conditions</a>
-            <a href="/legacy/confidentialite-donnees.html" class="footer-link">Confidentialité</a>
-            <a href="/legacy/gestion-cookies.html" class="footer-link">Traceurs &amp; Cookies</a>
-            <a href="/legacy/charte-antenne.html" class="footer-link">Charte des Antennes</a>
-            <a href="/legacy/acces-restreint.html" class="footer-link">Accès Restreints</a>
-            <a href="/legacy/devenir-membre.html" class="footer-link">Devenir Membre</a>
-            <a href="/legacy/fondateurs-contributeurs.html" class="footer-link">Fondateurs &amp; Crédits</a>
-          </nav>
-        </div>
-
-      </div>
-
-      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-neutral-400 gap-3">
-        <p>&copy; 2018 - 2027 Furnality. Tous droits réservés.</p>
-        <p class="font-bold text-white">Furnality Studio</p>
-      </div>
-
     </div>
   </footer>
 
+  <script src="https://raw.githack.com/FurnalityNetwork/Asset/main/js/zapping.js" defer></script>
 </body>
 </html>
