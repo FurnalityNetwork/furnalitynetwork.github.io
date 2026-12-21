@@ -1,15 +1,24 @@
 self.addEventListener('push', event => {
-  let data = {
+  const defaults = {
     title: 'Furnality News',
     body: 'Un nouvel article vient d’être publié.',
     url: '/news/index.html'
   };
+  let data = { ...defaults };
 
   if (event.data) {
     try {
-      data = { ...data, ...event.data.json() };
+      const parsed = event.data.json();
+      if (parsed && typeof parsed === 'object') {
+        if (typeof parsed.title === 'string' && parsed.title.trim()) data.title = parsed.title;
+        if (typeof parsed.body === 'string' && parsed.body.trim()) data.body = parsed.body;
+        if (typeof parsed.url === 'string' && /^(\/|https?:\/\/)/i.test(parsed.url.trim())) {
+          data.url = parsed.url.trim();
+        }
+      }
     } catch {
-      data.body = event.data.text();
+      const txt = event.data.text();
+      if (txt && txt.trim()) data.body = txt;
     }
   }
 
@@ -31,8 +40,10 @@ self.addEventListener('notificationclick', event => {
     clients.matchAll({ type: 'window', includeUncontrolled: true }).then(windowClients => {
       for (const client of windowClients) {
         if (client.url.includes('/news/') && 'focus' in client) {
-          client.navigate(targetUrl);
-          return client.focus();
+          return client
+            .navigate(targetUrl)
+            .then(c => (c || client).focus())
+            .catch(() => clients.openWindow(targetUrl));
         }
       }
       return clients.openWindow(targetUrl);
