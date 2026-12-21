@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stations — Furnality Radio</title>
+  <meta name="description" content="Les stations de Furnality Radio et de la Radio Francophones de Furnality (RFF).">
+
+  <!-- Tailwind CSS & Lucide Icons -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+
+  <!-- Ressources centralisées depuis le dépôt Asset -->
+  <link rel="icon" type="image/svg+xml" href="https://raw.githack.com/FurnalityNetwork/Asset/main/Assets/FAV/Fav%20-%20Radio.svg">
+  <link rel="apple-touch-icon" href="https://raw.githack.com/FurnalityNetwork/Asset/main/Assets/FAV/Fav%20-%20Radio.png">
+  <link rel="stylesheet" href="https://raw.githack.com/FurnalityNetwork/Asset/main/css/global.css?v=23">
+  <link rel="stylesheet" href="radio.css?v=1">
+
+  <!-- Scripts : global.js (menu mobile, horloge, footer Cloudflare) puis radio.js -->
+  <script src="https://raw.githack.com/FurnalityNetwork/Asset/main/js/global.js?v=3" defer></script>
+  <script src="radio.js?v=1" defer></script>
+</head>
+<body class="antialiased min-h-screen flex flex-col justify-between bg-[#f8f8f8] text-black" data-radio-page="stations">
+
+  <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
+  <!-- Barre de navigation globale -->
+  <header id="site-header" class="sticky top-0 z-50 w-full bg-white border-b border-[#e2e2e2]">
+    <nav class="mx-auto flex max-w-7xl items-center justify-between h-16 px-4 sm:px-6 lg:px-10 gap-4" aria-label="Navigation principale Furnality">
+
+      <!-- Identité & Marque -->
+      <div class="flex items-center gap-3.5 flex-shrink-0">
+        <a href="https://furnality.pages.dev" class="inline-flex items-center py-2" title="Accueil Furnality">
+          <img src="https://raw.githack.com/FurnalityNetwork/Asset/main/Assets/STD/STUDIO/Furnality%20Logo.svg" alt="Furnality" class="h-7 w-auto object-contain">
+        </a>
+        <span class="h-5 w-px bg-[#d8d8d8]" aria-hidden="true"></span>
+        <a href="index.html" class="inline-flex items-center py-2" title="Furnality Radio">
+          <img src="https://raw.githack.com/FurnalityNetwork/Asset/main/Assets/STD/RADIO/Furnality%20Radio.svg" alt="Furnality Radio" class="h-8 w-auto object-contain">
+        </a>
+      </div>
+
+      <!-- Liens de pôles -->
+      <div class="hidden lg:flex items-center h-full gap-5 xl:gap-7">
+        <a href="https://furnality.pages.dev" class="service-nav-link accent-furnality">
+          Accueil
+        </a>
+        <a href="https://furnality.pages.dev/Zapping" class="service-nav-link accent-tv">
+          Zapping
+        </a>
+        <a href="https://furnality.pages.dev/Radio" aria-current="page" class="service-nav-link accent-radio">
+          Radio
+        </a>
+        <a href="https://furnality.pages.dev/news" class="service-nav-link accent-news">
+          Furnality News
+        </a>
+        <a href="https://officebroadcaster.pages.dev/" class="service-nav-link accent-obc" title="Accéder à Office BroadCaster">
+          Office BroadCaster
+          <i data-lucide="arrow-up-right" width="13" height="13" class="text-neutral-400" aria-hidden="true"></i>
+        </a>
+        <a href="https://audiovisuel.pages.dev" class="service-nav-link accent-cran" title="Accéder au CRAN">
+          CRAN
+          <i data-lucide="arrow-up-right" width="13" height="13" class="text-neutral-400" aria-hidden="true"></i>
+        </a>
+      </div>
+
+      <!-- Heure locale du visiteur + Contact + Menu mobile -->
+      <div class="flex items-center gap-3 sm:gap-4 flex-shrink-0">
+        <span id="visitor-local-clock" class="hidden md:inline-block text-xs font-bold text-[#525252] tracking-wide">
+          Heure locale
+        </span>
+        <a href="mailto:furnality@gmail.com" class="hidden sm:inline-flex items-center justify-center bg-black text-white text-xs font-bold uppercase tracking-wider px-4 h-10 hover:bg-[#c8102e] transition-colors">
+          Contact
+        </a>
+        <button id="menu-button" type="button" class="inline-flex h-10 w-10 items-center justify-center border border-[#d8d8d8] text-black hover:bg-neutral-100 lg:hidden" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile-menu">
+          <i data-lucide="menu" width="20" height="20"></i>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Tiroir de navigation mobile -->
+    <div id="mobile-menu" class="hidden border-t border-[#e2e2e2] bg-white px-4 py-5 shadow-md lg:hidden">
+      <div class="flex items-center justify-between pb-3 mb-3 border-b border-[#e2e2e2] text-xs text-[#525252]">
+        <span class="font-bold uppercase tracking-wider text-black">Navigation</span>
+        <span id="mobile-visitor-clock" class="font-bold">Heure locale</span>
+      </div>
+      <div class="flex flex-col sm:grid sm:grid-cols-2 gap-2 text-sm font-bold">
+        <a href="https://furnality.pages.dev" class="mobile-nav-link accent-furnality py-2.5 px-3 hover:bg-[#f8f8f8] text-black">
+          Accueil
+        </a>
+        <a href="https://furnality.pages.dev/Zapping" class="mobile-nav-link accent-tv py-2.5 px-3 hover:bg-[#f8f8f8] text-black">
+          Zapping
+        </a>
+        <a href="https://furnality.pages.dev/Radio" aria-current="page" class="mobile-nav-link accent-radio py-2.5 px-3 bg-[#f8f8f8] text-black">
+          Radio
+        </a>
+        <a href="https://furnality.pages.dev/news" class="mobile-nav-link accent-news py-2.5 px-3 hover:bg-[#f8f8f8] text-black">
+          Furnality News
+        </a>
+        <a href="https://officebroadcaster.pages.dev/" class="mobile-nav-link accent-obc py-2.5 px-3 flex items-center justify-between hover:bg-[#f8f8f8] text-black">
+          <span>Office BroadCaster</span>
+          <i data-lucide="arrow-up-right" width="14" height="14"></i>
+        </a>
+        <a href="https://audiovisuel.pages.dev" class="mobile-nav-link accent-cran py-2.5 px-3 flex items-center justify-between hover:bg-[#f8f8f8] text-black">
+          <span>CRAN</span>
+          <i data-lucide="arrow-up-right" width="14" height="14"></i>
+        </a>
+      </div>
+      <div class="mt-4 pt-4 border-t border-[#e2e2e2]">
+        <a href="mailto:furnality@gmail.com" class="block w-full text-center bg-black hover:bg-[#c8102e] text-white text-xs font-bold uppercase tracking-wider py-3 transition-colors">
+          Contacter Furnality
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Second header : navigation Furnality Radio -->
+  <div class="sticky top-16 z-40 w-full border-b border-[#e2e2e2] bg-[#f8f8f8]">
+    <div class="mx-auto flex max-w-7xl items-center justify-between h-11 px-4 sm:px-6 lg:px-10 gap-4">
+      <nav class="flex items-center gap-5 sm:gap-7 h-full overflow-x-auto no-scrollbar" aria-label="Rubriques Radio">
+        <a href="index.html" class="radio-subnav-link">À la une</a>
+        <a href="direct.html" class="radio-subnav-link"><span class="radio-subnav-live-dot" aria-hidden="true"></span>En direct</a>
+        <a href="podcasts.html" class="radio-subnav-link">Podcasts</a>
+        <a href="stations.html" class="radio-subnav-link" aria-current="page">Stations</a>
+      </nav>
+
+      <form id="subnav-search-form" action="podcasts.html" method="get" class="hidden sm:flex items-center relative w-56 md:w-64 flex-shrink-0" role="search">
+        <i data-lucide="search" width="14" height="14" class="text-[#525252] absolute left-3 pointer-events-none"></i>
+        <input id="subnav-search" name="q" type="search" placeholder="Rechercher sur Radio..." aria-label="Rechercher sur Radio"
+          class="w-full h-8 pl-8 pr-3 text-xs bg-white border border-[#d8d8d8] text-black placeholder:text-[#737373] focus:outline-none focus:border-black transition-colors">
+      </form>
+    </div>
+  </div>
+
+  <main id="main-content" class="flex-1">
+    <div id="radio-root">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 py-10 grid gap-6" aria-busy="true" aria-label="Chargement">
+      <div class="rdo-skeleton h-8 w-64"></div>
+      <div class="rdo-grid">
+        <div class="rdo-skeleton aspect-square"></div><div class="rdo-skeleton aspect-square"></div>
+        <div class="rdo-skeleton aspect-square"></div><div class="rdo-skeleton aspect-square"></div>
+      </div>
+    </div>
+    </div>
+  </main>
+
+  <!-- Pied de page institutionnel noir Furnality -->
+  <footer class="bg-black text-white border-t border-[#2e2e2e] py-10 px-4 sm:px-6 lg:px-10 mt-6">
+    <div class="mx-auto max-w-7xl">
+
+      <div class="flex flex-wrap items-center justify-between gap-4 pb-8 border-b border-[#2e2e2e]">
+        <div class="flex items-center gap-3">
+          <span class="text-lg font-bold tracking-widest uppercase text-white">FURNALITY</span>
+          <span class="h-4 w-px bg-[#525252]" aria-hidden="true"></span>
+          <span class="text-xs text-neutral-300">Du Son, de l’Image, une Famille.</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <img src="https://raw.githack.com/FurnalityNetwork/Asset/main/Assets/FLAG/DCNC.svg" alt="Drapeau Commun Nouvelle-Calédonie" class="h-5 w-auto object-contain">
+          <span class="text-xs font-bold text-neutral-200">Studio Nouméa, Nouvelle-Calédonie</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-[#2e2e2e] py-8 border-b border-[#2e2e2e]">
+
+        <div class="pb-6 lg:pb-0 lg:pr-6">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-neutral-400 mb-3">Furnality</h3>
+          <nav id="footer-furnality" class="flex flex-col gap-1.5" aria-label="Réseaux Furnality"></nav>
+        </div>
+
+        <div class="py-6 sm:pt-0 lg:py-0 lg:px-6">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-neutral-400 mb-3">Office BroadCaster</h3>
+          <nav id="footer-office" class="flex flex-col gap-1.5" aria-label="Réseaux Office Broadcaster"></nav>
+        </div>
+
+        <div class="py-6 lg:py-0 lg:px-6">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-neutral-400 mb-3">Chaînes &amp; Marques</h3>
+          <nav id="footer-channels" class="flex flex-col gap-1.5" aria-label="Réseaux Chaînes"></nav>
+        </div>
+
+        <div class="pt-6 lg:pt-0 lg:pl-6">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-neutral-400 mb-3">Informations &amp; Légal</h3>
+          <nav class="flex flex-col gap-1.5" aria-label="Registre Juridique Legacy">
+            <a href="/legacy/mentions-legales.html" class="footer-link">Mentions Légales</a>
+            <a href="/legacy/cgu-conditions.html" class="footer-link">CGU &amp; Conditions</a>
+            <a href="/legacy/confidentialite-donnees.html" class="footer-link">Confidentialité</a>
+            <a href="/legacy/gestion-cookies.html" class="footer-link">Traceurs &amp; Cookies</a>
+            <a href="/legacy/charte-antenne.html" class="footer-link">Charte des Antennes</a>
+            <a href="/legacy/acces-restreint.html" class="footer-link">Accès Restreints</a>
+            <a href="/legacy/devenir-membre.html" class="footer-link">Devenir Membre</a>
+            <a href="/legacy/fondateurs-contributeurs.html" class="footer-link">Fondateurs &amp; Crédits</a>
+          </nav>
+        </div>
+
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-neutral-400 gap-3">
+        <p>&copy; 2018 - 2027 Furnality. Tous droits réservés.</p>
+        <p class="font-bold text-white">Furnality Studio</p>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Lecteur persistant -->
+  <aside id="radio-player" hidden aria-label="Lecteur audio Furnality Radio">
+    <div class="rdo-player-inner">
+      <div class="flex items-center gap-3 min-w-0">
+        <img id="playerThumb" class="rdo-player-thumb" src="" alt="">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span id="playerLiveTag" class="rdo-badge-live" hidden>Direct</span>
+            <div id="playerTitle" class="font-bold text-sm truncate">Prêt</div>
+          </div>
+          <div id="playerSub" class="text-xs text-neutral-400 truncate">Choisissez une antenne</div>
+        </div>
+      </div>
+      <button id="playerToggle" type="button" class="rdo-player-btn" data-state="idle" aria-label="Lancer la lecture">
+        <i data-lucide="play" width="20" height="20" class="when-idle"></i><i data-lucide="pause" width="20" height="20" class="when-playing"></i>
+      </button>
+      <div class="rdo-player-extra flex items-center gap-4 justify-end">
+        <div id="playerSeekWrap" class="flex items-center gap-2 flex-1 min-w-0" hidden>
+          <label class="sr-only" for="playerSeek">Position de lecture</label>
+          <input id="playerSeek" class="rdo-player-range" type="range" min="0" max="1000" step="1" value="0">
+          <span id="playerTime" class="text-[11px] font-bold text-neutral-400 whitespace-nowrap">0:00 / --:--</span>
+        </div>
+        <div class="flex items-center gap-2 w-28 flex-shrink-0">
+          <i data-lucide="volume-2" width="16" height="16" class="text-neutral-400"></i>
+          <label class="sr-only" for="playerVolume">Volume</label>
+          <input id="playerVolume" class="rdo-player-range" type="range" min="0" max="1" step="0.05" value="0.8">
+        </div>
+      </div>
+    </div>
+  </aside>
+  <div id="radio-toast" role="status" hidden></div>
+
+</body>
+</html>
