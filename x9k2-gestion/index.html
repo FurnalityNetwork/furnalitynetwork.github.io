@@ -5,32 +5,37 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <title>Furnality — Tableau de bord</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23c8102e'/%3E%3Cpath d='M10 8h12v4h-8v3h7v4h-7v5h-4z' fill='white'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="https://raw.githack.com/FurnalityNetwork/Asset/main/Assets/FAV/Fav%20-%20Furnality.svg">
 <style>
+@font-face{font-family:'Caledonian';src:url('https://raw.githack.com/FurnalityNetwork/Asset/main/Assets/FONT/CALEDONIAN_FONT/Regular.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Caledonian';src:url('https://raw.githack.com/FurnalityNetwork/Asset/main/Assets/FONT/CALEDONIAN_FONT/Medium.ttf') format('truetype');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:'Caledonian';src:url('https://raw.githack.com/FurnalityNetwork/Asset/main/Assets/FONT/CALEDONIAN_FONT/SemiBold.ttf') format('truetype');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'Caledonian';src:url('https://raw.githack.com/FurnalityNetwork/Asset/main/Assets/FONT/CALEDONIAN_FONT/Bold.ttf') format('truetype');font-weight:700;font-style:normal;font-display:swap}
 :root{
-  --bg:#f5f6f8; --panel:#fff; --ink:#15171c; --muted:#6a7080; --line:#e3e6ec; --hover:#f0f2f6;
+  --bg:#f8f8f8; --panel:#ffffff; --ink:#000000; --muted:#525252; --line:#e2e2e2; --hover:#f2f2f2;
   --brand:#c8102e; --brand-ink:#fff; --ok:#12804a; --warn:#b45309; --bad:#c8102e; --tile:#fff;
-  --shadow:0 1px 2px rgba(0,0,0,.05),0 8px 24px rgba(0,0,0,.06);
+  --shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.08);
+  --font:'Caledonian',Georgia,-apple-system,BlinkMacSystemFont,serif;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --bg:#0e1014; --panel:#171a21; --ink:#eef0f4; --muted:#98a0b0; --line:#272b35; --hover:#1f232c;
-    --brand:#ef3b57; --tile:#ffffff; --ok:#3ccf8e; --warn:#f0a53c; --bad:#ff6b80;
-    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+    --bg:#000000; --panel:#141414; --ink:#ffffff; --muted:#a3a3a3; --line:#2e2e2e; --hover:#262626;
+    --brand:#e8254a; --tile:#ffffff; --ok:#3ccf8e; --warn:#f0a53c; --bad:#ff6b80;
+    --shadow:0 1px 2px rgba(0,0,0,.6),0 8px 24px rgba(0,0,0,.6);
   }
 }
 :root[data-theme="dark"]{
-  --bg:#0e1014; --panel:#171a21; --ink:#eef0f4; --muted:#98a0b0; --line:#272b35; --hover:#1f232c;
-  --brand:#ef3b57; --tile:#ffffff; --ok:#3ccf8e; --warn:#f0a53c; --bad:#ff6b80;
-  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+  --bg:#000000; --panel:#141414; --ink:#ffffff; --muted:#a3a3a3; --line:#2e2e2e; --hover:#262626;
+  --brand:#e8254a; --tile:#ffffff; --ok:#3ccf8e; --warn:#f0a53c; --bad:#ff6b80;
+  --shadow:0 1px 2px rgba(0,0,0,.6),0 8px 24px rgba(0,0,0,.6);
 }
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
-body{background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
-button,input,select,textarea{font:inherit;color:inherit}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 var(--font);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit;border-radius:0}
 button{cursor:pointer}
 [hidden]{display:none!important}
-.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);padding:8px 14px;border-radius:10px;font-weight:600;font-size:14px;transition:background .12s,border-color .12s}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);padding:8px 14px;border-radius:0;font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;transition:background .12s,border-color .12s}
 .btn:hover{background:var(--hover)}
 .btn.primary{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
 .btn.primary:hover{filter:brightness(1.08);background:var(--brand)}
@@ -38,17 +43,17 @@ button{cursor:pointer}
 .btn.ghost{border-color:transparent;background:transparent}
 .btn.ghost:hover{background:var(--hover)}
 .btn:disabled{opacity:.5;cursor:default}
-.btn.sm{padding:5px 10px;font-size:13px;border-radius:8px}
+.btn.sm{padding:5px 10px;font-size:12px;border-radius:0}
 input[type=text],input[type=search],input[type=password],input[type=number],input[type=datetime-local],select,textarea{
-  width:100%;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:9px 11px;outline:none}
+  width:100%;border:1px solid var(--line);background:var(--panel);border-radius:0;padding:9px 11px;outline:none}
 input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 20%,transparent)}
 textarea{min-height:96px;resize:vertical}
 
 /* ---------- Connexion ---------- */
 #login{min-height:100%;display:grid;place-items:center;padding:16px}
-.login-card{width:100%;max-width:400px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:var(--shadow)}
-.logo{width:44px;height:44px;border-radius:12px;background:var(--brand);display:grid;place-items:center;margin-bottom:14px}
-.logo svg{width:24px;height:24px}
+.login-card{border-top:4px solid var(--brand);width:100%;max-width:400px;background:var(--panel);border:1px solid var(--line);border-radius:0;padding:28px;box-shadow:var(--shadow)}
+.logo{width:44px;height:44px;background:var(--brand);display:grid;place-items:center;margin-bottom:14px;color:#fff;font-weight:700;font-size:22px;overflow:hidden}
+.logo img{width:100%;height:100%;object-fit:contain;display:block}
 .login-card h1{margin:0 0 4px;font-size:22px}
 .login-card p{margin:0 0 18px;color:var(--muted)}
 .login-card label{display:block;font-weight:600;font-size:13px;margin-bottom:6px}
@@ -57,14 +62,13 @@ textarea{min-height:96px;resize:vertical}
 /* ---------- Application ---------- */
 #app{display:grid;grid-template-columns:260px 1fr;height:100%}
 aside{background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
-.brand{display:flex;align-items:center;gap:10px;padding:16px 16px 12px}
-.brand .logo{margin:0;width:34px;height:34px;border-radius:10px}
-.brand .logo svg{width:19px;height:19px}
+.brand{border-bottom:3px solid var(--brand);display:flex;align-items:center;gap:10px;padding:16px 16px 12px}
+.brand .logo{margin:0;width:34px;height:34px;border-radius:0}
 .brand b{display:block;line-height:1.1}
 .brand small{color:var(--muted)}
 nav{overflow:auto;padding:4px 10px 12px;flex:1}
 .grp{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:14px 8px 6px}
-.nav-item{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;text-align:left;border:0;background:transparent;border-radius:10px;padding:8px 10px;font-weight:550}
+.nav-item{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;text-align:left;border:0;background:transparent;border-radius:0;padding:8px 10px;font-weight:550}
 .nav-item:hover{background:var(--hover)}
 .nav-item.active{background:color-mix(in srgb,var(--brand) 12%,transparent);color:var(--brand);font-weight:700}
 .nav-item .n{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
@@ -81,7 +85,7 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
 .search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--muted)}
 .chk{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:14px;user-select:none}
 .content{flex:1;overflow:auto;padding:0 22px 22px;min-height:0}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:0;overflow:hidden}
 table{border-collapse:collapse;width:100%}
 th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle;white-space:nowrap}
 th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);background:var(--panel);position:sticky;top:0;z-index:1;cursor:pointer;user-select:none}
@@ -92,21 +96,21 @@ tbody tr:hover{background:var(--hover)}
 td.main{font-weight:650;max-width:280px;overflow:hidden;text-overflow:ellipsis}
 td.txt{max-width:260px;overflow:hidden;text-overflow:ellipsis;color:var(--muted)}
 td.act{text-align:right;width:1%}
-.thumb{width:44px;height:44px;border-radius:9px;background:var(--tile);border:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
+.thumb{width:44px;height:44px;border-radius:0;background:var(--tile);border:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
 .thumb img{max-width:90%;max-height:90%;object-fit:contain}
 .thumb.empty{background:var(--hover);color:var(--muted);font-size:11px}
 .swatch{display:inline-flex;align-items:center;gap:7px;font-family:ui-monospace,Menlo,monospace;font-size:13px}
-.swatch i{width:18px;height:18px;border-radius:6px;border:1px solid var(--line);display:inline-block}
-.tog{position:relative;width:38px;height:22px;border-radius:99px;border:0;background:#b7bcc8;transition:background .15s;padding:0;flex:none}
-.tog::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .15s;box-shadow:0 1px 2px rgba(0,0,0,.3)}
+.swatch i{width:18px;height:18px;border-radius:0;border:1px solid var(--line);display:inline-block}
+.tog{position:relative;width:38px;height:22px;border-radius:0;border:0;background:#b7bcc8;transition:background .15s;padding:0;flex:none}
+.tog::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:0;background:#fff;transition:transform .15s;box-shadow:0 1px 2px rgba(0,0,0,.3)}
 .tog.on{background:var(--ok)}
 .tog.on::after{transform:translateX(16px)}
-td select{padding:5px 8px;border-radius:8px;width:auto;font-size:14px;font-weight:550}
-.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700;background:var(--hover);color:var(--muted)}
+td select{padding:5px 8px;border-radius:0;width:auto;font-size:14px;font-weight:550}
+.pill{display:inline-block;padding:2px 9px;border-radius:0;font-size:12px;font-weight:700;background:var(--hover);color:var(--muted)}
 .pager{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:12px 4px;color:var(--muted);font-size:14px}
 .empty-state{padding:48px 16px;text-align:center;color:var(--muted)}
 .empty-state b{display:block;color:var(--ink);font-size:17px;margin-bottom:4px}
-.skeleton{height:14px;border-radius:6px;background:linear-gradient(90deg,var(--hover),var(--line),var(--hover));background-size:200% 100%;animation:sk 1.2s infinite}
+.skeleton{height:14px;border-radius:0;background:linear-gradient(90deg,var(--hover),var(--line),var(--hover));background-size:200% 100%;animation:sk 1.2s infinite}
 @keyframes sk{to{background-position:-200% 0}}
 
 /* ---------- Tiroir d'édition ---------- */
@@ -123,22 +127,22 @@ td select{padding:5px 8px;border-radius:8px;width:auto;font-size:14px;font-weigh
 .field label .req{color:var(--brand)}
 .field label .hint{font-weight:400;color:var(--muted);font-size:12px;margin-left:auto}
 .field .row{display:flex;gap:8px;align-items:center}
-.field input[type=color]{width:46px;height:40px;padding:2px;border-radius:10px;border:1px solid var(--line);background:var(--panel);flex:none}
+.field input[type=color]{width:46px;height:40px;padding:2px;border-radius:0;border:1px solid var(--line);background:var(--panel);flex:none}
 .field .preview{margin-top:8px}
 .field .preview .thumb{width:72px;height:72px}
 .sw{display:flex;align-items:center;gap:10px}
 .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .sect{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-top:6px;padding-top:12px;border-top:1px dashed var(--line)}
-.formerr{background:color-mix(in srgb,var(--bad) 12%,transparent);color:var(--bad);border-radius:10px;padding:10px 12px;font-weight:600;font-size:14px}
+.formerr{background:color-mix(in srgb,var(--bad) 12%,transparent);color:var(--bad);border-radius:0;padding:10px 12px;font-weight:600;font-size:14px}
 
 /* ---------- Fenêtre de confirmation, messages ---------- */
 .modal{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:rgba(10,12,16,.5)}
-.modal .box{background:var(--panel);border-radius:16px;padding:22px;max-width:420px;width:100%;box-shadow:var(--shadow)}
+.modal .box{background:var(--panel);border-radius:0;padding:22px;max-width:420px;width:100%;box-shadow:var(--shadow)}
 .modal h3{margin:0 0 6px}
 .modal p{margin:0 0 16px;color:var(--muted)}
 .modal .btns{display:flex;gap:10px;justify-content:flex-end}
 #toasts{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:80;display:grid;gap:8px;justify-items:center;width:max-content;max-width:calc(100% - 24px)}
-.toast{background:#1b1e26;color:#fff;border-radius:12px;padding:10px 14px;display:flex;gap:14px;align-items:center;box-shadow:var(--shadow);font-weight:550;animation:up .18s}
+.toast{background:#1b1e26;color:#fff;border-radius:0;padding:10px 14px;display:flex;gap:14px;align-items:center;box-shadow:var(--shadow);font-weight:550;animation:up .18s}
 .toast.err{background:var(--bad);color:#fff}
 .toast button{background:transparent;border:0;color:#ffd5db;font-weight:700;padding:0}
 @keyframes up{from{transform:translateY(8px);opacity:0}}
@@ -170,7 +174,7 @@ td select{padding:5px 8px;border-radius:8px;width:auto;font-size:14px;font-weigh
 <!-- Connexion -->
 <section id="login">
   <form class="login-card" id="loginForm" autocomplete="off">
-    <div class="logo"><svg viewBox="0 0 32 32"><path d="M10 8h12v4h-8v3h7v4h-7v5h-4z" fill="#fff"/></svg></div>
+    <div class="logo"><img src="https://raw.githack.com/FurnalityNetwork/Asset/main/Assets/FAV/Fav%20-%20Furnality.svg" alt="Furnality" onerror="this.replaceWith(Object.assign(document.createElement('b'),{textContent:'F'}))"></div>
     <h1>Tableau de bord Furnality</h1>
     <p>Accès réservé à l'équipe. Entre le mot de passe administrateur.</p>
     <label for="pw">Mot de passe</label>
@@ -184,7 +188,7 @@ td select{padding:5px 8px;border-radius:8px;width:auto;font-size:14px;font-weigh
 <div id="app" hidden>
   <aside id="side">
     <div class="brand">
-      <div class="logo"><svg viewBox="0 0 32 32"><path d="M10 8h12v4h-8v3h7v4h-7v5h-4z" fill="#fff"/></svg></div>
+      <div class="logo"><img src="https://raw.githack.com/FurnalityNetwork/Asset/main/Assets/FAV/Fav%20-%20Furnality.svg" alt="Furnality" onerror="this.replaceWith(Object.assign(document.createElement('b'),{textContent:'F'}))"></div>
       <div><b>Furnality</b><small>Base de données</small></div>
     </div>
     <nav id="nav"></nav>
@@ -235,6 +239,7 @@ td select{padding:5px 8px;border-radius:8px;width:auto;font-size:14px;font-weigh
   </footer>
 </div>
 <div id="toasts" aria-live="polite"></div>
+<div class="modal" id="idleModal" hidden><div class="box" role="alertdialog" aria-modal="true"><h3>Toujours là ?</h3><p>Pour ta sécurité, tu vas être déconnecté dans <b id="idleSec">60</b> secondes.</p><div class="btns"><button class="btn" id="idleOut">Se déconnecter</button><button class="btn primary" id="idleStay">Rester connecté</button></div></div></div>
 
 <script>
 "use strict";
@@ -355,14 +360,14 @@ const tbl = () => S.tables.find((t) => t.name === S.cur);
 function logout(expired) {
   token = ""; store.del("fn_admin");
   $("#app").hidden = true; $("#login").hidden = false;
-  $("#loginErr").textContent = expired ? "Session expirée, reconnecte-toi." : "";
+  $("#loginErr").textContent = expired === "idle" ? "Déconnecté après 15 minutes d'inactivité." : expired ? "Session expirée, reconnecte-toi." : "";
   $("#pw").value = ""; $("#pw").focus();
 }
 $("#loginForm").addEventListener("submit", async (e) => {
   e.preventDefault();
   token = $("#pw").value.trim();
   $("#loginBtn").disabled = true; $("#loginErr").textContent = "";
-  try { await api("/ping"); store.set("fn_admin", token); await start(); }
+  try { await api("/ping"); store.set("fn_admin", token); lastActive = Date.now(); await start(); }
   catch (err) { $("#loginErr").textContent = err.message; }
   finally { $("#loginBtn").disabled = false; }
 });
@@ -666,7 +671,23 @@ $("#themeBtn").onclick = () => {
 };
 { const th = pref.get("fn_theme"); if (th) document.documentElement.dataset.theme = th; }
 
-if (token) { start().catch(() => logout(false)); } else { $("#pw").focus(); }
+
+/* ===== Déconnexion automatique après inactivité ===== */
+const IDLE_MS = 15 * 60 * 1000;   // 15 minutes sans rien faire
+const WARN_MS = 60 * 1000;        // avertissement 1 minute avant
+let lastActive = Date.now();
+function touch() { if ($("#idleModal").hidden) lastActive = Date.now(); }
+["pointerdown", "keydown", "scroll", "touchstart"].forEach((ev) => addEventListener(ev, touch, { passive: true, capture: true }));
+setInterval(() => {
+  if ($("#app").hidden) return;
+  const left = IDLE_MS - (Date.now() - lastActive);
+  if (left <= 0) { $("#idleModal").hidden = true; closeDrawer(); logout("idle"); return; }
+  if (left <= WARN_MS) { $("#idleSec").textContent = Math.ceil(left / 1000); $("#idleModal").hidden = false; }
+}, 1000);
+$("#idleStay").onclick = () => { lastActive = Date.now(); $("#idleModal").hidden = true; };
+$("#idleOut").onclick = () => { $("#idleModal").hidden = true; logout(false); };
+
+if (token) { lastActive = Date.now(); start().catch(() => logout(false)); } else { $("#pw").focus(); }
 </script>
 </body>
 </html>
