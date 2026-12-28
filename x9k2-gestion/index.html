@@ -1,1776 +1,672 @@
-/**
- * Furnality Studio — API Worker unifiée (Cloudflare D1 : furnality-db)
- * Modules : Zapping (zap_*), Furnality Radio (rad_*), RFF (rff_*),
- *           CRAN (cran_registry / cran_docs / cran_decisions / cran_signals / cran_reports),
- *           Furnality News (news_*), Footer (footer_links)
- * + Alias de compatibilité branchés sur les nouvelles tables (incluant /api/footer-links).
- */
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Furnality — Tableau de bord</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23c8102e'/%3E%3Cpath d='M10 8h12v4h-8v3h7v4h-7v5h-4z' fill='white'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f5f6f8; --panel:#fff; --ink:#15171c; --muted:#6a7080; --line:#e3e6ec; --hover:#f0f2f6;
+  --brand:#c8102e; --brand-ink:#fff; --ok:#12804a; --warn:#b45309; --bad:#c8102e; --tile:#fff;
+  --shadow:0 1px 2px rgba(0,0,0,.05),0 8px 24px rgba(0,0,0,.06);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1014; --panel:#171a21; --ink:#eef0f4; --muted:#98a0b0; --line:#272b35; --hover:#1f232c;
+    --brand:#ef3b57; --tile:#ffffff; --ok:#3ccf8e; --warn:#f0a53c; --bad:#ff6b80;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1014; --panel:#171a21; --ink:#eef0f4; --muted:#98a0b0; --line:#272b35; --hover:#1f232c;
+  --brand:#ef3b57; --tile:#ffffff; --ok:#3ccf8e; --warn:#f0a53c; --bad:#ff6b80;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);padding:8px 14px;border-radius:10px;font-weight:600;font-size:14px;transition:background .12s,border-color .12s}
+.btn:hover{background:var(--hover)}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.btn.primary:hover{filter:brightness(1.08);background:var(--brand)}
+.btn.danger{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 40%,var(--line))}
+.btn.ghost{border-color:transparent;background:transparent}
+.btn.ghost:hover{background:var(--hover)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.sm{padding:5px 10px;font-size:13px;border-radius:8px}
+input[type=text],input[type=search],input[type=password],input[type=number],input[type=datetime-local],select,textarea{
+  width:100%;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:9px 11px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 20%,transparent)}
+textarea{min-height:96px;resize:vertical}
 
-const CORS_HEADERS = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Methods": "GET, POST, PATCH, DELETE, OPTIONS",
-  "Access-Control-Allow-Headers": "Content-Type, Authorization",
+/* ---------- Connexion ---------- */
+#login{min-height:100%;display:grid;place-items:center;padding:16px}
+.login-card{width:100%;max-width:400px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:var(--shadow)}
+.logo{width:44px;height:44px;border-radius:12px;background:var(--brand);display:grid;place-items:center;margin-bottom:14px}
+.logo svg{width:24px;height:24px}
+.login-card h1{margin:0 0 4px;font-size:22px}
+.login-card p{margin:0 0 18px;color:var(--muted)}
+.login-card label{display:block;font-weight:600;font-size:13px;margin-bottom:6px}
+.err{color:var(--bad);font-size:14px;margin-top:10px;min-height:20px}
+
+/* ---------- Application ---------- */
+#app{display:grid;grid-template-columns:260px 1fr;height:100%}
+aside{background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.brand{display:flex;align-items:center;gap:10px;padding:16px 16px 12px}
+.brand .logo{margin:0;width:34px;height:34px;border-radius:10px}
+.brand .logo svg{width:19px;height:19px}
+.brand b{display:block;line-height:1.1}
+.brand small{color:var(--muted)}
+nav{overflow:auto;padding:4px 10px 12px;flex:1}
+.grp{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:14px 8px 6px}
+.nav-item{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;text-align:left;border:0;background:transparent;border-radius:10px;padding:8px 10px;font-weight:550}
+.nav-item:hover{background:var(--hover)}
+.nav-item.active{background:color-mix(in srgb,var(--brand) 12%,transparent);color:var(--brand);font-weight:700}
+.nav-item .n{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.side-foot{border-top:1px solid var(--line);padding:10px;display:flex;gap:8px;flex-wrap:wrap}
+main{display:flex;flex-direction:column;min-width:0;min-height:0}
+.top{display:flex;align-items:center;gap:12px;padding:16px 22px;flex-wrap:wrap}
+.top h2{margin:0;font-size:22px}
+.top .sub{color:var(--muted);font-size:14px}
+.top .spacer{flex:1}
+.menu-btn{display:none}
+.tools{display:flex;gap:10px;padding:0 22px 12px;flex-wrap:wrap;align-items:center}
+.search{flex:1;min-width:200px;max-width:420px;position:relative}
+.search input{padding-left:36px}
+.search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--muted)}
+.chk{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:14px;user-select:none}
+.content{flex:1;overflow:auto;padding:0 22px 22px;min-height:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+table{border-collapse:collapse;width:100%}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle;white-space:nowrap}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);background:var(--panel);position:sticky;top:0;z-index:1;cursor:pointer;user-select:none}
+th:hover{color:var(--ink)}
+th .arr{color:var(--brand)}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:var(--hover)}
+td.main{font-weight:650;max-width:280px;overflow:hidden;text-overflow:ellipsis}
+td.txt{max-width:260px;overflow:hidden;text-overflow:ellipsis;color:var(--muted)}
+td.act{text-align:right;width:1%}
+.thumb{width:44px;height:44px;border-radius:9px;background:var(--tile);border:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
+.thumb img{max-width:90%;max-height:90%;object-fit:contain}
+.thumb.empty{background:var(--hover);color:var(--muted);font-size:11px}
+.swatch{display:inline-flex;align-items:center;gap:7px;font-family:ui-monospace,Menlo,monospace;font-size:13px}
+.swatch i{width:18px;height:18px;border-radius:6px;border:1px solid var(--line);display:inline-block}
+.tog{position:relative;width:38px;height:22px;border-radius:99px;border:0;background:#b7bcc8;transition:background .15s;padding:0;flex:none}
+.tog::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .15s;box-shadow:0 1px 2px rgba(0,0,0,.3)}
+.tog.on{background:var(--ok)}
+.tog.on::after{transform:translateX(16px)}
+td select{padding:5px 8px;border-radius:8px;width:auto;font-size:14px;font-weight:550}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700;background:var(--hover);color:var(--muted)}
+.pager{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:12px 4px;color:var(--muted);font-size:14px}
+.empty-state{padding:48px 16px;text-align:center;color:var(--muted)}
+.empty-state b{display:block;color:var(--ink);font-size:17px;margin-bottom:4px}
+.skeleton{height:14px;border-radius:6px;background:linear-gradient(90deg,var(--hover),var(--line),var(--hover));background-size:200% 100%;animation:sk 1.2s infinite}
+@keyframes sk{to{background-position:-200% 0}}
+
+/* ---------- Tiroir d'édition ---------- */
+.scrim{position:fixed;inset:0;background:rgba(10,12,16,.45);z-index:40;opacity:0;pointer-events:none;transition:opacity .15s}
+.scrim.show{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);background:var(--panel);z-index:41;transform:translateX(102%);transition:transform .2s;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+.drawer.show{transform:none}
+.drawer header{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.drawer header h3{margin:0;font-size:18px;flex:1}
+.drawer .body{flex:1;overflow:auto;padding:18px 20px;display:grid;gap:14px;align-content:start}
+.drawer footer{padding:14px 20px;border-top:1px solid var(--line);display:flex;gap:10px;align-items:center}
+.drawer footer .spacer{flex:1}
+.field label{display:flex;gap:6px;align-items:baseline;font-weight:650;font-size:13px;margin-bottom:5px}
+.field label .req{color:var(--brand)}
+.field label .hint{font-weight:400;color:var(--muted);font-size:12px;margin-left:auto}
+.field .row{display:flex;gap:8px;align-items:center}
+.field input[type=color]{width:46px;height:40px;padding:2px;border-radius:10px;border:1px solid var(--line);background:var(--panel);flex:none}
+.field .preview{margin-top:8px}
+.field .preview .thumb{width:72px;height:72px}
+.sw{display:flex;align-items:center;gap:10px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sect{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-top:6px;padding-top:12px;border-top:1px dashed var(--line)}
+.formerr{background:color-mix(in srgb,var(--bad) 12%,transparent);color:var(--bad);border-radius:10px;padding:10px 12px;font-weight:600;font-size:14px}
+
+/* ---------- Fenêtre de confirmation, messages ---------- */
+.modal{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:rgba(10,12,16,.5)}
+.modal .box{background:var(--panel);border-radius:16px;padding:22px;max-width:420px;width:100%;box-shadow:var(--shadow)}
+.modal h3{margin:0 0 6px}
+.modal p{margin:0 0 16px;color:var(--muted)}
+.modal .btns{display:flex;gap:10px;justify-content:flex-end}
+#toasts{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:80;display:grid;gap:8px;justify-items:center;width:max-content;max-width:calc(100% - 24px)}
+.toast{background:#1b1e26;color:#fff;border-radius:12px;padding:10px 14px;display:flex;gap:14px;align-items:center;box-shadow:var(--shadow);font-weight:550;animation:up .18s}
+.toast.err{background:var(--bad);color:#fff}
+.toast button{background:transparent;border:0;color:#ffd5db;font-weight:700;padding:0}
+@keyframes up{from{transform:translateY(8px);opacity:0}}
+
+/* ---------- Mobile ---------- */
+@media (max-width:860px){
+  #app{grid-template-columns:1fr}
+  aside{position:fixed;inset:0 25% 0 0;max-width:300px;z-index:50;transform:translateX(-102%);transition:transform .2s;box-shadow:var(--shadow)}
+  aside.open{transform:none}
+  .menu-btn{display:inline-flex}
+  .top,.tools{padding-left:14px;padding-right:14px}
+  .content{padding:0 14px 18px}
+  .fgrid{grid-template-columns:1fr}
+  table,thead,tbody,tr,td{display:block}
+  thead{display:none}
+  tbody tr{padding:12px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:center}
+  tbody tr:last-child{border-bottom:0}
+  td{border:0;padding:0;white-space:normal;max-width:none!important}
+  td[data-label]::before{content:attr(data-label);display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+  td.thumbcell{grid-row:span 2}
+  td.noimg{display:none}
+  td.main{font-size:16px}
+  td.act{text-align:left;grid-column:1/-1}
+}
+</style>
+</head>
+<body>
+
+<!-- Connexion -->
+<section id="login">
+  <form class="login-card" id="loginForm" autocomplete="off">
+    <div class="logo"><svg viewBox="0 0 32 32"><path d="M10 8h12v4h-8v3h7v4h-7v5h-4z" fill="#fff"/></svg></div>
+    <h1>Tableau de bord Furnality</h1>
+    <p>Accès réservé à l'équipe. Entre le mot de passe administrateur.</p>
+    <label for="pw">Mot de passe</label>
+    <input id="pw" type="password" autocomplete="current-password" required autofocus>
+    <div class="err" id="loginErr" role="alert"></div>
+    <button class="btn primary" style="width:100%;justify-content:center;margin-top:6px" id="loginBtn">Se connecter</button>
+  </form>
+</section>
+
+<!-- Application -->
+<div id="app" hidden>
+  <aside id="side">
+    <div class="brand">
+      <div class="logo"><svg viewBox="0 0 32 32"><path d="M10 8h12v4h-8v3h7v4h-7v5h-4z" fill="#fff"/></svg></div>
+      <div><b>Furnality</b><small>Base de données</small></div>
+    </div>
+    <nav id="nav"></nav>
+    <div class="side-foot">
+      <button class="btn sm" id="backupBtn" title="Télécharge toutes les tables dans un fichier">⬇ Sauvegarde</button>
+      <button class="btn sm ghost" id="themeBtn" title="Clair / sombre">Thème</button>
+      <button class="btn sm ghost" id="logoutBtn">Déconnexion</button>
+    </div>
+  </aside>
+
+  <main>
+    <div class="top">
+      <button class="btn ghost menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+      <div>
+        <h2 id="title">…</h2>
+        <div class="sub" id="subtitle"></div>
+      </div>
+      <div class="spacer"></div>
+      <button class="btn primary" id="newBtn">＋ Nouvelle ligne</button>
+    </div>
+    <div class="tools">
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="q" placeholder="Rechercher dans cette table…">
+      </div>
+      <label class="chk"><input type="checkbox" id="allCols"> Afficher toutes les colonnes</label>
+    </div>
+    <div class="content">
+      <div class="card" id="card"></div>
+      <div class="pager" id="pager"></div>
+    </div>
+  </main>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<div class="drawer" id="drawer" aria-hidden="true">
+  <header>
+    <h3 id="dTitle">Modifier</h3>
+    <button class="btn ghost sm" id="dClose" aria-label="Fermer">✕</button>
+  </header>
+  <div class="body" id="dBody"></div>
+  <footer>
+    <button class="btn primary" id="dSave">Enregistrer</button>
+    <button class="btn" id="dCancel">Annuler</button>
+    <span class="spacer"></span>
+    <button class="btn" id="dDup">Dupliquer</button>
+    <button class="btn danger" id="dDel">Supprimer</button>
+  </footer>
+</div>
+<div id="toasts" aria-live="polite"></div>
+
+<script>
+"use strict";
+/* ===== Réglages ===== */
+const API_BASE = new URLSearchParams(location.search).get("api") || "https://furnality-api.darkeoftime.workers.dev";
+const PAGE_SIZE = 50;
+
+/* Noms lisibles et regroupement (les tables inconnues restent accessibles, nom « joli » automatique) */
+const GROUPS = [
+  ["Zapping (TV)", "zap_"], ["Furnality News", "news_"], ["Furnality Radio", "rad_"],
+  ["Radio RFF", "rff_"], ["CRAN", "cran_"], ["Site", ""],
+];
+const LABELS = {
+  zap_channels:"Chaînes", zap_shows:"Émissions", zap_videos:"Vidéos", zap_epg:"Programme (EPG)",
+  news_articles:"Articles", news_rubriques:"Rubriques",
+  rad_stations:"Stations", rad_podcasts:"Podcasts", rad_episodes:"Épisodes", rad_schedule:"Grille", rad_shows:"Émissions",
+  rff_stations:"Stations", rff_podcasts:"Podcasts", rff_episodes:"Épisodes", rff_schedule:"Grille", rff_shows:"Émissions",
+  cran_registry:"Registre", cran_docs:"Documents", cran_decisions:"Décisions", cran_signals:"Signalements (liste)", cran_reports:"Signalements reçus",
+  footer_links:"Liens du pied de page",
 };
+const COLS_FR = {
+  id:"ID", slug:"Identifiant (slug)", name:"Nom", title:"Titre", label:"Libellé", url:"Lien", logo_url:"Logo", icns_url:"Icône", banner_url:"Bannière",
+  poster_url:"Affiche", thumbnail_url:"Miniature", image_url:"Image", cover_url:"Pochette", description:"Description", category:"Catégorie", tagline:"Slogan",
+  accent_color:"Couleur", canal_number:"N° de canal", canal_label:"Libellé du canal", channel_group:"Liste", live_status:"Statut", stream_type:"Type de flux",
+  stream_url:"Lien du flux", stream_backup_url:"Flux de secours", external_url:"Lien externe", event_title:"Titre de l'événement", event_starts_at:"Début de l'événement",
+  event_ends_at:"Fin de l'événement", is_featured:"À la une", is_active:"Actif", is_enabled:"Activé", is_published:"Publié", display_order:"Ordre d'affichage",
+  created_at:"Créé le", updated_at:"Modifié le", published_at:"Publié le", body:"Contenu", content:"Contenu", video_url:"Lien vidéo", season_number:"Saison", episode_number:"Épisode",
+};
+const FIELD_HINTS = {
+  slug:"Court, en minuscules, sans espace (ex. canal-5)", display_order:"Petit nombre = affiché en premier",
+  accent_color:"Utilisée par le site Zapping", stream_url:"Jamais de clé de stream ici — uniquement le lien public",
+};
+const LONG_TEXT = /(^|_)(description|body|content|summary|text|notes?|resume|bio)$|^excerpt$/i;
+const IMAGE_COL = /(logo|icns|icon|image|poster|cover|thumb|banner|avatar|artwork|photo)/i;
+const DATE_COL = /(_at|_date)$|^date$/i;
+const HIDE_BY_DEFAULT = /^(created_at|updated_at|tagline|description|banner_url|stream_backup_url|external_url|event_.*|body|content)$/i;
 
-const VALID_REPORT_CATEGORIES = new Set([
-  "ia_non_declaree",
-  "classification",
-  "propos",
-  "droits_auteur",
-  "technique",
-  "autre",
-]);
+/* ===== Utilitaires ===== */
+const $ = (s, r = document) => r.querySelector(s);
+function h(tag, attrs = {}, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v === null || v === undefined || v === false) continue;
+    if (k === "class") el.className = v;
+    else if (k === "text") el.textContent = v;
+    else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+    else if (k === "value") el.value = v;
+    else el.setAttribute(k, v === true ? "" : v);
+  }
+  for (const kid of kids.flat()) if (kid !== null && kid !== undefined && kid !== false) el.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
+  return el;
+}
+const store = {
+  get(k){ try { return sessionStorage.getItem(k); } catch { return null; } },
+  set(k,v){ try { sessionStorage.setItem(k,v); } catch {} },
+  del(k){ try { sessionStorage.removeItem(k); } catch {} },
+};
+const pref = {
+  get(k){ try { return localStorage.getItem(k); } catch { return null; } },
+  set(k,v){ try { localStorage.setItem(k,v); } catch {} },
+};
+const pretty = (s) => { const t = s.replace(/^(zap|news|rad|rff|cran)_/, "").replace(/_/g, " "); return t.charAt(0).toUpperCase() + t.slice(1); };
+const tableLabel = (n) => LABELS[n] || pretty(n);
+const colLabel = (n) => COLS_FR[n] || pretty(n);
+const isInt = (c) => /INT/.test(c.type);
+const isToggle = (c) => isInt(c) && /^(is_|has_|show_|enable|allow_)|(_active|_enabled|_published|_featured|_visible)$/i.test(c.name);
+const isImage = (c) => IMAGE_COL.test(c.name) && /url|image|logo|icns|icon|poster|cover|thumb|banner/i.test(c.name);
+const isColor = (c) => /colou?r/i.test(c.name);
+const isDate = (c) => DATE_COL.test(c.name);
+const isLong = (c) => LONG_TEXT.test(c.name);
+const nowSql = () => { const d = new Date(), p = (n) => String(n).padStart(2, "0"); return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`; };
 
-function json(data, status = 200, maxAge = 60) {
-  const cacheControl =
-    maxAge > 0 && status < 400
-      ? `public, max-age=${maxAge}, s-maxage=${maxAge}`
-      : "no-store";
-
-  return new Response(JSON.stringify(data), {
-    status,
-    headers: {
-      "Content-Type": "application/json; charset=utf-8",
-      "Cache-Control": cacheControl,
-      ...CORS_HEADERS,
-    },
+function toast(msg, opts = {}) {
+  const t = h("div", { class: "toast" + (opts.error ? " err" : "") }, h("span", { text: msg }));
+  if (opts.undo) t.append(h("button", { text: "Annuler", onclick: () => { t.remove(); opts.undo(); } }));
+  $("#toasts").append(t);
+  setTimeout(() => t.remove(), opts.error ? 6000 : opts.undo ? 7000 : 2600);
+}
+function confirmBox(title, text, okLabel = "Supprimer") {
+  return new Promise((resolve) => {
+    const done = (v) => { m.remove(); resolve(v); };
+    const m = h("div", { class: "modal", onclick: (e) => { if (e.target === m) done(false); } },
+      h("div", { class: "box", role: "dialog", "aria-modal": "true" },
+        h("h3", { text: title }), h("p", { text }),
+        h("div", { class: "btns" },
+          h("button", { class: "btn", text: "Annuler", onclick: () => done(false) }),
+          h("button", { class: "btn danger", text: okLabel, onclick: () => done(true) }))));
+    document.body.append(m);
+    m.querySelector(".danger").focus();
   });
 }
 
-function normalizePath(pathname) {
-  if (pathname.length > 1 && pathname.endsWith("/")) {
-    return pathname.slice(0, -1);
-  }
-  return pathname;
-}
-
-function safeDecode(value) {
+/* ===== API ===== */
+let token = store.get("fn_admin") || "";
+async function api(path, opts = {}) {
+  let res;
   try {
-    return decodeURIComponent(value);
+    res = await fetch(API_BASE + "/api/admin" + path, {
+      method: opts.method || "GET",
+      headers: { Authorization: "Bearer " + token, ...(opts.body ? { "Content-Type": "application/json" } : {}) },
+      body: opts.body ? JSON.stringify(opts.body) : undefined,
+    });
   } catch {
-    return null;
+    throw new Error("Impossible de joindre le serveur. Vérifie ta connexion.");
   }
+  let data = {};
+  try { data = await res.json(); } catch {}
+  if (res.status === 401) { logout(true); throw new Error(data.error || "Session expirée."); }
+  if (!res.ok) throw new Error(data.error || "Erreur " + res.status);
+  return data;
 }
 
-function isNumericId(value) {
-  return typeof value === "string" && /^\d+$/.test(value);
+/* ===== État ===== */
+const S = { tables: [], cur: null, rows: [], total: 0, offset: 0, q: "", order: null, dir: "asc", all: false, editing: null, mode: "edit", seq: 0 };
+const tbl = () => S.tables.find((t) => t.name === S.cur);
+
+/* ===== Connexion ===== */
+function logout(expired) {
+  token = ""; store.del("fn_admin");
+  $("#app").hidden = true; $("#login").hidden = false;
+  $("#loginErr").textContent = expired ? "Session expirée, reconnecte-toi." : "";
+  $("#pw").value = ""; $("#pw").focus();
+}
+$("#loginForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  token = $("#pw").value.trim();
+  $("#loginBtn").disabled = true; $("#loginErr").textContent = "";
+  try { await api("/ping"); store.set("fn_admin", token); await start(); }
+  catch (err) { $("#loginErr").textContent = err.message; }
+  finally { $("#loginBtn").disabled = false; }
+});
+$("#logoutBtn").onclick = () => logout(false);
+
+async function start() {
+  const { tables } = await api("/schema");
+  S.tables = tables;
+  $("#login").hidden = true; $("#app").hidden = false;
+  buildNav();
+  const last = pref.get("fn_table");
+  const order = []; for (const [, p] of GROUPS) tables.filter((t) => !order.includes(t.name) && (p ? t.name.startsWith(p) : true)).forEach((t) => order.push(t.name));
+  openTable(tables.find((t) => t.name === last) ? last : order[0]);
 }
 
-function parseIntParam(raw, fallback, min = 0, max = 200) {
-  if (raw === null || raw === "") return fallback;
-  const n = Number.parseInt(raw, 10);
-  if (!Number.isFinite(n)) return fallback;
-  return Math.min(max, Math.max(min, n));
-}
-
-function makeReportCode() {
-  const year = new Date().getUTCFullYear();
-  const bytes = new Uint8Array(4);
-  crypto.getRandomValues(bytes);
-  const hex = Array.from(bytes, (b) => b.toString(16).padStart(2, "0"))
-    .join("")
-    .toUpperCase();
-  return `CRAN-${year}-${hex}`;
-}
-
-// ===== Dashboard d'administration (ex-admin.js) =====
-/**
- * Furnality Studio — API d'administration (dashboard)
- * Toutes les routes sont sous /api/admin et exigent :  Authorization: Bearer <ADMIN_TOKEN>
- * Le secret se règle avec :  npx wrangler secret put ADMIN_TOKEN   (jamais dans un fichier)
- *
- * L'API lit la structure de la base (PRAGMA) : elle fonctionne pour toute table autorisée,
- * y compris celles ajoutées plus tard. Requêtes préparées uniquement, identifiants validés.
- */
-
-const ALLOWED_PREFIXES = ["zap_", "news_", "rad_", "rff_", "cran_"];
-const ALLOWED_EXACT = ["footer_links"];
-const HIDDEN_TABLES = new Set(["news_push_subs"]); // abonnements push : jamais exposés
-
-const MAX_LIMIT = 200;
-
-class HttpError extends Error {
-  constructor(status, message) {
-    super(message);
-    this.status = status;
-  }
-}
-
-function isAllowedName(name) {
-  if (HIDDEN_TABLES.has(name)) return false;
-  return ALLOWED_EXACT.includes(name) || ALLOWED_PREFIXES.some((p) => name.startsWith(p));
-}
-
-function respond(data, status, cors) {
-  return new Response(JSON.stringify(data), {
-    status,
-    headers: {
-      "Content-Type": "application/json; charset=utf-8",
-      "Cache-Control": "no-store",
-      "X-Robots-Tag": "noindex",
-      ...cors,
-    },
-  });
-}
-
-const enc = new TextEncoder();
-
-async function tokenMatches(provided, expected) {
-  const [a, b] = await Promise.all([
-    crypto.subtle.digest("SHA-256", enc.encode(provided)),
-    crypto.subtle.digest("SHA-256", enc.encode(expected)),
-  ]);
-  const x = new Uint8Array(a);
-  const y = new Uint8Array(b);
-  let diff = 0;
-  for (let i = 0; i < x.length; i++) diff |= x[i] ^ y[i];
-  return diff === 0;
-}
-
-const qi = (name) => `"${String(name).replace(/"/g, '""')}"`;
-
-// ---------------------------------------------------------------------------
-// Schéma
-// ---------------------------------------------------------------------------
-function parseEnums(sql) {
-  const enums = {};
-  if (!sql) return enums;
-  const re = /CHECK\s*\(\s*["`\[]?(\w+)["`\]]?\s+IN\s*\(([^)]*)\)\s*\)/gi;
-  let m;
-  while ((m = re.exec(sql))) {
-    const values = [...m[2].matchAll(/'((?:[^']|'')*)'/g)].map((v) => v[1].replace(/''/g, "'"));
-    if (values.length) enums[m[1]] = values;
-  }
-  return enums;
-}
-
-function cleanDefault(raw) {
-  if (raw === null || raw === undefined) return null;
-  let s = String(raw).trim();
-  if (/^'.*'$/.test(s)) return s.slice(1, -1).replace(/''/g, "'");
-  if (/^\(?\s*datetime\('now'\)\s*\)?$/i.test(s) || /^CURRENT_TIMESTAMP$/i.test(s)) return "__now__";
-  if (/^-?\d+(\.\d+)?$/.test(s)) return Number(s);
-  return s;
-}
-
-async function listTables(env) {
-  const { results } = await env.DB.prepare(
-    "SELECT name, sql FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '\\_cf\\_%' ESCAPE '\\' ORDER BY name"
-  ).all();
-  return results.filter((t) => isAllowedName(t.name));
-}
-
-async function describeTable(env, table) {
-  const { results } = await env.DB.prepare(`PRAGMA table_info(${qi(table.name)})`).all();
-  const enums = parseEnums(table.sql);
-  const columns = results.map((c) => ({
-    name: c.name,
-    type: (c.type || "").toUpperCase(),
-    notnull: !!c.notnull,
-    default: cleanDefault(c.dflt_value),
-    pk: c.pk > 0,
-    enum: enums[c.name] || null,
-  }));
-  return { name: table.name, columns };
-}
-
-async function getTable(env, name) {
-  if (typeof name !== "string" || !isAllowedName(name)) {
-    throw new HttpError(404, "Table inconnue ou non autorisée.");
-  }
-  const tables = await listTables(env);
-  const t = tables.find((x) => x.name === name);
-  if (!t) throw new HttpError(404, "Table introuvable.");
-  return describeTable(env, t);
-}
-
-const isTextType = (type) => type === "" || /CHAR|TEXT|CLOB/.test(type);
-const isIntType = (type) => /INT/.test(type);
-const isRealType = (type) => /REAL|FLOA|DOUB|NUM|DEC/.test(type);
-
-// ---------------------------------------------------------------------------
-// Conversion des valeurs reçues
-// ---------------------------------------------------------------------------
-function coerce(col, raw) {
-  if (raw === undefined) return { skip: true };
-  let v = raw;
-  if (typeof v === "string") {
-    const trimmed = v.trim();
-    if (trimmed === "" && !col.pk) v = null;
-  }
-  if (v === null) return { value: null };
-  if (typeof v === "boolean") v = v ? 1 : 0;
-  if (isIntType(col.type)) {
-    const n = Number(v);
-    if (!Number.isFinite(n) || !Number.isInteger(n)) {
-      throw new HttpError(400, `« ${col.name} » doit être un nombre entier.`);
-    }
-    return { value: n };
-  }
-  if (isRealType(col.type)) {
-    const n = Number(v);
-    if (!Number.isFinite(n)) throw new HttpError(400, `« ${col.name} » doit être un nombre.`);
-    return { value: n };
-  }
-  if (typeof v === "object") throw new HttpError(400, `Valeur invalide pour « ${col.name} ».`);
-  return { value: String(v) };
-}
-
-function buildValues(table, input, mode) {
-  if (!input || typeof input !== "object" || Array.isArray(input)) {
-    throw new HttpError(400, "Corps de requête invalide (« values » attendu).");
-  }
-  const byName = new Map(table.columns.map((c) => [c.name, c]));
-  for (const key of Object.keys(input)) {
-    if (!byName.has(key)) throw new HttpError(400, `Colonne inconnue : « ${key} ».`);
-  }
-  const out = {};
-  for (const col of table.columns) {
-    if (!(col.name in input)) continue;
-    if (mode === "update" && col.name === "id" && col.pk) continue; // l'identifiant ne change pas
-    const r = coerce(col, input[col.name]);
-    if (r.skip) continue;
-    if (r.value === null && col.notnull) {
-      if (mode === "insert" && col.default !== null) continue; // la valeur par défaut s'applique
-      if (!(col.pk && isIntType(col.type) && mode === "insert")) {
-        throw new HttpError(400, `Le champ « ${col.name} » est obligatoire.`);
-      }
-      continue;
-    }
-    if (r.value === null && col.pk && mode === "insert") continue;
-    out[col.name] = r.value;
-  }
-  const hasUpdatedAt = byName.has("updated_at");
-  if (mode === "update" && hasUpdatedAt && !("updated_at" in input)) {
-    out.__touch = true;
-  }
-  return out;
-}
-
-function friendlyDbError(err) {
-  const msg = String(err && err.message ? err.message : err);
-  let m;
-  if ((m = msg.match(/UNIQUE constraint failed: (\w+)\.(\w+)/))) {
-    return `Cette valeur existe déjà pour « ${m[2]} » : elle doit être unique.`;
-  }
-  if ((m = msg.match(/NOT NULL constraint failed: (\w+)\.(\w+)/))) {
-    return `Le champ « ${m[2]} » est obligatoire.`;
-  }
-  if (/CHECK constraint failed/i.test(msg)) {
-    return "Une valeur n'est pas autorisée (liste de choix ou contrainte non respectée).";
-  }
-  if (/FOREIGN KEY constraint failed/i.test(msg)) {
-    return "Cette ligne est liée à d'autres données (suppression ou référence impossible).";
-  }
-  return null;
-}
-
-// ---------------------------------------------------------------------------
-// Routes
-// ---------------------------------------------------------------------------
-async function routeSchema(env) {
-  const tables = await listTables(env);
-  const described = await Promise.all(
-    tables.map(async (t) => {
-      const d = await describeTable(env, t);
-      const c = await env.DB.prepare(`SELECT COUNT(*) AS n FROM ${qi(t.name)}`).first();
-      return { ...d, count: c ? c.n : 0 };
-    })
-  );
-  return { tables: described };
-}
-
-async function routeRows(env, url) {
-  const p = url.searchParams;
-  const table = await getTable(env, p.get("table"));
-  const limit = Math.min(Math.max(parseInt(p.get("limit") || "50", 10) || 50, 1), MAX_LIMIT);
-  const offset = Math.max(parseInt(p.get("offset") || "0", 10) || 0, 0);
-  const names = new Set(table.columns.map((c) => c.name));
-
-  const binds = [];
-  let where = "";
-  const q = (p.get("q") || "").trim();
-  if (q) {
-    const textCols = table.columns.filter((c) => isTextType(c.type)).map((c) => c.name);
-    const numCols = table.columns.filter((c) => !isTextType(c.type)).map((c) => c.name);
-    const parts = [...textCols, ...numCols].map((n) => `CAST(${qi(n)} AS TEXT) LIKE ? ESCAPE '\\'`);
-    if (parts.length) {
-      const like = `%${q.replace(/[\\%_]/g, "\\$&")}%`;
-      where = `WHERE ${parts.join(" OR ")}`;
-      parts.forEach(() => binds.push(like));
+function buildNav() {
+  const nav = $("#nav"); nav.replaceChildren();
+  const used = new Set();
+  for (const [label, prefix] of GROUPS) {
+    const items = S.tables.filter((t) => !used.has(t.name) && (prefix ? t.name.startsWith(prefix) : true));
+    items.forEach((t) => used.add(t.name));
+    if (!items.length) continue;
+    nav.append(h("div", { class: "grp", text: label }));
+    for (const t of items) {
+      nav.append(h("button", { class: "nav-item" + (t.name === S.cur ? " active" : ""), "data-t": t.name, onclick: () => { openTable(t.name); $("#side").classList.remove("open"); } },
+        h("span", { text: tableLabel(t.name) }), h("span", { class: "n", text: t.count })));
     }
   }
-
-  let orderSql;
-  const order = p.get("order");
-  const dir = p.get("dir") === "desc" ? "DESC" : "ASC";
-  if (order && names.has(order)) {
-    orderSql = `${qi(order)} ${dir}, rowid ASC`;
-  } else if (names.has("display_order")) {
-    orderSql = `"display_order" ASC, rowid ASC`;
-  } else {
-    orderSql = "rowid DESC";
-  }
-
-  const total = await env.DB.prepare(`SELECT COUNT(*) AS n FROM ${qi(table.name)} ${where}`)
-    .bind(...binds)
-    .first();
-  const { results } = await env.DB.prepare(
-    `SELECT rowid AS _rid, * FROM ${qi(table.name)} ${where} ORDER BY ${orderSql} LIMIT ? OFFSET ?`
-  )
-    .bind(...binds, limit, offset)
-    .all();
-
-  return { table: table.name, total: total ? total.n : 0, limit, offset, rows: results };
 }
 
-async function fetchRow(env, table, rid) {
-  return env.DB.prepare(`SELECT rowid AS _rid, * FROM ${qi(table)} WHERE rowid = ?`).bind(rid).first();
+/* ===== Liste ===== */
+async function openTable(name) {
+  if (!name) { $("#card").replaceChildren(h("div", { class: "empty-state" }, h("b", { text: "Aucune table disponible" }))); return; }
+  S.cur = name; S.offset = 0; S.q = ""; S.order = null; S.dir = "asc"; $("#q").value = "";
+  pref.set("fn_table", name);
+  document.querySelectorAll(".nav-item").forEach((b) => b.classList.toggle("active", b.dataset.t === name));
+  const group = GROUPS.find(([, p]) => p && name.startsWith(p));
+  $("#title").textContent = tableLabel(name);
+  $("#subtitle").textContent = (group ? group[0] + " · " : "") + name;
+  closeDrawer();
+  await load();
 }
 
-async function routeInsert(env, body) {
-  const table = await getTable(env, body.table);
-  const values = buildValues(table, body.values || {}, "insert");
-  const cols = table.columns.map((c) => c.name);
-  const keys = Object.keys(values).filter((k) => cols.includes(k));
-
-  let sql;
-  if (keys.length === 0) {
-    sql = `INSERT INTO ${qi(table.name)} DEFAULT VALUES`;
-  } else {
-    sql = `INSERT INTO ${qi(table.name)} (${keys.map(qi).join(", ")}) VALUES (${keys.map(() => "?").join(", ")})`;
-  }
-  const res = await env.DB.prepare(sql)
-    .bind(...keys.map((k) => values[k]))
-    .run();
-  const rid = res.meta && res.meta.last_row_id;
-  const row = rid ? await fetchRow(env, table.name, rid) : null;
-  return { ok: true, row };
+function visibleCols() {
+  const t = tbl(); if (S.all) return t.columns;
+  const cols = t.columns.filter((c) => !HIDE_BY_DEFAULT.test(c.name) && !(isLong(c)));
+  const pri = (c) => isImage(c) ? 0 : /^(name|title|label|nom|titre)$/i.test(c.name) ? 1 : c.pk ? 9 : isToggle(c) ? 3 : c.enum ? 2 : 4;
+  const picked = cols.map((c, i) => [c, i]).sort((a, b) => pri(a[0]) - pri(b[0]) || a[1] - b[1]).slice(0, 8).map((x) => x[0]);
+  return t.columns.filter((c) => picked.includes(c));
 }
+function mainCol(t) { return (t.columns.find((c) => /^(name|title|label|nom|titre)$/i.test(c.name)) || {}).name; }
 
-async function routeUpdate(env, body) {
-  const table = await getTable(env, body.table);
-  const rid = Number(body.rid);
-  if (!Number.isInteger(rid)) throw new HttpError(400, "Identifiant de ligne manquant.");
-  const values = buildValues(table, body.values || {}, "update");
-  const touch = values.__touch;
-  delete values.__touch;
-  const keys = Object.keys(values);
-  if (!keys.length && !touch) throw new HttpError(400, "Rien à modifier.");
-
-  const sets = keys.map((k) => `${qi(k)} = ?`);
-  if (touch) sets.push(`"updated_at" = datetime('now')`);
-  const res = await env.DB.prepare(`UPDATE ${qi(table.name)} SET ${sets.join(", ")} WHERE rowid = ?`)
-    .bind(...keys.map((k) => values[k]), rid)
-    .run();
-  if (res.meta && res.meta.changes === 0) throw new HttpError(404, "Ligne introuvable.");
-  return { ok: true, row: await fetchRow(env, table.name, rid) };
-}
-
-async function routeDelete(env, url) {
-  const table = await getTable(env, url.searchParams.get("table"));
-  const rid = Number(url.searchParams.get("rid"));
-  if (!Number.isInteger(rid)) throw new HttpError(400, "Identifiant de ligne manquant.");
-  const res = await env.DB.prepare(`DELETE FROM ${qi(table.name)} WHERE rowid = ?`).bind(rid).run();
-  if (res.meta && res.meta.changes === 0) throw new HttpError(404, "Ligne introuvable.");
-  return { ok: true };
-}
-
-async function routeExport(env) {
-  const tables = await listTables(env);
-  const data = {};
-  for (const t of tables) {
-    const { results } = await env.DB.prepare(`SELECT * FROM ${qi(t.name)}`).all();
-    data[t.name] = results;
-  }
-  return { exported_at: new Date().toISOString(), tables: data };
-}
-
-async function readBody(request) {
+async function load() {
+  const my = ++S.seq;
+  const card = $("#card");
+  card.replaceChildren(h("div", { style: "padding:20px;display:grid;gap:14px" }, ...Array.from({ length: 6 }, () => h("div", { class: "skeleton" }))));
   try {
-    const b = await request.json();
-    if (!b || typeof b !== "object") throw new Error();
-    return b;
-  } catch {
-    throw new HttpError(400, "Corps JSON invalide.");
-  }
-}
-
-async function handleAdmin(request, env, url, cors) {
-  try {
-    if (!env.ADMIN_TOKEN || String(env.ADMIN_TOKEN).length < 16) {
-      return respond(
-        { error: "Dashboard non activé : définis le secret ADMIN_TOKEN (16 caractères minimum)." },
-        503,
-        cors
-      );
-    }
-    const header = request.headers.get("Authorization") || "";
-    const provided = header.startsWith("Bearer ") ? header.slice(7).trim() : "";
-    if (!provided || !(await tokenMatches(provided, String(env.ADMIN_TOKEN)))) {
-      return respond({ error: "Mot de passe administrateur incorrect." }, 401, cors);
-    }
-
-    const path = url.pathname.replace(/\/+$/, "");
-    const method = request.method;
-
-    if (path === "/api/admin/ping" && method === "GET") return respond({ ok: true }, 200, cors);
-    if (path === "/api/admin/schema" && method === "GET") return respond(await routeSchema(env), 200, cors);
-    if (path === "/api/admin/export" && method === "GET") return respond(await routeExport(env), 200, cors);
-    if (path === "/api/admin/rows") {
-      if (method === "GET") return respond(await routeRows(env, url), 200, cors);
-      if (method === "POST") return respond(await routeInsert(env, await readBody(request)), 201, cors);
-      if (method === "PATCH") return respond(await routeUpdate(env, await readBody(request)), 200, cors);
-      if (method === "DELETE") return respond(await routeDelete(env, url), 200, cors);
-    }
-    return respond({ error: "Route admin inconnue." }, 404, cors);
+    const qs = new URLSearchParams({ table: S.cur, limit: PAGE_SIZE, offset: S.offset });
+    if (S.q) qs.set("q", S.q);
+    if (S.order) { qs.set("order", S.order); qs.set("dir", S.dir); }
+    const r = await api("/rows?" + qs);
+    if (my !== S.seq) return;
+    S.rows = r.rows; S.total = r.total;
+    render();
   } catch (err) {
-    if (err instanceof HttpError) return respond({ error: err.message }, err.status, cors);
-    const friendly = friendlyDbError(err);
-    if (friendly) return respond({ error: friendly }, 400, cors);
-    return respond({ error: "Erreur serveur.", detail: String(err && err.message ? err.message : err) }, 500, cors);
+    if (my !== S.seq) return;
+    card.replaceChildren(h("div", { class: "empty-state" }, h("b", { text: "Impossible de charger" }), err.message,
+      h("div", { style: "margin-top:12px" }, h("button", { class: "btn", text: "Réessayer", onclick: load }))));
   }
 }
 
-export default {
-  async fetch(request, env) {
-    if (request.method === "OPTIONS") {
-      return new Response(null, { status: 204, headers: CORS_HEADERS });
+function thumb(url) {
+  if (!url) return h("div", { class: "thumb empty", text: "—" });
+  const img = h("img", { src: url, alt: "", loading: "lazy", referrerpolicy: "no-referrer" });
+  const box = h("div", { class: "thumb" }, img);
+  img.onerror = () => { box.className = "thumb empty"; box.replaceChildren("?"); box.title = "Image introuvable : " + url; };
+  return box;
+}
+
+function cell(c, row, t) {
+  const v = row[c.name];
+  const td = h("td", { "data-label": colLabel(c.name) });
+  if (isImage(c)) { td.className = "thumbcell" + (v ? "" : " noimg"); td.removeAttribute("data-label"); td.append(thumb(v)); return td; }
+  if (isToggle(c)) {
+    const b = h("button", { class: "tog" + (v ? " on" : ""), role: "switch", "aria-checked": v ? "true" : "false", "aria-label": colLabel(c.name), onclick: (e) => { e.stopPropagation(); inlineSet(row, c, v ? 0 : 1); } });
+    td.append(b); return td;
+  }
+  if (c.enum) {
+    const sel = h("select", { "aria-label": colLabel(c.name), onclick: (e) => e.stopPropagation(), onchange: () => inlineSet(row, c, sel.value) },
+      ...c.enum.map((o) => h("option", { value: o, text: o, selected: o === v })));
+    td.append(sel); return td;
+  }
+  if (isColor(c)) { td.append(h("span", { class: "swatch" }, h("i", { style: `background:${/^#[0-9a-f]{3,8}$/i.test(v || "") ? v : "transparent"}` }), v || "—")); return td; }
+  if (v === null || v === undefined || v === "") { td.append(h("span", { class: "pill", text: "vide" })); td.style.opacity = ".6"; return td; }
+  if (c.name === mainCol(t)) td.className = "main";
+  else if (typeof v === "string" && v.length > 36) td.className = "txt";
+  td.append(String(v)); if (typeof v === "string" && v.length > 36) td.title = v;
+  return td;
+}
+
+function render() {
+  const t = tbl(), cols = visibleCols();
+  const card = $("#card");
+  $("#newBtn").hidden = false;
+  if (!S.rows.length) {
+    card.replaceChildren(h("div", { class: "empty-state" }, h("b", { text: S.q ? "Aucun résultat" : "Cette table est vide" }),
+      S.q ? "Essaie un autre mot." : "Clique sur « Nouvelle ligne » pour commencer."));
+  } else {
+    const thead = h("thead", {}, h("tr", {}, ...cols.map((c) => h("th", { onclick: () => sortBy(c.name), title: "Trier" },
+      colLabel(c.name), S.order === c.name ? h("span", { class: "arr", text: S.dir === "asc" ? " ▲" : " ▼" }) : null)), h("th", { style: "cursor:default" })));
+    const tbody = h("tbody", {}, ...S.rows.map((row) => {
+      const tr = h("tr", { onclick: () => openDrawer(row, "edit") });
+      cols.forEach((c) => tr.append(cell(c, row, t)));
+      tr.append(h("td", { class: "act" }, h("button", { class: "btn sm", text: "Modifier", onclick: (e) => { e.stopPropagation(); openDrawer(row, "edit"); } })));
+      return tr;
+    }));
+    card.replaceChildren(h("div", { style: "overflow:auto;max-height:calc(100vh - 230px)" }, h("table", {}, thead, tbody)));
+  }
+  const from = S.total ? S.offset + 1 : 0, to = Math.min(S.offset + PAGE_SIZE, S.total);
+  $("#pager").replaceChildren(
+    h("span", { text: `${from}–${to} sur ${S.total}` }),
+    h("span", { style: "display:flex;gap:8px" },
+      h("button", { class: "btn sm", text: "← Précédent", disabled: S.offset === 0, onclick: () => { S.offset = Math.max(0, S.offset - PAGE_SIZE); load(); } }),
+      h("button", { class: "btn sm", text: "Suivant →", disabled: to >= S.total, onclick: () => { S.offset += PAGE_SIZE; load(); } })));
+}
+function sortBy(name) {
+  if (S.order === name) S.dir = S.dir === "asc" ? "desc" : "asc"; else { S.order = name; S.dir = "asc"; }
+  S.offset = 0; load();
+}
+let qTimer;
+$("#q").addEventListener("input", (e) => { clearTimeout(qTimer); qTimer = setTimeout(() => { S.q = e.target.value; S.offset = 0; load(); }, 280); });
+$("#allCols").addEventListener("change", (e) => { S.all = e.target.checked; render(); });
+
+/* ===== Modification rapide (bascules et listes) avec annulation ===== */
+async function inlineSet(row, c, value) {
+  const old = row[c.name];
+  try {
+    const r = await api("/rows", { method: "PATCH", body: { table: S.cur, rid: row._rid, values: { [c.name]: value } } });
+    Object.assign(row, r.row); render();
+    toast(`${colLabel(c.name)} modifié`, { undo: async () => {
+      try { const r2 = await api("/rows", { method: "PATCH", body: { table: S.cur, rid: row._rid, values: { [c.name]: old } } }); Object.assign(row, r2.row); render(); toast("Modification annulée"); }
+      catch (err) { toast(err.message, { error: true }); }
+    } });
+  } catch (err) { toast(err.message, { error: true }); render(); }
+}
+
+/* ===== Formulaire (tiroir) ===== */
+let inputs = {};
+function openDrawer(row, mode) {
+  const t = tbl();
+  S.editing = row; S.mode = mode;
+  const isNew = mode === "new";
+  $("#dTitle").textContent = isNew ? `Nouvelle ligne — ${tableLabel(t.name)}` : (row[mainCol(t)] ? `Modifier « ${row[mainCol(t)]} »` : `Modifier la ligne ${row.id ?? ""}`);
+  $("#dDel").hidden = isNew; $("#dDup").hidden = isNew;
+  const body = $("#dBody"); body.replaceChildren(); inputs = {};
+  const err = h("div", { class: "formerr", id: "formErr", hidden: true }); body.append(err);
+
+  const fields = t.columns.filter((c) => !(c.pk && isInt(c)));
+  const meta = fields.filter((c) => /^(created_at|updated_at)$/.test(c.name));
+  const main = fields.filter((c) => !meta.includes(c));
+  const pairable = (c) => !isLong(c) && !isImage(c) && !(/url$/i.test(c.name)) && (c.enum || isToggle(c) || isInt(c) || isColor(c));
+  let grid = null;
+  for (const c of main) {
+    const f = field(c, row[c.name], isNew);
+    if (pairable(c)) { if (!grid) { grid = h("div", { class: "fgrid" }); body.append(grid); } grid.append(f); }
+    else { grid = null; body.append(f); }
+  }
+  if (meta.length) {
+    body.append(h("div", { class: "sect", text: "Informations automatiques" }));
+    const g = h("div", { class: "fgrid" }); body.append(g);
+    meta.forEach((c) => g.append(field(c, row[c.name], isNew, true)));
+  }
+  $("#scrim").classList.add("show"); $("#drawer").classList.add("show"); $("#drawer").setAttribute("aria-hidden", "false");
+  setTimeout(() => { const first = body.querySelector("input:not([type=checkbox]),select,textarea"); first && first.focus({ preventScroll: true }); }, 220);
+}
+
+function field(c, value, isNew, auto) {
+  const wrap = h("div", { class: "field" });
+  const required = c.notnull && c.default === null && !c.pk;
+  wrap.append(h("label", { for: "f_" + c.name }, colLabel(c.name), required ? h("span", { class: "req", text: "*" }) : null,
+    h("span", { class: "hint", text: FIELD_HINTS[c.name] || "" })));
+  let input;
+  const id = "f_" + c.name;
+  if (isToggle(c)) {
+    const on = (isNew && value === undefined ? c.default : value) ? true : false;
+    const b = h("button", { type: "button", id, class: "tog" + (on ? " on" : ""), role: "switch", "aria-checked": String(on) });
+    b.onclick = () => { b.classList.toggle("on"); b.setAttribute("aria-checked", String(b.classList.contains("on"))); lbl.textContent = b.classList.contains("on") ? "Oui" : "Non"; };
+    const lbl = h("span", { text: on ? "Oui" : "Non" });
+    wrap.append(h("div", { class: "sw" }, b, lbl));
+    inputs[c.name] = { get: () => (b.classList.contains("on") ? 1 : 0), col: c };
+    return wrap;
+  }
+  const initial = value === undefined || value === null ? (isNew && c.default !== null && c.default !== "__now__" ? c.default : "") : value;
+  if (c.enum) {
+    input = h("select", { id }, ...(!c.notnull ? [h("option", { value: "", text: "— aucun —" })] : []), ...c.enum.map((o) => h("option", { value: o, text: o, selected: String(o) === String(initial) })));
+    wrap.append(input);
+  } else if (isColor(c)) {
+    const hex = /^#[0-9a-f]{6}$/i.test(String(initial)) ? initial : "#000000";
+    const pick = h("input", { type: "color", value: hex, "aria-label": "Choisir la couleur" });
+    input = h("input", { type: "text", id, value: String(initial), placeholder: "#c8102e", maxlength: 9 });
+    pick.oninput = () => { input.value = pick.value; };
+    input.oninput = () => { if (/^#[0-9a-f]{6}$/i.test(input.value)) pick.value = input.value; };
+    wrap.append(h("div", { class: "row" }, pick, input));
+  } else if (isLong(c)) {
+    input = h("textarea", { id }); input.value = initial; wrap.append(input);
+  } else if (isInt(c) || /REAL|FLOA|DOUB|NUM|DEC/.test(c.type)) {
+    input = h("input", { type: "number", id, step: isInt(c) ? "1" : "any", value: String(initial) }); wrap.append(input);
+  } else {
+    input = h("input", { type: "text", id, value: String(initial), autocomplete: "off" });
+    if (isDate(c) && !auto) {
+      wrap.append(h("div", { class: "row" }, input, h("button", { type: "button", class: "btn sm", text: "Maintenant", onclick: () => { input.value = nowSql(); } })));
+    } else wrap.append(input);
+    if (isImage(c)) {
+      const pv = h("div", { class: "preview" }); wrap.append(pv);
+      const upd = () => pv.replaceChildren(input.value.trim() ? thumb(input.value.trim()) : "");
+      input.addEventListener("input", () => { clearTimeout(input._t); input._t = setTimeout(upd, 400); }); upd();
     }
+  }
+  if (auto) { input.title = "Mis à jour automatiquement si tu laisses vide"; }
+  inputs[c.name] = { get: () => input.value, col: c, auto };
+  return wrap;
+}
 
-    if (!env.DB) {
-      return json({ error: "Binding D1 'DB' manquant dans wrangler.toml" }, 500, 0);
+function closeDrawer() {
+  $("#scrim").classList.remove("show"); $("#drawer").classList.remove("show"); $("#drawer").setAttribute("aria-hidden", "true"); S.editing = null;
+}
+function formError(msg) { const e = $("#formErr"); e.textContent = msg; e.hidden = !msg; if (msg) e.scrollIntoView({ block: "nearest" }); }
+
+async function save() {
+  if (!S.editing) return;
+  const values = {};
+  for (const [name, f] of Object.entries(inputs)) {
+    let v = f.get();
+    if (S.mode === "edit") {
+      const cur = S.editing[name];
+      if (f.auto && String(v) === String(cur ?? "")) continue;
+      if (String(v) === String(cur ?? "")) continue; // inchangé
+    } else if (f.auto && v === "") continue;
+    values[name] = v;
+  }
+  $("#dSave").disabled = true; formError("");
+  try {
+    if (S.mode === "new") {
+      await api("/rows", { method: "POST", body: { table: S.cur, values } });
+      toast("Ligne créée ✓");
+    } else {
+      if (!Object.keys(values).length) { closeDrawer(); return; }
+      await api("/rows", { method: "PATCH", body: { table: S.cur, rid: S.editing._rid, values } });
+      toast("Modifications enregistrées ✓");
     }
-
-    const url = new URL(request.url);
-    const path = normalizePath(url.pathname);
-    const segments = path.split("/").filter(Boolean);
-    const params = url.searchParams;
-    const method = request.method;
-
-    // Dashboard d'administration (protégé par le secret ADMIN_TOKEN)
-    if (path === "/api/admin" || path.startsWith("/api/admin/")) {
-      return handleAdmin(request, env, url, CORS_HEADERS);
-    }
-
-    try {
-      // =====================================================================
-      // HEALTH & FOOTER (compatibilité /api/footer-links conservée)
-      // =====================================================================
-      if (method === "GET" && (path === "/" || path === "/api/health")) {
-        return json(
-          {
-            ok: true,
-            service: "furnality-api",
-            database: "furnality-db",
-            modules: ["zapping", "radio", "rff", "cran", "news", "footer"],
-          },
-          200,
-          30
-        );
-      }
-
-      if (method === "GET" && (path === "/api/footer-links" || path === "/api/footer")) {
-        const { results } = await env.DB.prepare(
-          "SELECT id, label, url FROM footer_links ORDER BY id ASC"
-        ).all();
-        return json(results, 200, 300);
-      }
-
-      // =====================================================================
-      // MODULE 1 : ZAPPING (TV) — zap_* (sans podcasts)
-      // =====================================================================
-      if (method === "GET" && segments[0] === "api" && segments[1] === "zapping") {
-        const resource = segments[2];
-        const rawId = segments[3] ? safeDecode(segments[3]) : null;
-        if (segments[3] && rawId === null) {
-          return json({ error: "Identifiant invalide" }, 400, 0);
-        }
-
-        // Bootstrap en 1 seule requête réseau
-        if (resource === "bootstrap" && segments.length === 3) {
-          const nowIso = new Date().toISOString();
-          const tomorrowIso = new Date(Date.now() + 86400 * 1000).toISOString();
-          const [channelsRes, showsRes, videosRes, epgRes] = await env.DB.batch([
-            env.DB.prepare(
-              `SELECT * FROM zap_channels
-               WHERE channel_group IN ('active', 'bonus')
-               ORDER BY display_order ASC, canal_number ASC`
-            ),
-            env.DB.prepare(
-              `SELECT s.*, c.slug AS channel_slug, c.name AS channel_name, c.canal_label
-               FROM zap_shows s
-               LEFT JOIN zap_channels c ON c.id = s.channel_id
-               WHERE s.is_published = 1
-               ORDER BY s.is_featured DESC, s.display_order ASC, s.id DESC`
-            ),
-            env.DB.prepare(
-              `SELECT v.*, c.slug AS channel_slug, c.name AS channel_name,
-                      s.slug AS show_slug, s.title AS show_title
-               FROM zap_videos v
-               LEFT JOIN zap_channels c ON c.id = v.channel_id
-               LEFT JOIN zap_shows s ON s.id = v.show_id
-               WHERE v.is_published = 1
-               ORDER BY v.is_featured DESC, v.published_at DESC, v.id DESC
-               LIMIT 24`
-            ),
-            env.DB.prepare(
-              `SELECT e.*, c.slug AS channel_slug, c.name AS channel_name, c.canal_label
-               FROM zap_epg e
-               JOIN zap_channels c ON c.id = e.channel_id
-               WHERE e.ends_at > ? AND e.starts_at < ?
-               ORDER BY e.starts_at ASC
-               LIMIT 50`
-            ).bind(nowIso, tomorrowIso),
-          ]);
-
-          return json(
-            {
-              channels: channelsRes.results,
-              shows: showsRes.results,
-              videos: videosRes.results,
-              epg: epgRes.results,
-              generated_at: nowIso,
-            },
-            200,
-            30
-          );
-        }
-
-        // Chaînes TV
-        if (resource === "channels" && segments.length === 3) {
-          const group = params.get("group");
-          const featured = params.get("featured");
-          const conds = [];
-          const binds = [];
-
-          if (group === "all") {
-            // Pas de filtre sur channel_group
-          } else if (group === "active" || group === "bonus" || group === "archive") {
-            conds.push("channel_group = ?");
-            binds.push(group);
-          } else {
-            conds.push("channel_group IN ('active', 'bonus')");
-          }
-
-          if (featured === "1") {
-            conds.push("is_featured = 1");
-          }
-
-          const where = conds.length ? `WHERE ${conds.join(" AND ")}` : "";
-          const { results } = await env.DB.prepare(
-            `SELECT * FROM zap_channels ${where} ORDER BY display_order ASC, canal_number ASC`
-          )
-            .bind(...binds)
-            .all();
-          return json(results, 200, 60);
-        }
-
-        if (resource === "channels" && segments.length === 4) {
-          const stmt = isNumericId(rawId)
-            ? env.DB.prepare("SELECT * FROM zap_channels WHERE id = ?").bind(Number(rawId))
-            : env.DB.prepare("SELECT * FROM zap_channels WHERE slug = ?").bind(rawId);
-          const channel = await stmt.first();
-          if (!channel) return json({ error: "Chaîne introuvable" }, 404, 0);
-
-          const nowIso = new Date().toISOString();
-          const [showsRes, videosRes, epgRes] = await env.DB.batch([
-            env.DB.prepare(
-              `SELECT * FROM zap_shows
-               WHERE channel_id = ? AND is_published = 1
-               ORDER BY is_featured DESC, display_order ASC, id DESC`
-            ).bind(channel.id),
-            env.DB.prepare(
-              `SELECT * FROM zap_videos
-               WHERE channel_id = ? AND is_published = 1
-               ORDER BY is_featured DESC, published_at DESC, id DESC
-               LIMIT 20`
-            ).bind(channel.id),
-            env.DB.prepare(
-              `SELECT * FROM zap_epg
-               WHERE channel_id = ? AND ends_at > ?
-               ORDER BY starts_at ASC
-               LIMIT 10`
-            ).bind(channel.id, nowIso),
-          ]);
-
-          return json(
-            {
-              ...channel,
-              shows: showsRes.results,
-              videos: videosRes.results,
-              epg: epgRes.results,
-            },
-            200,
-            30
-          );
-        }
-
-        // Catalogue émissions / séries / docs
-        if (resource === "shows" && segments.length === 3) {
-          const channel = params.get("channel");
-          const showType = params.get("type");
-          const featured = params.get("featured");
-          const limit = parseIntParam(params.get("limit"), 50, 1, 100);
-          const offset = parseIntParam(params.get("offset"), 0, 0, 10000);
-          const conds = ["s.is_published = 1"];
-          const binds = [];
-
-          if (channel) {
-            if (isNumericId(channel)) {
-              conds.push("s.channel_id = ?");
-              binds.push(Number(channel));
-            } else {
-              conds.push("c.slug = ?");
-              binds.push(channel);
-            }
-          }
-          if (showType) {
-            conds.push("s.show_type = ?");
-            binds.push(showType);
-          }
-          if (featured === "1") {
-            conds.push("s.is_featured = 1");
-          }
-
-          binds.push(limit, offset);
-          const { results } = await env.DB.prepare(
-            `SELECT s.*, c.slug AS channel_slug, c.name AS channel_name, c.canal_label
-             FROM zap_shows s
-             LEFT JOIN zap_channels c ON c.id = s.channel_id
-             WHERE ${conds.join(" AND ")}
-             ORDER BY s.is_featured DESC, s.display_order ASC, s.id DESC
-             LIMIT ? OFFSET ?`
-          )
-            .bind(...binds)
-            .all();
-          return json(results, 200, 60);
-        }
-
-        if (resource === "shows" && segments.length === 4) {
-          const stmt = isNumericId(rawId)
-            ? env.DB.prepare(
-                `SELECT s.*, c.slug AS channel_slug, c.name AS channel_name, c.canal_label
-                 FROM zap_shows s
-                 LEFT JOIN zap_channels c ON c.id = s.channel_id
-                 WHERE s.id = ? AND s.is_published = 1`
-              ).bind(Number(rawId))
-            : env.DB.prepare(
-                `SELECT s.*, c.slug AS channel_slug, c.name AS channel_name, c.canal_label
-                 FROM zap_shows s
-                 LEFT JOIN zap_channels c ON c.id = s.channel_id
-                 WHERE s.slug = ? AND s.is_published = 1`
-              ).bind(rawId);
-
-          const show = await stmt.first();
-          if (!show) return json({ error: "Émission introuvable" }, 404, 0);
-
-          const { results: videos } = await env.DB.prepare(
-            `SELECT * FROM zap_videos
-             WHERE show_id = ? AND is_published = 1
-             ORDER BY COALESCE(season_number, 9999) ASC,
-                      COALESCE(episode_number, 9999) ASC,
-                      published_at DESC`
-          )
-            .bind(show.id)
-            .all();
-
-          return json({ ...show, videos }, 200, 60);
-        }
-
-        // Vidéos / épisodes / replays / OFF
-        if (resource === "videos" && segments.length === 3) {
-          const channel = params.get("channel");
-          const show = params.get("show");
-          const kind = params.get("kind");
-          const featured = params.get("featured");
-          const limit = parseIntParam(params.get("limit"), 40, 1, 100);
-          const offset = parseIntParam(params.get("offset"), 0, 0, 10000);
-          const conds = ["v.is_published = 1"];
-          const binds = [];
-
-          if (channel) {
-            if (isNumericId(channel)) {
-              conds.push("v.channel_id = ?");
-              binds.push(Number(channel));
-            } else {
-              conds.push("c.slug = ?");
-              binds.push(channel);
-            }
-          }
-          if (show) {
-            if (isNumericId(show)) {
-              conds.push("v.show_id = ?");
-              binds.push(Number(show));
-            } else {
-              conds.push("s.slug = ?");
-              binds.push(show);
-            }
-          }
-          if (kind) {
-            conds.push("v.video_kind = ?");
-            binds.push(kind);
-          }
-          if (featured === "1") {
-            conds.push("v.is_featured = 1");
-          }
-
-          binds.push(limit, offset);
-          const { results } = await env.DB.prepare(
-            `SELECT v.*, c.slug AS channel_slug, c.name AS channel_name, c.canal_label,
-                    s.slug AS show_slug, s.title AS show_title
-             FROM zap_videos v
-             LEFT JOIN zap_channels c ON c.id = v.channel_id
-             LEFT JOIN zap_shows s ON s.id = v.show_id
-             WHERE ${conds.join(" AND ")}
-             ORDER BY COALESCE(v.season_number, 9999) ASC,
-                      COALESCE(v.episode_number, 9999) ASC,
-                      v.published_at DESC,
-                      v.id DESC
-             LIMIT ? OFFSET ?`
-          )
-            .bind(...binds)
-            .all();
-          return json(results, 200, 60);
-        }
-
-        if (resource === "videos" && segments.length === 4) {
-          const stmt = isNumericId(rawId)
-            ? env.DB.prepare(
-                `SELECT v.*, c.slug AS channel_slug, c.name AS channel_name,
-                        s.slug AS show_slug, s.title AS show_title
-                 FROM zap_videos v
-                 LEFT JOIN zap_channels c ON c.id = v.channel_id
-                 LEFT JOIN zap_shows s ON s.id = v.show_id
-                 WHERE v.id = ? AND v.is_published = 1`
-              ).bind(Number(rawId))
-            : env.DB.prepare(
-                `SELECT v.*, c.slug AS channel_slug, c.name AS channel_name,
-                        s.slug AS show_slug, s.title AS show_title
-                 FROM zap_videos v
-                 LEFT JOIN zap_channels c ON c.id = v.channel_id
-                 LEFT JOIN zap_shows s ON s.id = v.show_id
-                 WHERE v.slug = ? AND v.is_published = 1`
-              ).bind(rawId);
-
-          const video = await stmt.first();
-          if (!video) return json({ error: "Vidéo introuvable" }, 404, 0);
-          return json(video, 200, 60);
-        }
-
-        // Grille EPG
-        if (resource === "epg" && segments.length === 3) {
-          const channel = params.get("channel");
-          const from = params.get("from");
-          const to = params.get("to");
-          const onlyNow = params.get("now") === "1";
-          const limit = parseIntParam(params.get("limit"), 100, 1, 200);
-          const conds = [];
-          const binds = [];
-
-          if (onlyNow) {
-            const nowIso = new Date().toISOString();
-            conds.push("e.starts_at <= ? AND e.ends_at > ?");
-            binds.push(nowIso, nowIso);
-          } else {
-            if (from) {
-              conds.push("e.ends_at > ?");
-              binds.push(from);
-            }
-            if (to) {
-              conds.push("e.starts_at < ?");
-              binds.push(to);
-            }
-          }
-
-          if (channel) {
-            if (isNumericId(channel)) {
-              conds.push("e.channel_id = ?");
-              binds.push(Number(channel));
-            } else {
-              conds.push("c.slug = ?");
-              binds.push(channel);
-            }
-          }
-
-          const where = conds.length ? `WHERE ${conds.join(" AND ")}` : "";
-          binds.push(limit);
-          const { results } = await env.DB.prepare(
-            `SELECT e.*, c.slug AS channel_slug, c.name AS channel_name, c.canal_label,
-                    s.slug AS show_slug, s.title AS show_title
-             FROM zap_epg e
-             JOIN zap_channels c ON c.id = e.channel_id
-             LEFT JOIN zap_shows s ON s.id = e.show_id
-             ${where}
-             ORDER BY e.starts_at ASC
-             LIMIT ?`
-          )
-            .bind(...binds)
-            .all();
-          return json(results, 200, 30);
-        }
-      }
-
-      // =====================================================================
-      // MODULE 2 : FURNALITY RADIO — rad_*
-      // =====================================================================
-      if (method === "GET" && segments[0] === "api" && segments[1] === "radio") {
-        const resource = segments[2];
-        const rawId = segments[3] ? safeDecode(segments[3]) : null;
-        if (segments[3] && rawId === null) {
-          return json({ error: "Identifiant invalide" }, 400, 0);
-        }
-
-        if (resource === "bootstrap" && segments.length === 3) {
-          const [stationsRes, podcastsRes, scheduleRes] = await env.DB.batch([
-            env.DB.prepare(
-              `SELECT * FROM rad_stations
-               WHERE station_group = 'active'
-               ORDER BY display_order ASC, id ASC`
-            ),
-            env.DB.prepare(
-              `SELECT p.*, s.slug AS station_slug, s.name AS station_name
-               FROM rad_podcasts p
-               LEFT JOIN rad_stations s ON s.id = p.station_id
-               WHERE p.is_published = 1
-               ORDER BY p.is_featured DESC, p.display_order ASC, p.id DESC`
-            ),
-            env.DB.prepare(
-              `SELECT sc.*, s.slug AS station_slug, s.name AS station_name
-               FROM rad_schedule sc
-               JOIN rad_stations s ON s.id = sc.station_id
-               ORDER BY sc.day_of_week ASC, sc.start_time ASC`
-            ),
-          ]);
-          return json(
-            {
-              stations: stationsRes.results,
-              podcasts: podcastsRes.results,
-              schedule: scheduleRes.results,
-            },
-            200,
-            60
-          );
-        }
-
-        if (resource === "stations" && segments.length === 3) {
-          const group = params.get("group");
-          let query =
-            "SELECT * FROM rad_stations WHERE station_group = 'active' ORDER BY display_order ASC, id ASC";
-          let binds = [];
-          if (group === "all") {
-            query = "SELECT * FROM rad_stations ORDER BY display_order ASC, id ASC";
-          } else if (group === "archive" || group === "active") {
-            query =
-              "SELECT * FROM rad_stations WHERE station_group = ? ORDER BY display_order ASC, id ASC";
-            binds = [group];
-          }
-          const { results } = await env.DB.prepare(query).bind(...binds).all();
-          return json(results, 200, 60);
-        }
-
-        if (resource === "stations" && segments.length === 4) {
-          const stmt = isNumericId(rawId)
-            ? env.DB.prepare("SELECT * FROM rad_stations WHERE id = ?").bind(Number(rawId))
-            : env.DB.prepare("SELECT * FROM rad_stations WHERE slug = ?").bind(rawId);
-          const station = await stmt.first();
-          if (!station) return json({ error: "Station introuvable" }, 404, 0);
-
-          const [showsRes, scheduleRes, podcastsRes] = await env.DB.batch([
-            env.DB.prepare(
-              `SELECT * FROM rad_shows
-               WHERE station_id = ? AND is_published = 1
-               ORDER BY display_order ASC, id ASC`
-            ).bind(station.id),
-            env.DB.prepare(
-              `SELECT * FROM rad_schedule
-               WHERE station_id = ?
-               ORDER BY day_of_week ASC, start_time ASC`
-            ).bind(station.id),
-            env.DB.prepare(
-              `SELECT * FROM rad_podcasts
-               WHERE station_id = ? AND is_published = 1
-               ORDER BY is_featured DESC, display_order ASC, id DESC`
-            ).bind(station.id),
-          ]);
-
-          return json(
-            {
-              ...station,
-              shows: showsRes.results,
-              schedule: scheduleRes.results,
-              podcasts: podcastsRes.results,
-            },
-            200,
-            60
-          );
-        }
-
-        if (resource === "shows" && segments.length === 3) {
-          const station = params.get("station");
-          const conds = ["sh.is_published = 1"];
-          const binds = [];
-          if (station) {
-            if (isNumericId(station)) {
-              conds.push("sh.station_id = ?");
-              binds.push(Number(station));
-            } else {
-              conds.push("s.slug = ?");
-              binds.push(station);
-            }
-          }
-          const { results } = await env.DB.prepare(
-            `SELECT sh.*, s.slug AS station_slug, s.name AS station_name
-             FROM rad_shows sh
-             JOIN rad_stations s ON s.id = sh.station_id
-             WHERE ${conds.join(" AND ")}
-             ORDER BY sh.display_order ASC, sh.id ASC`
-          )
-            .bind(...binds)
-            .all();
-          return json(results, 200, 60);
-        }
-
-        if (resource === "schedule" && segments.length === 3) {
-          const station = params.get("station");
-          const day = params.get("day");
-          const conds = [];
-          const binds = [];
-          if (station) {
-            if (isNumericId(station)) {
-              conds.push("sc.station_id = ?");
-              binds.push(Number(station));
-            } else {
-              conds.push("s.slug = ?");
-              binds.push(station);
-            }
-          }
-          if (day !== null && day !== "" && /^[0-6]$/.test(day)) {
-            conds.push("sc.day_of_week = ?");
-            binds.push(Number(day));
-          }
-          const where = conds.length ? `WHERE ${conds.join(" AND ")}` : "";
-          const { results } = await env.DB.prepare(
-            `SELECT sc.*, s.slug AS station_slug, s.name AS station_name,
-                    sh.slug AS show_slug, sh.title AS show_title
-             FROM rad_schedule sc
-             JOIN rad_stations s ON s.id = sc.station_id
-             LEFT JOIN rad_shows sh ON sh.id = sc.show_id
-             ${where}
-             ORDER BY sc.day_of_week ASC, sc.start_time ASC`
-          )
-            .bind(...binds)
-            .all();
-          return json(results, 200, 60);
-        }
-
-        if (resource === "podcasts" && segments.length === 3) {
-          const station = params.get("station");
-          const featured = params.get("featured");
-          const conds = ["p.is_published = 1"];
-          const binds = [];
-          if (station) {
-            if (isNumericId(station)) {
-              conds.push("p.station_id = ?");
-              binds.push(Number(station));
-            } else {
-              conds.push("s.slug = ?");
-              binds.push(station);
-            }
-          }
-          if (featured === "1") {
-            conds.push("p.is_featured = 1");
-          }
-          const { results } = await env.DB.prepare(
-            `SELECT p.*, s.slug AS station_slug, s.name AS station_name,
-                    (SELECT COUNT(*) FROM rad_episodes e WHERE e.podcast_id = p.id AND e.is_published = 1) AS episode_count
-             FROM rad_podcasts p
-             LEFT JOIN rad_stations s ON s.id = p.station_id
-             WHERE ${conds.join(" AND ")}
-             ORDER BY p.is_featured DESC, p.display_order ASC, p.id DESC`
-          )
-            .bind(...binds)
-            .all();
-          return json(results, 200, 60);
-        }
-
-        if (resource === "podcasts" && segments.length === 4) {
-          const stmt = isNumericId(rawId)
-            ? env.DB.prepare(
-                `SELECT p.*, s.slug AS station_slug, s.name AS station_name
-                 FROM rad_podcasts p
-                 LEFT JOIN rad_stations s ON s.id = p.station_id
-                 WHERE p.id = ? AND p.is_published = 1`
-              ).bind(Number(rawId))
-            : env.DB.prepare(
-                `SELECT p.*, s.slug AS station_slug, s.name AS station_name
-                 FROM rad_podcasts p
-                 LEFT JOIN rad_stations s ON s.id = p.station_id
-                 WHERE p.slug = ? AND p.is_published = 1`
-              ).bind(rawId);
-
-          const podcast = await stmt.first();
-          if (!podcast) return json({ error: "Podcast introuvable" }, 404, 0);
-
-          const { results: episodes } = await env.DB.prepare(
-            `SELECT * FROM rad_episodes
-             WHERE podcast_id = ? AND is_published = 1
-             ORDER BY COALESCE(season_number, 9999) ASC,
-                      COALESCE(episode_number, 9999) ASC,
-                      published_at DESC`
-          )
-            .bind(podcast.id)
-            .all();
-
-          return json({ ...podcast, episodes }, 200, 60);
-        }
-
-        if (resource === "episodes" && segments.length === 3) {
-          const podcast = params.get("podcast");
-          const limit = parseIntParam(params.get("limit"), 40, 1, 100);
-          const offset = parseIntParam(params.get("offset"), 0, 0, 10000);
-          const conds = ["e.is_published = 1"];
-          const binds = [];
-
-          if (podcast) {
-            if (isNumericId(podcast)) {
-              conds.push("e.podcast_id = ?");
-              binds.push(Number(podcast));
-            } else {
-              conds.push("p.slug = ?");
-              binds.push(podcast);
-            }
-          }
-          binds.push(limit, offset);
-          const { results } = await env.DB.prepare(
-            `SELECT e.*, p.slug AS podcast_slug, p.title AS podcast_title,
-                    p.cover_url AS podcast_cover_url, p.production
-             FROM rad_episodes e
-             JOIN rad_podcasts p ON p.id = e.podcast_id
-             WHERE ${conds.join(" AND ")}
-             ORDER BY COALESCE(e.season_number, 9999) ASC,
-                      COALESCE(e.episode_number, 9999) ASC,
-                      e.published_at DESC
-             LIMIT ? OFFSET ?`
-          )
-            .bind(...binds)
-            .all();
-          return json(results, 200, 60);
-        }
-      }
-
-      // =====================================================================
-      // MODULE 3 : RFF (Radio Francophone de Furnality) — rff_*
-      // =====================================================================
-      if (method === "GET" && segments[0] === "api" && segments[1] === "rff") {
-        const resource = segments[2];
-        const rawId = segments[3] ? safeDecode(segments[3]) : null;
-        if (segments[3] && rawId === null) {
-          return json({ error: "Identifiant invalide" }, 400, 0);
-        }
-
-        if (resource === "bootstrap" && segments.length === 3) {
-          const [stationsRes, podcastsRes, scheduleRes] = await env.DB.batch([
-            env.DB.prepare("SELECT * FROM rff_stations ORDER BY display_order ASC, id ASC"),
-            env.DB.prepare(
-              `SELECT p.*, s.code AS station_code, s.slug AS station_slug, s.name AS station_name
-               FROM rff_podcasts p
-               LEFT JOIN rff_stations s ON s.id = p.station_id
-               WHERE p.is_published = 1
-               ORDER BY p.display_order ASC, p.id DESC`
-            ),
-            env.DB.prepare(
-              `SELECT sc.*, s.code AS station_code, s.slug AS station_slug, s.name AS station_name
-               FROM rff_schedule sc
-               JOIN rff_stations s ON s.id = sc.station_id
-               ORDER BY sc.day_of_week ASC, sc.start_time ASC`
-            ),
-          ]);
-          return json(
-            {
-              stations: stationsRes.results,
-              podcasts: podcastsRes.results,
-              schedule: scheduleRes.results,
-            },
-            200,
-            60
-          );
-        }
-
-        if (resource === "stations" && segments.length === 3) {
-          const region = params.get("region");
-          const conds = [];
-          const binds = [];
-          if (region) {
-            conds.push("region_code = ?");
-            binds.push(region.toUpperCase());
-          }
-          const where = conds.length ? `WHERE ${conds.join(" AND ")}` : "";
-          const { results } = await env.DB.prepare(
-            `SELECT * FROM rff_stations ${where} ORDER BY display_order ASC, id ASC`
-          )
-            .bind(...binds)
-            .all();
-          return json(results, 200, 60);
-        }
-
-        if (resource === "stations" && segments.length === 4) {
-          const stmt = isNumericId(rawId)
-            ? env.DB.prepare("SELECT * FROM rff_stations WHERE id = ?").bind(Number(rawId))
-            : env.DB.prepare(
-                "SELECT * FROM rff_stations WHERE LOWER(slug) = LOWER(?) OR LOWER(code) = LOWER(?)"
-              ).bind(rawId, rawId);
-          const station = await stmt.first();
-          if (!station) return json({ error: "Antenne RFF introuvable" }, 404, 0);
-
-          const [showsRes, scheduleRes, podcastsRes] = await env.DB.batch([
-            env.DB.prepare(
-              `SELECT * FROM rff_shows
-               WHERE station_id = ? AND is_published = 1
-               ORDER BY display_order ASC, id ASC`
-            ).bind(station.id),
-            env.DB.prepare(
-              `SELECT * FROM rff_schedule
-               WHERE station_id = ?
-               ORDER BY day_of_week ASC, start_time ASC`
-            ).bind(station.id),
-            env.DB.prepare(
-              `SELECT * FROM rff_podcasts
-               WHERE station_id = ? AND is_published = 1
-               ORDER BY display_order ASC, id DESC`
-            ).bind(station.id),
-          ]);
-
-          return json(
-            {
-              ...station,
-              shows: showsRes.results,
-              schedule: scheduleRes.results,
-              podcasts: podcastsRes.results,
-            },
-            200,
-            60
-          );
-        }
-
-        if (resource === "shows" && segments.length === 3) {
-          const station = params.get("station");
-          const conds = ["sh.is_published = 1"];
-          const binds = [];
-          if (station) {
-            if (isNumericId(station)) {
-              conds.push("sh.station_id = ?");
-              binds.push(Number(station));
-            } else {
-              conds.push("(LOWER(s.slug) = LOWER(?) OR LOWER(s.code) = LOWER(?))");
-              binds.push(station, station);
-            }
-          }
-          const { results } = await env.DB.prepare(
-            `SELECT sh.*, s.code AS station_code, s.slug AS station_slug, s.name AS station_name
-             FROM rff_shows sh
-             JOIN rff_stations s ON s.id = sh.station_id
-             WHERE ${conds.join(" AND ")}
-             ORDER BY sh.display_order ASC, sh.id ASC`
-          )
-            .bind(...binds)
-            .all();
-          return json(results, 200, 60);
-        }
-
-        if (resource === "schedule" && segments.length === 3) {
-          const station = params.get("station");
-          const day = params.get("day");
-          const conds = [];
-          const binds = [];
-          if (station) {
-            if (isNumericId(station)) {
-              conds.push("sc.station_id = ?");
-              binds.push(Number(station));
-            } else {
-              conds.push("(LOWER(s.slug) = LOWER(?) OR LOWER(s.code) = LOWER(?))");
-              binds.push(station, station);
-            }
-          }
-          if (day !== null && day !== "" && /^[0-6]$/.test(day)) {
-            conds.push("sc.day_of_week = ?");
-            binds.push(Number(day));
-          }
-          const where = conds.length ? `WHERE ${conds.join(" AND ")}` : "";
-          const { results } = await env.DB.prepare(
-            `SELECT sc.*, s.code AS station_code, s.slug AS station_slug, s.name AS station_name
-             FROM rff_schedule sc
-             JOIN rff_stations s ON s.id = sc.station_id
-             ${where}
-             ORDER BY sc.day_of_week ASC, sc.start_time ASC`
-          )
-            .bind(...binds)
-            .all();
-          return json(results, 200, 60);
-        }
-
-        if (resource === "podcasts" && segments.length === 3) {
-          const station = params.get("station");
-          const conds = ["p.is_published = 1"];
-          const binds = [];
-          if (station) {
-            if (isNumericId(station)) {
-              conds.push("p.station_id = ?");
-              binds.push(Number(station));
-            } else {
-              conds.push("(LOWER(s.slug) = LOWER(?) OR LOWER(s.code) = LOWER(?))");
-              binds.push(station, station);
-            }
-          }
-          const { results } = await env.DB.prepare(
-            `SELECT p.*, s.code AS station_code, s.slug AS station_slug, s.name AS station_name,
-                    (SELECT COUNT(*) FROM rff_episodes e WHERE e.podcast_id = p.id AND e.is_published = 1) AS episode_count
-             FROM rff_podcasts p
-             LEFT JOIN rff_stations s ON s.id = p.station_id
-             WHERE ${conds.join(" AND ")}
-             ORDER BY p.display_order ASC, p.id DESC`
-          )
-            .bind(...binds)
-            .all();
-          return json(results, 200, 60);
-        }
-
-        if (resource === "podcasts" && segments.length === 4) {
-          const stmt = isNumericId(rawId)
-            ? env.DB.prepare(
-                `SELECT p.*, s.code AS station_code, s.slug AS station_slug, s.name AS station_name
-                 FROM rff_podcasts p
-                 LEFT JOIN rff_stations s ON s.id = p.station_id
-                 WHERE p.id = ? AND p.is_published = 1`
-              ).bind(Number(rawId))
-            : env.DB.prepare(
-                `SELECT p.*, s.code AS station_code, s.slug AS station_slug, s.name AS station_name
-                 FROM rff_podcasts p
-                 LEFT JOIN rff_stations s ON s.id = p.station_id
-                 WHERE p.slug = ? AND p.is_published = 1`
-              ).bind(rawId);
-
-          const podcast = await stmt.first();
-          if (!podcast) return json({ error: "Podcast RFF introuvable" }, 404, 0);
-
-          const { results: episodes } = await env.DB.prepare(
-            `SELECT * FROM rff_episodes
-             WHERE podcast_id = ? AND is_published = 1
-             ORDER BY COALESCE(episode_number, 9999) ASC, published_at DESC`
-          )
-            .bind(podcast.id)
-            .all();
-
-          return json({ ...podcast, episodes }, 200, 60);
-        }
-
-        if (resource === "episodes" && segments.length === 3) {
-          const podcast = params.get("podcast");
-          const limit = parseIntParam(params.get("limit"), 40, 1, 100);
-          const offset = parseIntParam(params.get("offset"), 0, 0, 10000);
-          const conds = ["e.is_published = 1"];
-          const binds = [];
-
-          if (podcast) {
-            if (isNumericId(podcast)) {
-              conds.push("e.podcast_id = ?");
-              binds.push(Number(podcast));
-            } else {
-              conds.push("p.slug = ?");
-              binds.push(podcast);
-            }
-          }
-          binds.push(limit, offset);
-          const { results } = await env.DB.prepare(
-            `SELECT e.*, p.slug AS podcast_slug, p.title AS podcast_title
-             FROM rff_episodes e
-             JOIN rff_podcasts p ON p.id = e.podcast_id
-             WHERE ${conds.join(" AND ")}
-             ORDER BY COALESCE(e.episode_number, 9999) ASC, e.published_at DESC
-             LIMIT ? OFFSET ?`
-          )
-            .bind(...binds)
-            .all();
-          return json(results, 200, 60);
-        }
-      }
-
-      // =====================================================================
-      // MODULE 4 : CRAN — cran_registry / cran_docs / cran_decisions / cran_signals / cran_reports
-      // =====================================================================
-      if (segments[0] === "api" && segments[1] === "cran") {
-        const resource = segments[2];
-        const rawId = segments[3] ? safeDecode(segments[3]) : null;
-        if (segments[3] && rawId === null) {
-          return json({ error: "Identifiant invalide" }, 400, 0);
-        }
-
-        // Dépôt de signalement public (POST uniquement, lecture privée pour protéger les e-mails)
-        if (method === "POST" && resource === "reports" && segments.length === 3) {
-          let body;
-          try {
-            body = await request.json();
-          } catch {
-            return json({ error: "Corps JSON invalide" }, 400, 0);
-          }
-
-          const targetEntity = typeof body.target_entity === "string" ? body.target_entity.trim() : "";
-          const category = typeof body.category === "string" ? body.category.trim() : "";
-          const description = typeof body.description === "string" ? body.description.trim() : "";
-          const targetUrl = typeof body.target_url === "string" ? body.target_url.trim() : "";
-          const reporterEmail = typeof body.reporter_email === "string" ? body.reporter_email.trim() : "";
-
-          if (!targetEntity || targetEntity.length > 120) {
-            return json({ error: "Champ target_entity requis (120 caractères max)." }, 400, 0);
-          }
-          if (!VALID_REPORT_CATEGORIES.has(category)) {
-            return json({ error: "Catégorie de signalement invalide." }, 400, 0);
-          }
-          if (description.length < 10 || description.length > 3000) {
-            return json({ error: "La description doit contenir entre 10 et 3000 caractères." }, 400, 0);
-          }
-          if (targetUrl && (targetUrl.length > 500 || !/^https?:\/\//i.test(targetUrl))) {
-            return json({ error: "target_url doit commencer par http:// ou https://." }, 400, 0);
-          }
-          if (
-            reporterEmail &&
-            (reporterEmail.length > 200 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(reporterEmail))
-          ) {
-            return json({ error: "Adresse e-mail invalide." }, 400, 0);
-          }
-
-          const referenceCode = makeReportCode();
-          await env.DB.prepare(
-            `INSERT INTO cran_reports (reference_code, target_entity, target_url, category, description, reporter_email)
-             VALUES (?, ?, ?, ?, ?, ?)`
-          )
-            .bind(
-              referenceCode,
-              targetEntity,
-              targetUrl || null,
-              category,
-              description,
-              reporterEmail || null
-            )
-            .run();
-
-          return json({ ok: true, reference_code: referenceCode, status: "recu" }, 201, 0);
-        }
-
-        if (method === "GET") {
-          if (resource === "bootstrap" && segments.length === 3) {
-            const [registryRes, docsRes, decisionsRes, signalsRes] = await env.DB.batch([
-              env.DB.prepare(
-                `SELECT * FROM cran_registry
-                 WHERE is_public = 1
-                 ORDER BY entite_type ASC, COALESCE(legacy_diffusion_id, 999999) ASC, id ASC`
-              ),
-              env.DB.prepare(
-                `SELECT * FROM cran_docs
-                 WHERE publie = 1
-                 ORDER BY ordre ASC, id ASC`
-              ),
-              env.DB.prepare(
-                `SELECT * FROM cran_decisions
-                 WHERE publie = 1
-                 ORDER BY date DESC, id DESC
-                 LIMIT 100`
-              ),
-              env.DB.prepare(
-                `SELECT * FROM cran_signals
-                 WHERE is_active = 1
-                 ORDER BY display_order ASC, id ASC`
-              ),
-            ]);
-            return json(
-              {
-                registry: registryRes.results,
-                docs: docsRes.results,
-                decisions: decisionsRes.results,
-                signals: signalsRes.results,
-              },
-              200,
-              60
-            );
-          }
-
-          // Nouveau endpoint + alias legacy /api/cran/chaines
-          if ((resource === "registry" || resource === "chaines") && segments.length === 3) {
-            const type = params.get("type");
-            const statut = params.get("statut");
-            const conds = ["is_public = 1"];
-            const binds = [];
-
-            if (type) {
-              conds.push("entite_type = ?");
-              binds.push(type);
-            }
-            if (statut) {
-              conds.push("statut = ?");
-              binds.push(statut);
-            }
-
-            const { results } = await env.DB.prepare(
-              `SELECT id, legacy_diffusion_id, legacy_diffusion_id AS diffusion_id,
-                      entite_type, entite_slug, entite_nom, statut,
-                      numero_autorisation, date_autorisation, responsable,
-                      notes, historique, updated_at
-               FROM cran_registry
-               WHERE ${conds.join(" AND ")}
-               ORDER BY COALESCE(legacy_diffusion_id, 999999) ASC, id ASC`
-            )
-              .bind(...binds)
-              .all();
-            return json(results, 200, 60);
-          }
-
-          // Nouveau endpoint + alias legacy /api/cran/documents
-          if ((resource === "docs" || resource === "documents") && segments.length === 3) {
-            const categorie = params.get("categorie");
-            const conds = ["publie = 1"];
-            const binds = [];
-            if (categorie) {
-              conds.push("categorie = ?");
-              binds.push(categorie);
-            }
-            const { results } = await env.DB.prepare(
-              `SELECT * FROM cran_docs WHERE ${conds.join(" AND ")} ORDER BY ordre ASC, id ASC`
-            )
-              .bind(...binds)
-              .all();
-            return json(results, 200, 300);
-          }
-
-          // Nouveau endpoint + alias legacy /api/cran/news
-          if ((resource === "decisions" || resource === "news") && segments.length === 3) {
-            const type = params.get("type");
-            const entite = params.get("entite");
-            const limit = parseIntParam(params.get("limit"), 100, 1, 200);
-            const offset = parseIntParam(params.get("offset"), 0, 0, 10000);
-            const conds = ["publie = 1"];
-            const binds = [];
-
-            if (type) {
-              conds.push("type = ?");
-              binds.push(type);
-            }
-            if (entite) {
-              conds.push("(LOWER(entite_slug) = LOWER(?) OR LOWER(entite_nom) LIKE LOWER(?))");
-              binds.push(entite, `%${entite}%`);
-            }
-            binds.push(limit, offset);
-
-            const { results } = await env.DB.prepare(
-              `SELECT id, titre, type, date, resume, contenu,
-                      legacy_diffusion_id, legacy_diffusion_id AS diffusion_id,
-                      entite_slug, entite_nom, numero_decision, publie
-               FROM cran_decisions
-               WHERE ${conds.join(" AND ")}
-               ORDER BY date DESC, id DESC
-               LIMIT ? OFFSET ?`
-            )
-              .bind(...binds)
-              .all();
-            return json(results, 200, 60);
-          }
-
-          if ((resource === "decisions" || resource === "news") && segments.length === 4) {
-            const stmt = isNumericId(rawId)
-              ? env.DB.prepare(
-                  `SELECT id, titre, type, date, resume, contenu,
-                          legacy_diffusion_id, legacy_diffusion_id AS diffusion_id,
-                          entite_slug, entite_nom, numero_decision, publie
-                   FROM cran_decisions WHERE id = ? AND publie = 1`
-                ).bind(Number(rawId))
-              : env.DB.prepare(
-                  `SELECT id, titre, type, date, resume, contenu,
-                          legacy_diffusion_id, legacy_diffusion_id AS diffusion_id,
-                          entite_slug, entite_nom, numero_decision, publie
-                   FROM cran_decisions WHERE numero_decision = ? AND publie = 1`
-                ).bind(rawId);
-
-            const decision = await stmt.first();
-            if (!decision) return json({ error: "Décision introuvable" }, 404, 0);
-            return json(decision, 200, 60);
-          }
-
-          if (resource === "signals" && segments.length === 3) {
-            const signalType = params.get("type");
-            const conds = ["is_active = 1"];
-            const binds = [];
-            if (signalType) {
-              conds.push("signal_type = ?");
-              binds.push(signalType);
-            }
-            const { results } = await env.DB.prepare(
-              `SELECT * FROM cran_signals
-               WHERE ${conds.join(" AND ")}
-               ORDER BY display_order ASC, id ASC`
-            )
-              .bind(...binds)
-              .all();
-            return json(results, 200, 300);
-          }
-        }
-      }
-
-      // =====================================================================
-      // MODULE 5 : FURNALITY NEWS — tables news_* intactes
-      // =====================================================================
-      if (segments[0] === "api" && segments[1] === "news") {
-        const resource = segments[2];
-        const rawId = segments[3] ? safeDecode(segments[3]) : null;
-
-        if (method === "GET" && resource === "rubriques" && segments.length === 3) {
-          const { results } = await env.DB.prepare(
-            "SELECT * FROM news_rubriques WHERE publie = 1 ORDER BY ordre ASC, id ASC"
-          ).all();
-          return json(results, 200, 300);
-        }
-
-        if (method === "GET" && resource === "articles" && segments.length === 3) {
-          const rubrique = params.get("rubrique");
-          const une = params.get("une");
-          const search = params.get("q");
-          const limit = parseIntParam(params.get("limit"), 30, 1, 100);
-          const offset = parseIntParam(params.get("offset"), 0, 0, 10000);
-          const conds = ["a.publie = 1"];
-          const binds = [];
-
-          if (rubrique) {
-            if (isNumericId(rubrique)) {
-              conds.push("a.rubrique_id = ?");
-              binds.push(Number(rubrique));
-            } else {
-              conds.push("r.slug = ?");
-              binds.push(rubrique);
-            }
-          }
-          if (une === "1") {
-            conds.push("a.a_la_une > 0");
-          }
-          if (search && search.trim()) {
-            const like = `%${search.trim().slice(0, 100)}%`;
-            conds.push("(a.titre LIKE ? OR a.chapo LIKE ?)");
-            binds.push(like, like);
-          }
-
-          const order =
-            une === "1"
-              ? "a.a_la_une DESC, a.date_publication DESC, a.id DESC"
-              : "a.date_publication DESC, a.id DESC";
-          binds.push(limit, offset);
-
-          const { results } = await env.DB.prepare(
-            `SELECT a.id, a.titre, a.chapo, a.image, a.rubrique_id, a.auteur, a.source,
-                    a.date_publication, a.a_la_une, a.publie,
-                    r.nom AS rubrique_nom, r.slug AS rubrique_slug, r.couleur AS rubrique_couleur
-             FROM news_articles a
-             LEFT JOIN news_rubriques r ON r.id = a.rubrique_id
-             WHERE ${conds.join(" AND ")}
-             ORDER BY ${order}
-             LIMIT ? OFFSET ?`
-          )
-            .bind(...binds)
-            .all();
-          return json(results, 200, 60);
-        }
-
-        if (method === "GET" && resource === "articles" && segments.length === 4) {
-          if (!rawId || !isNumericId(rawId)) {
-            return json({ error: "Identifiant d'article invalide" }, 400, 0);
-          }
-          const article = await env.DB.prepare(
-            `SELECT a.*, r.nom AS rubrique_nom, r.slug AS rubrique_slug, r.couleur AS rubrique_couleur
-             FROM news_articles a
-             LEFT JOIN news_rubriques r ON r.id = a.rubrique_id
-             WHERE a.id = ? AND a.publie = 1`
-          )
-            .bind(Number(rawId))
-            .first();
-          if (!article) return json({ error: "Article introuvable" }, 404, 0);
-          return json(article, 200, 60);
-        }
-
-        if (
-          method === "POST" &&
-          resource === "push" &&
-          segments[3] === "subscribe" &&
-          segments.length === 4
-        ) {
-          let body;
-          try {
-            body = await request.json();
-          } catch {
-            return json({ error: "Corps JSON invalide" }, 400, 0);
-          }
-
-          const endpoint = typeof body.endpoint === "string" ? body.endpoint.trim() : "";
-          const p256dh =
-            typeof body?.keys?.p256dh === "string"
-              ? body.keys.p256dh.trim()
-              : typeof body.p256dh === "string"
-              ? body.p256dh.trim()
-              : "";
-          const auth =
-            typeof body?.keys?.auth === "string"
-              ? body.keys.auth.trim()
-              : typeof body.auth === "string"
-              ? body.auth.trim()
-              : "";
-
-          if (!endpoint || endpoint.length > 2000 || !endpoint.startsWith("https://")) {
-            return json({ error: "Endpoint push invalide" }, 400, 0);
-          }
-          if (!p256dh || !auth) {
-            return json({ error: "Clés p256dh et auth requises" }, 400, 0);
-          }
-
-          await env.DB.prepare(
-            `INSERT INTO news_push_subs (endpoint, p256dh, auth)
-             VALUES (?, ?, ?)
-             ON CONFLICT(endpoint) DO UPDATE SET
-               p256dh = excluded.p256dh,
-               auth = excluded.auth`
-          )
-            .bind(endpoint, p256dh, auth)
-            .run();
-
-          return json({ ok: true }, 201, 0);
-        }
-      }
-
-      // =====================================================================
-      // ALIAS DE COMPATIBILITÉ (anciens fronts branchés sur les nouvelles tables)
-      // =====================================================================
-      if (method === "GET" && path === "/api/diffusions") {
-        const [tvRes, radRes] = await env.DB.batch([
-          env.DB.prepare(
-            `SELECT CAST(id AS TEXT) AS id,
-                    name AS nom,
-                    logo_url AS logo,
-                    COALESCE(stream_url, '') AS stream_url,
-                    CASE
-                      WHEN channel_group = 'archive' THEN 'ARCHIVE'
-                      WHEN channel_group = 'bonus' THEN 'BONUS'
-                      ELSE 'TRUE'
-                    END AS status,
-                    'TV' AS role
-             FROM zap_channels
-             ORDER BY display_order ASC, canal_number ASC`
-          ),
-          env.DB.prepare(
-            `SELECT CAST(id AS TEXT) AS id,
-                    name AS nom,
-                    logo_url AS logo,
-                    COALESCE(stream_url, '') AS stream_url,
-                    CASE
-                      WHEN station_group = 'archive' THEN 'ARCHIVE'
-                      WHEN is_enabled = 1 THEN 'TRUE'
-                      ELSE 'FALSE'
-                    END AS status,
-                    'RDO' AS role
-             FROM rad_stations
-             ORDER BY display_order ASC, id ASC`
-          ),
-        ]);
-        return json([...tvRes.results, ...radRes.results], 200, 60);
-      }
-
-      if (method === "GET" && path === "/api/shows") {
-        const [tvVideosRes, tvShowsOnlyRes, radEpRes, radPodOnlyRes] = await env.DB.batch([
-          env.DB.prepare(
-            `SELECT v.id,
-                    s.production,
-                    COALESCE(v.channel_id, s.channel_id) AS diffusion_id,
-                    COALESCE(s.title, v.title) AS nom,
-                    COALESCE(s.poster_url, v.thumbnail_url) AS image,
-                    v.video_url,
-                    COALESCE(s.description, v.description) AS description,
-                    NULL AS podcast_url,
-                    CASE WHEN v.is_featured = 1 THEN 'TRUE' ELSE 'FALSE' END AS is_featured,
-                    v.season_number AS saison,
-                    v.episode_number AS episode,
-                    v.title AS episode_name
-             FROM zap_videos v
-             LEFT JOIN zap_shows s ON s.id = v.show_id
-             WHERE v.is_published = 1`
-          ),
-          env.DB.prepare(
-            `SELECT s.id,
-                    s.production,
-                    s.channel_id AS diffusion_id,
-                    s.title AS nom,
-                    s.poster_url AS image,
-                    NULL AS video_url,
-                    s.description,
-                    NULL AS podcast_url,
-                    CASE WHEN s.is_featured = 1 THEN 'TRUE' ELSE 'FALSE' END AS is_featured,
-                    NULL AS saison,
-                    NULL AS episode,
-                    NULL AS episode_name
-             FROM zap_shows s
-             WHERE s.is_published = 1
-               AND NOT EXISTS (
-                 SELECT 1 FROM zap_videos v WHERE v.show_id = s.id AND v.is_published = 1
-               )`
-          ),
-          env.DB.prepare(
-            `SELECT e.id,
-                    p.production,
-                    p.station_id AS diffusion_id,
-                    p.title AS nom,
-                    p.cover_url AS image,
-                    NULL AS video_url,
-                    p.description,
-                    e.audio_url AS podcast_url,
-                    CASE WHEN p.is_featured = 1 THEN 'TRUE' ELSE 'FALSE' END AS is_featured,
-                    e.season_number AS saison,
-                    e.episode_number AS episode,
-                    e.title AS episode_name
-             FROM rad_episodes e
-             LEFT JOIN rad_podcasts p ON p.id = e.podcast_id
-             WHERE e.is_published = 1`
-          ),
-          env.DB.prepare(
-            `SELECT p.id,
-                    p.production,
-                    p.station_id AS diffusion_id,
-                    p.title AS nom,
-                    p.cover_url AS image,
-                    NULL AS video_url,
-                    p.description,
-                    NULL AS podcast_url,
-                    CASE WHEN p.is_featured = 1 THEN 'TRUE' ELSE 'FALSE' END AS is_featured,
-                    NULL AS saison,
-                    NULL AS episode,
-                    NULL AS episode_name
-             FROM rad_podcasts p
-             WHERE p.is_published = 1
-               AND NOT EXISTS (
-                 SELECT 1 FROM rad_episodes e WHERE e.podcast_id = p.id AND e.is_published = 1
-               )`
-          ),
-        ]);
-
-        const merged = [
-          ...tvVideosRes.results,
-          ...tvShowsOnlyRes.results,
-          ...radEpRes.results,
-          ...radPodOnlyRes.results,
-        ].sort((a, b) => a.id - b.id);
-
-        return json(merged, 200, 60);
-      }
-
-      if (method !== "GET" && method !== "POST") {
-        return json({ error: "Méthode non autorisée" }, 405, 0);
-      }
-
-      return json({ error: "Route introuvable" }, 404, 0);
-    } catch (err) {
-      console.error("Worker error:", err);
-      return json({ error: "Erreur interne du serveur" }, 500, 0);
-    }
-  },
+    closeDrawer(); await refreshCounts(); await load();
+  } catch (err) { formError(err.message); }
+  finally { $("#dSave").disabled = false; }
+}
+async function refreshCounts() {
+  try { const { tables } = await api("/schema"); S.tables = tables; document.querySelectorAll(".nav-item").forEach((b) => { const t = tables.find((x) => x.name === b.dataset.t); if (t) b.querySelector(".n").textContent = t.count; }); } catch {}
+}
+async function removeRow() {
+  const row = S.editing; if (!row) return;
+  const t = tbl(), name = row[mainCol(t)] || "cette ligne";
+  if (!(await confirmBox("Supprimer définitivement ?", `« ${name} » sera effacé de la base. Pense à faire une sauvegarde avant si tu n'es pas sûr.`))) return;
+  try { await api(`/rows?table=${encodeURIComponent(S.cur)}&rid=${row._rid}`, { method: "DELETE" }); toast("Ligne supprimée"); closeDrawer(); await refreshCounts(); await load(); }
+  catch (err) { toast(err.message, { error: true }); }
+}
+function duplicate() {
+  const t = tbl(), src = { ...S.editing };
+  const copy = {};
+  for (const c of t.columns) {
+    if (c.pk || /^(created_at|updated_at)$/.test(c.name)) continue;
+    copy[c.name] = c.name === "slug" ? "" : src[c.name];
+  }
+  if (copy.name) copy.name = copy.name + " (copie)";
+  if (copy.title) copy.title = copy.title + " (copie)";
+  openDrawer(copy, "new");
+  toast("Copie prête : modifie puis enregistre" + (t.columns.some((c) => c.name === "slug") ? " (le « slug » doit être nouveau)" : ""));
+}
+
+$("#dSave").onclick = save; $("#dCancel").onclick = closeDrawer; $("#dClose").onclick = closeDrawer; $("#scrim").onclick = closeDrawer;
+$("#dDel").onclick = removeRow; $("#dDup").onclick = duplicate;
+$("#newBtn").onclick = () => openDrawer({}, "new");
+document.addEventListener("keydown", (e) => {
+  if (!$("#drawer").classList.contains("show")) return;
+  if (e.key === "Escape") closeDrawer();
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") { e.preventDefault(); save(); }
+});
+
+/* ===== Divers ===== */
+$("#menuBtn").onclick = () => $("#side").classList.toggle("open");
+$("#backupBtn").onclick = async () => {
+  try {
+    const data = await api("/export");
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+    const a = h("a", { href: URL.createObjectURL(blob), download: `furnality-sauvegarde-${new Date().toISOString().slice(0, 10)}.json` });
+    document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    toast("Sauvegarde téléchargée ✓");
+  } catch (err) { toast(err.message, { error: true }); }
 };
+$("#themeBtn").onclick = () => {
+  const cur = document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  const next = cur === "dark" ? "light" : "dark"; document.documentElement.dataset.theme = next; pref.set("fn_theme", next);
+};
+{ const th = pref.get("fn_theme"); if (th) document.documentElement.dataset.theme = th; }
+
+if (token) { start().catch(() => logout(false)); } else { $("#pw").focus(); }
+</script>
+</body>
+</html>
