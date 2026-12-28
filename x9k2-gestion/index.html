@@ -52,8 +52,9 @@ textarea{min-height:96px;resize:vertical}
 /* ---------- Connexion ---------- */
 #login{min-height:100%;display:grid;place-items:center;padding:16px}
 .login-card{border-top:4px solid var(--brand);width:100%;max-width:400px;background:var(--panel);border:1px solid var(--line);border-radius:0;padding:28px;box-shadow:var(--shadow)}
-.logo{width:44px;height:44px;background:var(--brand);display:grid;place-items:center;margin-bottom:14px;color:#fff;font-weight:700;font-size:22px;overflow:hidden}
-.logo img{width:100%;height:100%;object-fit:contain;display:block}
+.logo{margin-bottom:16px;color:var(--ink)}
+.flogo{display:block;height:18px;width:auto}
+.brand .flogo{height:20px}
 .login-card h1{margin:0 0 4px;font-size:22px}
 .login-card p{margin:0 0 18px;color:var(--muted)}
 .login-card label{display:block;font-weight:600;font-size:13px;margin-bottom:6px}
@@ -62,8 +63,8 @@ textarea{min-height:96px;resize:vertical}
 /* ---------- Application ---------- */
 #app{display:grid;grid-template-columns:260px 1fr;height:100%}
 aside{background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
-.brand{border-bottom:3px solid var(--brand);display:flex;align-items:center;gap:10px;padding:16px 16px 12px}
-.brand .logo{margin:0;width:34px;height:34px;border-radius:0}
+.brand{border-bottom:3px solid var(--brand);padding:18px 16px 12px}
+.brand .logo{margin:0 0 4px}
 .brand b{display:block;line-height:1.1}
 .brand small{color:var(--muted)}
 nav{overflow:auto;padding:4px 10px 12px;flex:1}
@@ -174,7 +175,7 @@ td select{padding:5px 8px;border-radius:0;width:auto;font-size:14px;font-weight:
 <!-- Connexion -->
 <section id="login">
   <form class="login-card" id="loginForm" autocomplete="off">
-    <div class="logo"><img src="https://raw.githack.com/FurnalityNetwork/Asset/main/Assets/FAV/Fav%20-%20Furnality.svg" alt="Furnality" onerror="this.replaceWith(Object.assign(document.createElement('b'),{textContent:'F'}))"></div>
+    <div class="logo"><svg class="flogo" viewBox="18 18 251 38" role="img" aria-label="Furnality" fill="currentColor"><path d="M79.4,18.45h0c10.17,0,18.43,8.26,18.43,18.43h0c0,10.17-8.26,18.43-18.43,18.43h-18.43v-18.43c0-10.17,8.26-18.43,18.43-18.43Z"/><path d="M183.09,18.45h0c0,20.34-16.52,36.86-36.86,36.86h0c0-20.34,16.52-36.86,36.86-36.86Z"/><rect x="188.86" y="18.45" width="36.86" height="36.86"/><rect x="231.49" y="18.45" width="36.86" height="36.86"/><rect x="103.6" y="18.45" width="36.86" height="36.86"/><circle cx="36.78" cy="36.88" r="18.43"/></svg></div>
     <h1>Tableau de bord Furnality</h1>
     <p>Accès réservé à l'équipe. Entre le mot de passe administrateur.</p>
     <label for="pw">Mot de passe</label>
@@ -188,8 +189,8 @@ td select{padding:5px 8px;border-radius:0;width:auto;font-size:14px;font-weight:
 <div id="app" hidden>
   <aside id="side">
     <div class="brand">
-      <div class="logo"><img src="https://raw.githack.com/FurnalityNetwork/Asset/main/Assets/FAV/Fav%20-%20Furnality.svg" alt="Furnality" onerror="this.replaceWith(Object.assign(document.createElement('b'),{textContent:'F'}))"></div>
-      <div><b>Furnality</b><small>Base de données</small></div>
+      <div class="logo"><svg class="flogo" viewBox="18 18 251 38" role="img" aria-label="Furnality" fill="currentColor"><path d="M79.4,18.45h0c10.17,0,18.43,8.26,18.43,18.43h0c0,10.17-8.26,18.43-18.43,18.43h-18.43v-18.43c0-10.17,8.26-18.43,18.43-18.43Z"/><path d="M183.09,18.45h0c0,20.34-16.52,36.86-36.86,36.86h0c0-20.34,16.52-36.86,36.86-36.86Z"/><rect x="188.86" y="18.45" width="36.86" height="36.86"/><rect x="231.49" y="18.45" width="36.86" height="36.86"/><rect x="103.6" y="18.45" width="36.86" height="36.86"/><circle cx="36.78" cy="36.88" r="18.43"/></svg></div>
+      <small>Base de données</small>
     </div>
     <nav id="nav"></nav>
     <div class="side-foot">
